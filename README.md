@@ -8,7 +8,7 @@ A single static page, `index.html`, with:
 
 1. A prominent link to the [Yale VMoC Measles Special Reports](https://speakerdeck.com/ysph_vmoc), plus a "Latest report" link read from the VMoC manifest.
 2. Links to the AAP's December 2026 guidance on an early MMR dose ("Dose 0") for some infants 6–11 months: the [AAP News article](https://publications.aap.org/aapnews/news/36886) and the [Red Book Emerging Issue Brief](https://publications.aap.org/redbook/resources/36740/).
-3. A county map of measles cases from the Johns Hopkins University Measles Tracking Team (JHU rows of the PopHIVE/Ingest measles bundle) for the most recent week. A week selector shows earlier weeks.
+3. A state and county map of measles cases from the Johns Hopkins University Measles Tracking Team (JHU rows of the PopHIVE/Ingest measles bundle) for the most recent 4-week period. A week selector shows earlier weeks.
 4. A county map of kindergarten MMR coverage (Washington Post data, from the PopHIVE/Ingest childhood immunization bundle).
 5. A county map of MMR coverage among young children from state immunization registries (PopHIVE/state_iis_scrapers).
 
@@ -38,6 +38,7 @@ The `iis_wi` source in PopHIVE/state_iis_scrapers scrapes the DHS *adult* vaccin
 | What | URL |
 |---|---|
 | JHU county cases (weekly new cases, weeks ending Saturday) | `PopHIVE/Ingest/main/data/bundle_measles/dist/measles_county.parquet`, rows with `source == "jhu_measles_cases"` |
+| JHU state cases (weekly new cases, weeks ending Saturday) | `PopHIVE/Ingest/main/data/bundle_measles/dist/measles_state.parquet`, rows with `source == "jhu_measles_cases"` |
 | VMoC report list, for the "Latest report" link | `PopHIVE/VMOC_Measles/main/raw/manifest.csv` |
 | Kindergarten MMR coverage | `PopHIVE/Ingest/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet` |
 | Registry (IIS) MMR coverage | `PopHIVE/state_iis_scrapers/main/data/iis_<state>/standard/*.csv.gz`, one file per state (list in `IIS` in the script) |
@@ -48,23 +49,23 @@ Libraries: d3 7.9.0, topojson-client 3.1.0, hyparquet 1.33.1 (for reading parque
 
 ## How the case map is colored
 
-The bundle's JHU rows are weekly new laboratory-confirmed cases per county, by the date health departments reported them, for weeks ending Saturday (from January 2025). Every county that has reported a case has a row for every week, 0 when it had none. For the selected week T:
+The bundle's JHU rows are weekly new laboratory-confirmed cases per state (`measles_state.parquet`) and per county (`measles_county.parquet`), by the date health departments reported them, for weeks ending Saturday (from January 2025). Every state or county that has reported a case has a row for every week, 0 when it had none. For the selected week T:
 
 - **Past week** = cases in week T
-- **Past 2 weeks** = cases in week T plus week T−7 days
+- **Past 4 weeks** = cases in weeks T, T−7, T−14, and T−21 days
 - **Since Jan 2025** = all cases from the first week of the series through T
 
 | Color | Default rule |
 |---|---|
-| Red | 50 or more cases in the past 2 weeks |
-| Yellow | 3–49 cases in the past 2 weeks |
-| Green | 0–2 cases in the past 2 weeks, including counties not in the JHU data (no cases reported from January 2025 through T) |
+| Red | Entire state turns red when the state has 50 or more cases in the past 4 weeks |
+| Yellow | Counties with 3 or more cases in the past 4 weeks, in states below the red threshold |
+| Blue | Counties with 0–2 cases in the past 4 weeks, in states below the red threshold (including counties not in the JHU data) |
 
-A two-handle slider above the map moves the thresholds: the left handle sets where yellow starts, the right handle where red starts. The map, counts, headline and table colors update as it moves, and "Reset to 3 and 50" restores the defaults. The handles snap to the values in `THR_STEPS` (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300), which are finer at the low end because most county counts are small. The largest 2-week county count so far is 307. The handles can't cross: yellow always starts at least one step below red. To change the defaults, edit `THR_DEFAULT`; both values must be in `THR_STEPS`.
+A two-handle slider above the map moves the thresholds: the left handle sets the county yellow threshold, and the right handle sets the state red threshold. The map, counts, headline and table colors update as it moves, and "Reset to 3 and 50" restores the defaults. The handles snap to the values in `THR_STEPS` (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000), which are finer at the low end because most county counts are small. The handles can't cross: yellow always starts at least one step below red. To change the defaults, edit `THR_DEFAULT`; both values must be in `THR_STEPS`.
 
-The first week of the series (Jan 18, 2025) is left out of the week selector because it has no week before it. A week ending today or later is labeled "in progress".
+The first 3 weeks of the county series (Jan 18–Feb 1, 2025) are left out of the week selector so every listed week has a full 4-week window. A week ending today or later is labeled "in progress".
 
-The JHU ingest (`PopHIVE/Ingest/data/measles_jhu/ingest.R`) places cases reported for a multi-county health district or region in one county, usually the largest, and drops most cases reported without a county. Those dropped cases count in the JHU state totals but not on this map.
+The JHU ingest (`PopHIVE/Ingest/data/measles_jhu/ingest.R`) includes cases reported without a county in the state totals (`measles_state.parquet`). In the county file (`measles_county.parquet`), cases reported for a multi-county health district or region are placed in one county, usually the largest, and most cases reported without a county are omitted from county-level counts.
 
 ## Registry (IIS) map: which measure per state
 
@@ -84,4 +85,4 @@ Cleaning applied to both coverage maps:
 
 ## Known gaps
 
-- Connecticut data use the 2022 planning regions (09110–09190). The county boundary file has the old 8 counties, so Connecticut is blank on the kindergarten map, and its JHU cases (1 case so far, in 09170) don't show on the case map.
+- Connecticut data use the 2022 planning regions (09110–09190). The county boundary file has the old 8 counties, so Connecticut is blank on the kindergarten map, and its county-level JHU cases (1 case so far, in 09170) don't show on the case map unless Connecticut's state total reaches the state-level red threshold.
