@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measles resources | PopHIVE</title>
+<meta name="description" content="County measles cases from the Johns Hopkins University Measles Tracking Team, Yale VMoC measles reports, county MMR vaccination coverage for kindergartners and young children, and AAP guidance on early MMR doses. Data load live from PopHIVE repositories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* PopHIVE style guide: navy #00356b, white, light blue #bedeff; secondary lime #d6ef4a, orange #ffc232, pink #fecdd0, purple #eadafa.
+   Titles: Source Serif 4 in navy. Body, labels, captions: Rubik. */
+:root{
+  color-scheme:light;
+  --navy:#00356b;--sky:#bedeff;--lime:#d6ef4a;--gold:#ffc232;--pink:#fecdd0;--lilac:#eadafa;
+  --ink:#1c2330;--muted:#4d4d4d;--faint:#666;--line:#d7dce3;--bg2:#f4f7fb;
+  --red:#b51d2e;--yel:#ffc232;--grn:#58b88a;--nodata:#e2e2e2;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:500;color:var(--navy);line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:clamp(20px,2.2vw,24px)}
+p{margin:0}
+a{color:var(--navy);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.scroll{overflow-x:auto}
+
+/* Masthead */
+.mast{background:var(--navy);color:#fff;padding:22px 0 34px}
+.mast .top{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline;font-size:14px;color:#dbe7ff;margin-bottom:22px}
+.mast .top a{color:#fff;font-weight:600;text-decoration:none}
+.mast .top a:hover{text-decoration:underline}
+.mast h1{color:#fff}
+.mast .lede{max-width:62ch;margin-top:10px;font-size:17px;color:#e6eeff}
+.links{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:26px}
+.card{border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;color:#14233d}
+.card h2{font-size:clamp(24px,2.6vw,30px);color:var(--navy)}
+.card p{color:#14233d}
+.card.vmoc{background:var(--lime)}
+.card.aap{background:var(--sky)}
+.card .src{font-size:14px;font-weight:500;color:#21324f}
+.btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#002650}
+.card .more{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:auto}
+.card .more a{font-weight:500}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:2px 0}
+
+/* Sections */
+section{padding:40px 0}
+section + section{border-top:1px solid var(--line)}
+.label{font-size:14px;font-weight:500;color:var(--faint);margin-bottom:6px}
+.sub{color:var(--muted);margin-top:8px;max-width:75ch}
+.note{color:var(--faint);font-size:14px;max-width:80ch;margin-top:12px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:20px 0 4px}
+.controls label{font-size:14px;font-weight:500;color:var(--muted);margin-right:8px}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 36px 8px 12px;border:1px solid #b9c2cf;border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+
+/* Threshold slider: two range inputs stacked on one track; only the thumbs take pointer events. */
+.thresh{border:0;margin:0;padding:0;flex:1 1 340px;max-width:560px}
+.thresh legend{float:left;width:100%;padding:0;font-size:14px;font-weight:500;color:var(--muted)}
+.thresh:disabled{opacity:.5}
+.dual{position:relative;height:44px;clear:both}
+.dual .track{position:absolute;left:12px;right:12px;top:17px;height:10px;border-radius:5px;background:var(--nodata)}
+.dual input{position:absolute;left:0;top:10px;width:100%;height:24px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input.top{z-index:1}
+.dual input::-webkit-slider-runnable-track{height:24px;background:none;border:0}
+.dual input::-moz-range-track{height:24px;background:none;border:0}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--navy);box-shadow:0 1px 3px rgba(0,30,70,.35);cursor:grab}
+.dual input::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--navy);box-shadow:0 1px 3px rgba(0,30,70,.35);cursor:grab}
+.dual input:focus{outline:none}
+.dual input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--gold);outline-offset:2px}
+.dual input:focus-visible::-moz-range-thumb{outline:3px solid var(--gold);outline-offset:2px}
+.thr-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--muted)}
+.thr-read span{display:inline-flex;gap:6px;align-items:center}
+.thr-read .sw{margin-top:0}
+.linkbtn{font:inherit;font-size:14px;min-height:32px;padding:4px 12px;border:1px solid #b9c2cf;border-radius:6px;background:#fff;color:var(--navy);cursor:pointer}
+.linkbtn:hover{background:var(--bg2)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:18px 0 8px}
+.stat .n{font:600 clamp(30px,4vw,42px)/1 "Source Serif 4",Georgia,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat .k{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:14px;margin-top:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none;margin-top:3px;border:1px solid rgba(0,0,0,.15)}
+
+.mapbox{position:relative}
+svg.map{display:block;width:100%;height:auto;aspect-ratio:975/610}
+.counties path{stroke:#fff;stroke-width:.35px;vector-effect:non-scaling-stroke}
+path.states,path.nation{fill:none;stroke:#8c8c8c;stroke-width:.7px;vector-effect:non-scaling-stroke;pointer-events:none}
+path.hover{fill:none;stroke:#111;stroke-width:2px;vector-effect:non-scaling-stroke;pointer-events:none}
+.status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:15px;background:rgba(255,255,255,.85)}
+.status.err{color:var(--red)}
+.status[hidden]{display:none}
+
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:14px;border-bottom:1px solid #b9c2cf}
+td.r,th.r{text-align:right}
+#cases-table td:first-child{white-space:nowrap}
+.tblwrap{margin-top:26px}
+.tblwrap h3{margin-bottom:10px}
+.morebtn{font:inherit;font-size:15px;font-weight:500;min-height:44px;margin-top:12px;padding:8px 16px;border:1px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+.morebtn:hover{background:var(--bg2)}
+
+/* Coverage */
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 6px;font-size:14px;color:var(--muted)}
+.legend .ramp{display:flex;flex-wrap:wrap;gap:2px}
+.legend .ramp{gap:2px 10px}
+.legend .bin{display:flex;flex-direction:column;gap:4px;min-width:84px}
+.legend .bin i{display:block;height:12px;border-radius:2px}
+.legend .bin.nd i{background:var(--nodata)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:18px}
+.panel{margin:0}
+.panel .big{font:600 clamp(26px,3vw,34px)/1 "Source Serif 4",Georgia,serif;color:var(--navy);margin-top:10px;font-variant-numeric:tabular-nums}
+.panel .bigk{color:var(--muted);font-size:14px;margin:4px 0 10px}
+details{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:0 14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--navy)}
+details[open]{padding-bottom:12px}
+details table{font-size:14px}
+
+/* Sources */
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px;margin-top:18px}
+.srcs h3{font-size:19px;margin-bottom:6px}
+.srcs p{font-size:15px;color:var(--muted)}
+footer{background:var(--navy);color:#dbe7ff;font-size:14px;padding:22px 0}
+footer a{color:#fff}
+
+#tip{position:fixed;z-index:10;max-width:280px;background:#fff;color:var(--ink);border:1px solid #b9c2cf;border-radius:8px;box-shadow:0 6px 20px rgba(0,30,70,.18);padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none}
+#tip b{display:block;color:var(--navy);font-size:15px}
+#tip .row{display:flex;justify-content:space-between;gap:16px}
+#tip .row span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+#tip .meta{color:var(--faint);font-size:13px;margin-top:4px}
+
+@media (max-width:860px){
+  .links,.grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  table{font-size:13px}
+  th,td{padding:7px 6px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="top">
+      <a href="https://www.pophive.org/">PopHIVE</a>
+      <span>Yale School of Public Health</span>
+    </div>
+    <h1>Measles resources</h1>
+    <p class="lede">Where measles is spreading by county, how well children are protected by MMR vaccine, and current guidance on early vaccination. Maps update from PopHIVE data each time the page opens.</p>
+
+    <div class="links">
+      <div class="card vmoc">
+        <p class="src">Yale School of Public Health · Virtual Medical Operations Center</p>
+        <h2>Yale VMoC Measles Special Reports</h2>
+        <p>Situation briefs on measles in the United States and the Americas: case counts by state and county, outbreak timelines, vaccination and risk assessments.</p>
+        <a class="btn" href="https://speakerdeck.com/ysph_vmoc">Open the reports on SpeakerDeck <span aria-hidden="true">→</span></a>
+        <div class="more"><a id="latest-brief" href="https://speakerdeck.com/ysph_vmoc" hidden></a></div>
+      </div>
+      <div class="card aap">
+        <p class="src">American Academy of Pediatrics · December 2026</p>
+        <h2>Early MMR dose for some infants</h2>
+        <ul>
+          <li>Infants 6–11 months old at higher risk of exposure, such as in outbreak areas or before international or some long-distance domestic travel, may get an early dose ("Dose 0").</li>
+          <li>The early dose does not replace the routine 2-dose series, which still starts at 12 months.</li>
+          <li>An early dose is not recommended for all infants.</li>
+        </ul>
+        <div class="more">
+          <a href="https://publications.aap.org/aapnews/news/36886">AAP News article</a>
+          <a href="https://publications.aap.org/redbook/resources/36740/">Red Book: Early administration of MMR vaccine</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="cases" aria-labelledby="cases-title">
+    <div class="wrap">
+      <p class="label">Measles cases by county · Johns Hopkins University</p>
+      <h2 id="cases-title">Loading county case data…</h2>
+      <p class="sub" id="cases-sub">Laboratory-confirmed cases compiled by the Johns Hopkins University Measles Tracking Team.</p>
+
+      <div class="controls">
+        <div><label for="week">Week ending</label><select id="week" disabled></select></div>
+        <fieldset class="thresh" id="thresh" disabled>
+          <legend>Color thresholds: cases in the past 2 weeks</legend>
+          <div class="dual">
+            <div class="track" id="thr-track"></div>
+            <input type="range" id="thr-yel" min="0" max="0" step="1" aria-label="Yellow starts at">
+            <input type="range" id="thr-red" min="0" max="0" step="1" aria-label="Red starts at">
+          </div>
+          <div class="thr-read"><span id="thr-read" class="thr-read"></span><button type="button" class="linkbtn" id="thr-reset">Reset to 3 and 50</button></div>
+        </fieldset>
+      </div>
+
+      <div class="stats" id="cases-stats" aria-live="polite"></div>
+
+      <div class="mapbox">
+        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="Map of US counties colored by measles cases in the past 2 weeks"></svg>
+        <p class="status" id="cases-status">Loading county boundaries and case data…</p>
+      </div>
+
+      <div class="tblwrap">
+        <h3 id="cases-tbl-title">Counties with new cases in the past 2 weeks</h3>
+        <div class="scroll">
+          <table id="cases-table">
+            <thead><tr><th>County</th><th>State</th><th class="r">Past week</th><th class="r">Past 2 weeks</th><th class="r">Since Jan 2025</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button type="button" class="morebtn" id="cases-more" aria-controls="cases-table" aria-expanded="false" hidden>Show all counties</button>
+      </div>
+
+      <p class="note">
+        <strong>How counties are colored.</strong> Counts are laboratory-confirmed cases in the selected week and the week before, by the date health departments reported them. Weeks end on Saturday.
+        Colors follow the thresholds set with the slider. By default, red is 50 or more cases in the past 2 weeks, yellow is 3–49 and green is 0–2. Counties with no cases reported since January 2025 count as 0.
+        Cases reported for a multi-county health district or region are placed in one of its counties, usually the largest. Most cases reported without a county are not shown.
+        Source: JHU Measles Tracking Team Data Repository at Johns Hopkins University (<a href="https://github.com/CSSEGISandData/measles_data">CSSEGISandData/measles_data</a>, CC BY 4.0), compiled in the <a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_measles">PopHIVE/Ingest measles bundle</a>.
+      </p>
+    </div>
+  </section>
+
+  <section id="coverage" aria-labelledby="cov-title">
+    <div class="wrap">
+      <p class="label">MMR vaccination coverage by county</p>
+      <h2 id="cov-title">How many children are vaccinated against measles</h2>
+      <p class="sub">Two data systems: school-entry records for kindergartners, and state immunization registries for toddlers. Both maps use the same color scale. Measles outbreaks are less likely to spread where coverage is at least 95%.</p>
+      <div class="legend" id="cov-legend" aria-label="Color scale for MMR coverage"></div>
+
+      <div class="grid2">
+        <figure class="panel" aria-labelledby="kg-title">
+          <h3 id="kg-title">Kindergartners</h3>
+          <p class="big" id="kg-big">&nbsp;</p>
+          <p class="bigk" id="kg-bigk">&nbsp;</p>
+          <div class="mapbox">
+            <svg class="map" id="map-kg" viewBox="0 0 975 610" role="img" aria-label="Map of kindergarten MMR coverage by county"></svg>
+            <p class="status" id="kg-status">Loading kindergarten data…</p>
+          </div>
+          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post, in the PopHIVE/Ingest childhood immunization bundle. Each county shows its latest school year. Connecticut reports by planning region, which these county boundaries do not include.</p>
+        </figure>
+
+        <figure class="panel" aria-labelledby="iis-title">
+          <h3 id="iis-title">Young children, state immunization registries</h3>
+          <p class="big" id="iis-big">&nbsp;</p>
+          <p class="bigk" id="iis-bigk">&nbsp;</p>
+          <div class="mapbox">
+            <svg class="map" id="map-iis" viewBox="0 0 975 610" role="img" aria-label="Map of MMR coverage among young children from state immunization registries"></svg>
+            <p class="status" id="iis-status">Loading state registry data…</p>
+          </div>
+          <p class="note" id="iis-note">MMR coverage among children about 2 years old (usually 1 or more doses) from state immunization information system (IIS) dashboards, collected in PopHIVE/state_iis_scrapers. Age window and data date differ by state, so compare counties within a state more than across states.</p>
+          <details>
+            <summary>States, age groups and data dates</summary>
+            <div class="scroll">
+              <table id="iis-table">
+                <thead><tr><th>State</th><th>Children measured</th><th>Data date</th><th class="r">Counties</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="note" id="iis-excluded"></p>
+          </details>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources" aria-labelledby="src-title">
+    <div class="wrap">
+      <h2 id="src-title">Data sources</h2>
+      <div class="srcs">
+        <div>
+          <h3>County measles cases</h3>
+          <p>JHU Measles Tracking Team Data Repository at Johns Hopkins University (<a href="https://github.com/CSSEGISandData/measles_data">CSSEGISandData/measles_data</a>, CC BY 4.0), via the <a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_measles">PopHIVE/Ingest measles bundle</a> (<code>measles_county.parquet</code>).</p>
+        </div>
+        <div>
+          <h3>Kindergarten MMR coverage</h3>
+          <p>The Washington Post school vaccination data, via the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet">PopHIVE/Ingest childhood immunization bundle</a>. Wisconsin: <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx">Wisconsin DHS School Immunization Assessment Data</a>.</p>
+        </div>
+        <div>
+          <h3>Registry (IIS) MMR coverage</h3>
+          <p>Public state immunization registry dashboards, collected in <a href="https://github.com/PopHIVE/state_iis_scrapers/tree/main/data">PopHIVE/state_iis_scrapers</a>. Wisconsin: <a href="https://www.dhs.wisconsin.gov/immunization/child-adolescent-vaccine-data.htm">Wisconsin DHS Child and Adolescent Vaccine Data</a>.</p>
+        </div>
+        <div>
+          <h3>Map boundaries</h3>
+          <p>US Census Bureau cartographic boundaries, via <a href="https://github.com/topojson/us-atlas">us-atlas</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>PopHIVE · Yale School of Public Health.</span> <span id="loaded-at"></span></div>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<!-- Wisconsin DHS county data, built by scripts/build_wisconsin.R (DHS files can't be fetched from a browser) -->
+<script src="data/wisconsin_mmr.js" charset="utf-8"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script type="module">
+{
+// ---------------------------------------------------------------------------
+// Sources (loaded live on every page view)
+// ---------------------------------------------------------------------------
+const INGEST = 'https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/';
+const IIS_BASE = 'https://raw.githubusercontent.com/PopHIVE/state_iis_scrapers/main/data/';
+const SRC = {
+  topo: 'https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-albers-10m.json',
+  cases: INGEST + 'bundle_measles/dist/measles_county.parquet', // JHU rows: source == JHU_SOURCE
+  kg: INGEST + 'bundle_childhood_immunizations/dist/wapo_vax_counties.parquet',
+  manifest: 'https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/main/raw/manifest.csv',
+  hyparquet: 'https://cdn.jsdelivr.net/npm/hyparquet@1.33.1/+esm',
+};
+const JHU_SOURCE = 'jhu_measles_cases';
+
+// One MMR measure per state: about age 2, county level, as a percent.
+// `age` filters the file's age column; omit it for files without one.
+const IIS = [
+  {st:'08', name:'Colorado',      path:'iis_co/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'19-35 Months', who:'19–35 months, 1+ dose'},
+  {st:'13', name:'Georgia',       path:'iis_ga/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'19-35 Months', who:'19–35 months'},
+  {st:'18', name:'Indiana',       path:'iis_in/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'19-35 Months', who:'19–35 months, 1+ dose'},
+  {st:'19', name:'Iowa',          path:'iis_ia/standard/data.csv.gz',         col:'iis_infant_mmr_rate',                     who:'2-year-olds'},
+  {st:'21', name:'Kentucky',      path:'iis_ky/standard/data.csv.gz',         col:'iis_mmr_rate',        age:'2 Years',      who:'2-year-olds, 1 dose'},
+  {st:'22', name:'Louisiana',     path:'iis_la/standard/data.csv.gz',         col:'iis_infant_mmr_rate',                     who:'24–35 months'},
+  {st:'23', name:'Maine',         path:'iis_me/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'19-35 Months', who:'19–35 months'},
+  {st:'26', name:'Michigan',      path:'iis_mi/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'19-35 Months', who:'19–35 months'},
+  {st:'27', name:'Minnesota',     path:'iis_mn/standard/data.csv.gz',         col:'iis_infant_mmr_rate', age:'infant',       who:'Assessed at 24 months'},
+  {st:'30', name:'Montana',       path:'iis_mt/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'24-35 Months', who:'1+ dose by 24 months'},
+  {st:'36', name:'New York City', path:'iis_nyc/standard/data.csv.gz',        col:'iis_infant_mmr_rate', age:'infant',       who:'24–35 months, 1+ dose'},
+  {st:'38', name:'North Dakota',  path:'iis_nd/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'19-35 Months', who:'19–35 months'},
+  {st:'40', name:'Oklahoma',      path:'iis_ok/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'36 Months',    who:'3-year-olds'},
+  {st:'41', name:'Oregon',        path:'iis_or/standard/data_ec.csv.gz',      col:'iis_ec_mmr_rate',                         who:'2-year-olds'},
+  {st:'49', name:'Utah',          path:'iis_ut/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'24-35 Months', who:'24–35 months, 1+ dose'},
+];
+// Wisconsin replaces the Washington Post kindergarten values and adds registry values,
+// from Wisconsin DHS (data/wisconsin_mmr.js). If that file is missing, Wisconsin falls back
+// to the Washington Post kindergarten data and has no registry data.
+const WI = window.WISCONSIN_MMR;
+const WI_ST = '55';
+
+const IIS_NOT_SHOWN = [
+  ['Tennessee', 'its ages 2–3 MMR rate (county median about 41%) appears to use a different method and is not comparable'],
+  ['Washington', 'MMR values in the published file are not on a percent scale'],
+  ['Texas and West Virginia', 'dose counts only, no coverage rates'],
+];
+
+// Values under this are treated as data errors (e.g. 0% or 1% county coverage).
+const MIN_PLAUSIBLE = 20;
+
+// Case classes by cases in the past 2 weeks. Counties with no reported cases count as 0 (green).
+// Colors checked for color-vision deficiency separation.
+// The slider sets YEL_MIN and RED_MIN; its positions are the values in THR_STEPS.
+// Steps are finer at the low end, where most county counts are (2-week maximum so far: 307).
+const THR_STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300];
+const THR_DEFAULT = {yel: 3, red: 50};
+let YEL_MIN = THR_DEFAULT.yel, RED_MIN = THR_DEFAULT.red;
+const CLS = {red: {color:'#b51d2e'}, yel: {color:'#ffc232'}, grn: {color:'#58b88a'}};
+const nCases = (lo, hi) => lo === hi ? `${lo} ${lo === 1 ? 'case' : 'cases'}` : `${lo}–${hi} cases`;
+const clsRange = c => c === 'red' ? `${RED_MIN} or more cases` : c === 'yel' ? nCases(YEL_MIN, RED_MIN - 1) : nCases(0, YEL_MIN - 1);
+const clsLabel = c => `${clsRange(c)} in the past 2 weeks`;
+const caseClass = n2 => n2 >= RED_MIN ? 'red' : n2 >= YEL_MIN ? 'yel' : 'grn';
+const NO_CASES = {n1: 0, n2: 0, cum: 0, cls: 'grn'}; // county not in the JHU data
+const NODATA = '#e2e2e2';
+const TABLE_ROWS = 10; // county table rows shown before "Show all"
+
+// Coverage scale: PopHIVE magma, binned; lower coverage is darker.
+const BINS = [80, 85, 90, 95];
+const BIN_LABELS = ['Under 80%', '80–84.9%', '85–89.9%', '90–94.9%', '95% or more'];
+const BIN_COLORS = [0.12, 0.32, 0.52, 0.72, 0.93].map(t => d3.interpolateMagma(t));
+const covColor = v => BIN_COLORS[d3.bisectRight(BINS, Math.min(v, 100))];
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ymd = s => String(s).slice(0, 10).split('-').map(Number);
+const fmtDate = s => { const [y, m, d] = ymd(s); return `${MON[m-1]} ${d}, ${y}`; };
+const fmtDateLong = s => { const [y, m, d] = ymd(s); return `${MONTH[m-1]} ${d}, ${y}`; };
+const shift = (s, days) => { const [y, m, d] = ymd(s); return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10); };
+// Parquet dates arrive as Date objects (UTC midnight); also accept day numbers and strings.
+const isoDay = t => t instanceof Date ? (isNaN(t) ? '' : t.toISOString().slice(0, 10))
+  : (typeof t === 'number' || typeof t === 'bigint') ? new Date(Number(t) * 864e5).toISOString().slice(0, 10)
+  : /^\d{4}-\d{2}-\d{2}/.test(String(t ?? '')) ? String(t).slice(0, 10) : '';
+const TODAY = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date());
+const num = v => (v === '' || v == null || v === 'NA') ? NaN : +v;
+const fmtN = d3.format(',');
+const pct = v => `${v.toFixed(1)}%`;
+const plural = (n, one, many) => `${fmtN(n)} ${n === 1 ? one : many}`;
+
+async function fetchOk(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
+  return r;
+}
+const getText = async url => (await fetchOk(url)).text();
+const getJSON = async url => (await fetchOk(url)).json();
+async function getGzText(url) {
+  const buf = new Uint8Array(await (await fetchOk(url)).arrayBuffer());
+  if (buf[0] === 0x1f && buf[1] === 0x8b) {
+    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  return new TextDecoder().decode(buf); // already decoded in transit
+}
+function status(id, msg, isErr) {
+  const el = $(id);
+  el.hidden = !msg;
+  el.textContent = msg || '';
+  el.classList.toggle('err', !!isErr);
+}
+
+// ---------------------------------------------------------------------------
+// Geography (pre-projected Albers USA, 975 x 610)
+// ---------------------------------------------------------------------------
+let GEO;
+function buildGeo(topo) {
+  const path = d3.geoPath();
+  const counties = topojson.feature(topo, topo.objects.counties).features;
+  const states = topojson.feature(topo, topo.objects.states).features;
+  return {
+    path, counties, states,
+    D: new Map(counties.map(f => [f.id, path(f)])),
+    stateD: new Map(states.map(f => [f.id, path(f)])),
+    stateMeshD: path(topojson.mesh(topo, topo.objects.states, (a, b) => a !== b)),
+    nationD: path(topojson.feature(topo, topo.objects.nation)),
+    stateName: new Map(states.map(f => [f.id, f.properties.name])),
+    countyName: new Map(counties.map(f => [f.id, f.properties.name])),
+  };
+}
+const stName = st => GEO.stateName.get(st) || st;
+
+function makeMap(svgId) {
+  const svg = d3.select('#' + svgId);
+  svg.selectAll('*').remove();
+  const paths = svg.append('g').attr('class', 'counties')
+    .selectAll('path').data(GEO.counties).join('path')
+    .attr('d', d => GEO.D.get(d.id)).attr('fill', NODATA);
+  svg.append('path').attr('class', 'states').attr('d', GEO.stateMeshD);
+  svg.append('path').attr('class', 'nation').attr('d', GEO.nationD);
+  const extra = svg.append('g');
+  const hi = svg.append('path').attr('class', 'hover');
+  return {svg, paths, extra, hi};
+}
+
+const tip = $('tip');
+function bindTip(m, html) {
+  const hide = () => { tip.hidden = true; m.hi.attr('d', null); };
+  const show = ev => {
+    const el = ev.target;
+    const d = el.__data__;
+    if (!d || !d.id || !el.parentNode.classList || !el.parentNode.classList.contains('counties')) return hide();
+    const h = html(d.id);
+    if (!h) return hide();
+    tip.innerHTML = h;
+    tip.hidden = false;
+    m.hi.attr('d', GEO.D.get(d.id));
+    const pad = 14, w = tip.offsetWidth, ht = tip.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + ht > innerHeight - 8) y = ev.clientY - ht - pad;
+    tip.style.left = Math.max(8, x) + 'px';
+    tip.style.top = Math.max(8, y) + 'px';
+  };
+  m.svg.on('pointermove', show).on('pointerdown', show).on('pointerleave', hide);
+}
+const countyLabel = g => `${GEO.countyName.get(g) || g}, ${stName(g.slice(0, 2))}`;
+const tipRow = (k, v) => `<div class="row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`;
+
+// ---------------------------------------------------------------------------
+// 1. JHU county cases
+// ---------------------------------------------------------------------------
+// The bundle holds weekly new laboratory-confirmed cases per county (weeks end
+// Saturday). Every county that has reported a case has a row for every week (0 if none).
+function jhuModel(rows) {
+  const recs = [];
+  for (const r of rows) {
+    if (r.source !== JHU_SOURCE) continue;
+    const g = String(r.geography ?? ''), t = isoDay(r.date), v = Number(r.value);
+    if (/^\d{5}$/.test(g) && t && Number.isFinite(v)) recs.push({g, t, v: Math.max(0, v)});
+  }
+  return {
+    weeks: [...new Set(recs.map(r => r.t))].sort(),
+    byCounty: d3.rollup(recs, v => d3.sum(v, r => r.v), r => r.g, r => r.t),
+  };
+}
+
+// Classify every county with a case reported on or before week T by its cases in
+// week T and the week before. Counties with no cases yet are left out; the map treats
+// them as NO_CASES.
+function jhuWeek(M, T) {
+  const t1 = shift(T, -7);
+  const out = new Map();
+  for (const [g, byWeek] of M.byCounty) {
+    let cum = 0;
+    for (const [t, v] of byWeek) if (t <= T) cum += v;
+    if (!cum) continue;
+    const n1 = byWeek.get(T) ?? 0, n2 = n1 + (byWeek.get(t1) ?? 0);
+    out.set(g, {g, st: g.slice(0, 2), cum, n1, n2, cls: caseClass(n2)});
+  }
+  return out;
+}
+
+let CM, casesMap, caseState = {T: null, res: new Map()};
+
+function initCases(rows) {
+  CM = jhuModel(rows);
+  // The first week has no week before it, so it can't have a full 2-week count.
+  CM.shown = CM.weeks.slice(1);
+  if (!CM.shown.length) throw new Error('No JHU county rows in the measles bundle');
+  casesMap = makeMap('map-cases');
+  bindTip(casesMap, g => {
+    const r = caseState.res.get(g) || NO_CASES;
+    const name = `<b>${esc(countyLabel(g))}</b>`;
+    return `${name}${tipRow('Past week', fmtN(r.n1))}${tipRow('Past 2 weeks', fmtN(r.n2))}${tipRow('Since Jan 2025', fmtN(r.cum))}` +
+      `<div class="meta">${esc(clsLabel(r.cls))}${r.cum ? '' : ' · no cases reported since January 2025'}</div>`;
+  });
+  const sel = $('week');
+  sel.innerHTML = CM.shown.slice().reverse().map(w =>
+    `<option value="${esc(w)}">${esc(fmtDate(w))}${w >= TODAY ? ' (in progress)' : ''}</option>`).join('');
+  sel.disabled = false;
+  sel.addEventListener('change', () => renderCases(sel.value));
+  $('cases-more').addEventListener('click', toggleTable);
+  setupThresholds();
+  renderCases(CM.shown[CM.shown.length - 1]);
+  status('cases-status', '');
+}
+
+// Two-handle slider: the left handle is where yellow starts, the right where red starts.
+function setupThresholds() {
+  const yIn = $('thr-yel'), rIn = $('thr-red'), max = THR_STEPS.length - 1;
+  yIn.max = rIn.max = max;
+  const pos = v => THR_STEPS.indexOf(v);
+  const sync = () => {
+    const yi = pos(YEL_MIN), ri = pos(RED_MIN);
+    yIn.value = yi; rIn.value = ri;
+    yIn.setAttribute('aria-valuetext', nCases(YEL_MIN, YEL_MIN));
+    rIn.setAttribute('aria-valuetext', nCases(RED_MIN, RED_MIN));
+    // When the handles overlap, put on top the one with more room to move away.
+    yIn.classList.toggle('top', yi > max - ri);
+    const pct = i => `${(100 * i / max).toFixed(2)}%`, a = pct(yi), b = pct(ri);
+    $('thr-track').style.background =
+      `linear-gradient(to right, ${CLS.grn.color} 0 ${a}, ${CLS.yel.color} ${a} ${b}, ${CLS.red.color} ${b} 100%)`;
+    $('thr-read').innerHTML = ['grn', 'yel', 'red'].map(c =>
+      `<span><i class="sw" style="background:${CLS[c].color}"></i>${esc(clsRange(c))}</span>`).join('');
+  };
+  let frame = 0;
+  const update = () => { sync(); cancelAnimationFrame(frame); frame = requestAnimationFrame(() => renderCases(caseState.T)); };
+  yIn.addEventListener('input', () => { YEL_MIN = THR_STEPS[Math.min(+yIn.value, pos(RED_MIN) - 1)]; update(); });
+  rIn.addEventListener('input', () => { RED_MIN = THR_STEPS[Math.max(+rIn.value, pos(YEL_MIN) + 1)]; update(); });
+  $('thr-reset').textContent = `Reset to ${THR_DEFAULT.yel} and ${THR_DEFAULT.red}`;
+  $('thr-reset').addEventListener('click', () => { YEL_MIN = THR_DEFAULT.yel; RED_MIN = THR_DEFAULT.red; update(); });
+  sync();
+  $('thresh').disabled = false;
+}
+
+function renderCases(T) {
+  caseState.T = T;
+  const res = jhuWeek(CM, T);
+  caseState.res = res;
+  const all = [...res.values()];
+  const count = c => all.filter(d => d.cls === c).length;
+  const red = count('red'), yel = count('yel');
+  const grn = GEO.counties.filter(f => (res.get(f.id) || NO_CASES).cls === 'grn').length; // includes counties with no data
+  const new2 = d3.sum(all, d => d.n2);
+  const nStates = new Set(all.filter(d => d.n2 > 0).map(d => d.st)).size;
+  const isLatest = T === CM.shown[CM.shown.length - 1];
+
+  $('cases-title').textContent =
+    red ? `${plural(red, 'county', 'counties')} reported ${RED_MIN} or more measles cases in the past 2 weeks`
+    : yel ? `${plural(yel, 'county', 'counties')} reported ${YEL_MIN} or more measles cases in the past 2 weeks`
+    : `No county reported ${YEL_MIN} or more measles cases in the past 2 weeks`;
+  $('cases-sub').textContent =
+    `${isLatest ? 'Latest available week' : 'Week'} ending ${fmtDateLong(T)}` +
+    `${T >= TODAY ? ' (week still in progress, so counts may rise)' : ''}. ` +
+    (nStates ? `Counties with cases in the past 2 weeks are in ${plural(nStates, 'state', 'states')}. ` : '') +
+    'Laboratory-confirmed cases compiled by the Johns Hopkins University Measles Tracking Team.';
+
+  const tiles = [['red', red], ['yel', yel], ['grn', grn]].map(([c, n]) =>
+    `<div class="stat"><div class="n">${fmtN(n)}</div>` +
+    `<div class="k"><i class="sw" style="background:${CLS[c].color}"></i><span>${n === 1 ? 'county' : 'counties'}: ${esc(clsLabel(c))}</span></div></div>`);
+  tiles.push(`<div class="stat"><div class="n">${fmtN(new2)}</div><div class="k"><span>cases in the past 2 weeks, all counties</span></div></div>`);
+  $('cases-stats').innerHTML = tiles.join('');
+
+  casesMap.paths.attr('fill', d => CLS[(res.get(d.id) || NO_CASES).cls].color);
+  casesMap.svg.attr('aria-label', `Map of US counties colored by measles cases in the past 2 weeks, week ending ${fmtDate(T)}. ${red} red, ${yel} yellow, ${grn} green counties.`);
+
+  const rows = all.filter(d => d.n2 > 0)
+    .sort((a, b) => d3.descending(a.n2, b.n2) || d3.descending(a.n1, b.n1) || d3.descending(a.cum, b.cum));
+  $('cases-tbl-title').textContent = `Counties with new cases in the past 2 weeks (${fmtN(rows.length)})`;
+  $('cases-table').tBodies[0].innerHTML = rows.length ? rows.map((d, i) =>
+    `<tr${i >= TABLE_ROWS ? ' data-extra hidden' : ''}><td><i class="sw" style="background:${CLS[d.cls].color};margin-right:8px;vertical-align:-2px"></i>${esc(GEO.countyName.get(d.g) || d.g)}</td>` +
+    `<td>${esc(stName(d.st))}</td><td class="r">${fmtN(d.n1)}</td><td class="r">${fmtN(d.n2)}</td><td class="r">${fmtN(d.cum)}</td></tr>`).join('')
+    : `<tr><td colspan="5">No counties with new cases in the past 2 weeks.</td></tr>`;
+  const more = $('cases-more');
+  more.hidden = rows.length <= TABLE_ROWS;
+  more.setAttribute('aria-expanded', 'false');
+  more.textContent = `Show all ${fmtN(rows.length)} counties`;
+  caseState.nRows = rows.length;
+}
+
+function toggleTable() {
+  const more = $('cases-more');
+  const open = more.getAttribute('aria-expanded') !== 'true';
+  $('cases-table').querySelectorAll('tr[data-extra]').forEach(tr => { tr.hidden = !open; });
+  more.setAttribute('aria-expanded', open);
+  more.textContent = open ? `Show top ${TABLE_ROWS}` : `Show all ${fmtN(caseState.nRows)} counties`;
+}
+
+// ---------------------------------------------------------------------------
+// 2. Coverage maps (shared scale)
+// ---------------------------------------------------------------------------
+function renderLegend() {
+  $('cov-legend').innerHTML = '<span>MMR coverage</span><div class="ramp">' +
+    BIN_LABELS.map((l, i) => `<div class="bin"><i style="background:${BIN_COLORS[i]}"></i><span>${esc(l)}</span></div>`).join('') +
+    '<div class="bin nd"><i></i><span>No data</span></div></div>';
+}
+
+const yearOf = t => t instanceof Date ? t.getUTCFullYear()
+  : (typeof t === 'number' || typeof t === 'bigint') ? new Date(Number(t) * 864e5).getUTCFullYear()
+  : +String(t).slice(0, 4);
+const schoolYear = y => `${y}–${String(y + 1).slice(2)}`;
+
+async function loadKG() {
+  const {parquetReadObjects} = await import(SRC.hyparquet);
+  const file = await (await fetchOk(SRC.kg)).arrayBuffer();
+  const rows = await parquetReadObjects({file, columns: ['geography', 'time', 'wapo_county_vax_rate']});
+  const latest = new Map();
+  for (const r of rows) {
+    const v = Number(r.wapo_county_vax_rate);
+    const g = String(r.geography ?? '');
+    if (g.length !== 5 || !Number.isFinite(v)) continue;
+    const yr = yearOf(r.time);
+    const prev = latest.get(g);
+    if (!prev || yr > prev.yr) latest.set(g, {v, yr});
+  }
+  let dropped = 0;
+  for (const [g, d] of latest) if (d.v < MIN_PLAUSIBLE) { latest.delete(g); dropped++; }
+  // Wisconsin: use Wisconsin DHS school assessment data in place of the Washington Post values.
+  const wiKG = WI && WI.kindergarten && WI.kindergarten.values;
+  if (wiKG && Object.keys(wiKG).length) {
+    for (const g of [...latest.keys()]) if (g.startsWith(WI_ST)) latest.delete(g);
+    for (const [g, d] of Object.entries(wiKG)) {
+      const v = Number(d && d.v);
+      if (/^\d{5}$/.test(g) && Number.isFinite(v) && v >= MIN_PLAUSIBLE) latest.set(g, {v, yr: WI.kindergarten.start_year, wi: true, label: d.label});
+    }
+  }
+  return {latest, dropped};
+}
+
+function renderKG({latest, dropped}) {
+  const m = makeMap('map-kg');
+  m.paths.attr('fill', d => { const r = latest.get(d.id); return r ? covColor(r.v) : NODATA; });
+  bindTip(m, g => {
+    const r = latest.get(g);
+    const name = `<b>${esc(countyLabel(g))}</b>`;
+    if (!r) return `${name}<div class="meta">No kindergarten data</div>`;
+    if (r.wi) return `${name}${tipRow('Kindergarten MMR', r.label || pct(r.v))}<div class="meta">Met the 2-dose MMR requirement · ${esc(WI.kindergarten.period)} school year · Wisconsin DHS</div>`;
+    return `${name}${tipRow('Kindergarten MMR', pct(r.v))}<div class="meta">${esc(schoolYear(r.yr))} school year</div>`;
+  });
+  const vals = [...latest.values()];
+  const below = vals.filter(d => d.v < 95).length;
+  const yrs = d3.rollups(vals, v => v.length, d => d.yr).sort((a, b) => b[1] - a[1]).slice(0, 2).map(d => schoolYear(d[0]));
+  $('kg-big').textContent = `${fmtN(below)} of ${fmtN(vals.length)}`;
+  $('kg-bigk').textContent = `counties with data are below 95% coverage (${Math.round(100 * below / vals.length)}%)`;
+  $('cov-title').textContent = `Kindergarten MMR coverage is below 95% in ${fmtN(below)} of ${fmtN(vals.length)} counties with data`;
+  if (yrs.length) $('kg-note').textContent += ` Most counties: ${yrs.join(' or ')} school year.`;
+  if (vals.some(d => d.wi)) $('kg-note').textContent += ` Wisconsin: Wisconsin DHS school immunization assessment, kindergartners meeting the 2-dose MMR requirement, ${WI.kindergarten.period} school year.`;
+  if (dropped) $('kg-note').textContent += ` ${plural(dropped, 'county value', 'county values')} under ${MIN_PLAUSIBLE}% treated as data errors and not shown.`;
+  m.svg.attr('aria-label', `Map of kindergarten MMR coverage by county. ${below} of ${vals.length} counties with data are below 95%.`);
+  status('kg-status', '');
+}
+
+async function loadIIS() {
+  const settled = await Promise.allSettled(IIS.map(async s => {
+    const rows = d3.csvParse(await getGzText(IIS_BASE + s.path));
+    let vals = rows
+      .filter(r => (r.geography || '').length === 5 && r.geography.startsWith(s.st) && (!s.age || r.age === s.age) && r.suppressed_flag !== '1')
+      .map(r => ({g: r.geography, t: (r.time || '').slice(0, 10), v: num(r[s.col])}))
+      .filter(r => Number.isFinite(r.v) && /^\d{4}-\d{2}-\d{2}$/.test(r.t));
+    if (!vals.length) throw new Error('no county values');
+    const t = d3.max(vals, r => r.t);
+    vals = vals.filter(r => r.t === t);
+    if (d3.max(vals, r => r.v) <= 1.5) vals.forEach(r => { r.v *= 100; }); // stored as proportions
+    const dropped = vals.filter(r => r.v < MIN_PLAUSIBLE).length;
+    vals = vals.filter(r => r.v >= MIN_PLAUSIBLE);
+    return {...s, t, dateLabel: fmtDate(t), vals, dropped};
+  }));
+  const ok = [], failed = [];
+  settled.forEach((r, i) => r.status === 'fulfilled' ? ok.push(r.value) : failed.push(IIS[i].name));
+  // Wisconsin: Wisconsin Immunization Registry county data from Wisconsin DHS.
+  const wiIIS = WI && WI.iis && WI.iis.values;
+  if (wiIIS) {
+    const all = Object.entries(wiIIS)
+      .map(([g, d]) => ({g, v: Number(d && d.v), label: d && d.label}))
+      .filter(r => /^\d{5}$/.test(r.g) && r.g.startsWith(WI_ST) && Number.isFinite(r.v));
+    const vals = all.filter(r => r.v >= MIN_PLAUSIBLE);
+    if (vals.length) ok.push({st: WI_ST, name: 'Wisconsin', who: '24-month-olds, 1+ dose', dateLabel: WI.iis.period, vals, dropped: all.length - vals.length, wi: true});
+  }
+  if (!ok.length) throw new Error('No state registry files could be read');
+  return {ok, failed};
+}
+
+function renderIIS({ok, failed}) {
+  const val = new Map();
+  for (const s of ok) for (const r of s.vals) val.set(r.g, {v: r.v, label: r.label, s});
+  const m = makeMap('map-iis');
+  m.paths.attr('fill', d => { const r = val.get(d.id); return r ? covColor(r.v) : NODATA; });
+  bindTip(m, g => {
+    const r = val.get(g);
+    const name = `<b>${esc(countyLabel(g))}</b>`;
+    if (!r) return `${name}<div class="meta">No registry data</div>`;
+    return `${name}${tipRow('MMR coverage', r.label || pct(r.v))}<div class="meta">${esc(r.s.who)} · ${esc(r.s.name)} registry, ${esc(r.s.dateLabel)}</div>`;
+  });
+  const n = val.size;
+  const med = d3.median([...val.values()], d => d.v);
+  const nStates = ok.filter(s => s.name !== 'New York City').length;
+  $('iis-big').textContent = pct(med);
+  $('iis-bigk').textContent = `median county coverage across ${fmtN(n)} counties in ${nStates} states${ok.some(s => s.name === 'New York City') ? ' and New York City' : ''}`;
+  $('iis-table').tBodies[0].innerHTML = ok.slice().sort((a, b) => d3.ascending(a.name, b.name)).map(s =>
+    `<tr><td>${esc(s.name)}</td><td>${esc(s.who)}</td><td>${esc(s.dateLabel)}</td><td class="r">${fmtN(s.vals.length)}</td></tr>`).join('');
+  if (ok.some(s => s.wi)) $('iis-note').textContent += ` Wisconsin: Wisconsin Immunization Registry county data from Wisconsin DHS, ${WI.iis.period}.`;
+  const dropped = d3.sum(ok, s => s.dropped);
+  $('iis-excluded').textContent =
+    'Not shown: ' + IIS_NOT_SHOWN.map(([st, why]) => `${st} (${why})`).join('; ') + '.' +
+    (failed.length ? ` Could not load: ${failed.join(', ')}.` : '') +
+    (dropped ? ` ${plural(dropped, 'county value', 'county values')} under ${MIN_PLAUSIBLE}% treated as data errors and not shown.` : '');
+  m.svg.attr('aria-label', `Map of MMR coverage among young children from state registries. ${n} counties with data.`);
+  status('iis-status', '');
+}
+
+function renderLatestBrief(text) {
+  const rows = d3.csvParse(text).filter(r => /^https:\/\/speakerdeck\.com\//.test(r.source_url || '') && /^\d{4}-\d{2}-\d{2}$/.test(r.report_date || ''));
+  if (!rows.length) return;
+  const r = rows.reduce((a, b) => b.report_date > a.report_date ? b : a);
+  const a = $('latest-brief');
+  a.href = r.source_url;
+  a.textContent = `Latest report: ${fmtDateLong(r.report_date)}`;
+  a.hidden = false;
+}
+
+// ---------------------------------------------------------------------------
+// Load everything; each section fails on its own.
+// ---------------------------------------------------------------------------
+renderLegend();
+const geoP = getJSON(SRC.topo).then(t => (GEO = buildGeo(t)));
+const fail = (id, what) => err => { console.error(err); status(id, `Could not load ${what}. ${err.message || err}`, true); };
+
+async function loadCases() {
+  const {parquetReadObjects} = await import(SRC.hyparquet);
+  const file = await (await fetchOk(SRC.cases)).arrayBuffer();
+  return parquetReadObjects({file, columns: ['geography', 'date', 'source', 'value']});
+}
+
+getText(SRC.manifest).then(renderLatestBrief).catch(err => console.warn('VMoC manifest', err));
+Promise.all([loadCases(), geoP]).then(([rows]) => initCases(rows)).catch(fail('cases-status', 'JHU county case data'));
+Promise.all([loadKG(), geoP]).then(([kg]) => renderKG(kg)).catch(fail('kg-status', 'kindergarten data'));
+Promise.all([loadIIS(), geoP]).then(([iis]) => renderIIS(iis)).catch(fail('iis-status', 'state registry data'));
+$('loaded-at').textContent = `Data loaded ${new Date().toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'})}.`;
+}
+</script>
+</body>
+</html>
