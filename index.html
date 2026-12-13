@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measles resources | PopHIVE</title>
-<meta name="description" content="State and county measles cases from the Johns Hopkins University Measles Tracking Team, Yale VMoC measles reports, county MMR vaccination coverage for kindergartners and young children, and AAP guidance on early MMR doses. Data load live from PopHIVE repositories.">
+<meta name="description" content="State measles activity, public health alerts on early MMR vaccination for infants 6–11 months, Yale VMoC situation briefs, Johns Hopkins U.S. Measles Tracker case counts, and county MMR vaccination coverage for kindergartners and young children.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -16,6 +16,7 @@
   --navy:#00356b;--sky:#bedeff;--lime:#d6ef4a;--gold:#ffc232;--pink:#fecdd0;--lilac:#eadafa;
   --ink:#1c2330;--muted:#4d4d4d;--faint:#666;--line:#d7dce3;--bg2:#f4f7fb;
   --red:#d73027;--yel:#ffc232;--blu:#74add1;--nodata:#e2e2e2;
+  --state-neutral:#e6e9ef;--state-flagged:#dfe4ec;--state-selected:#cfe4ff;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -57,41 +58,40 @@ section + section{border-top:1px solid var(--line)}
 .label{font-size:14px;font-weight:500;color:var(--faint);margin-bottom:6px}
 .sub{color:var(--muted);margin-top:8px;max-width:75ch}
 .note{color:var(--faint);font-size:14px;max-width:80ch;margin-top:12px}
-.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:20px 0 4px}
-.controls label{font-size:14px;font-weight:500;color:var(--muted);margin-right:8px}
-select{font:inherit;font-size:16px;min-height:44px;padding:8px 36px 8px 12px;border:1px solid #b9c2cf;border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+.controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin:20px 0 10px;padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.controls .field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.controls label{font-size:14px;font-weight:500;color:var(--muted)}
+select{font:inherit;font-size:15px;min-height:40px;padding:6px 34px 6px 12px;border:1px solid #b9c2cf;border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+.rule-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-left:auto}
+.rule-key svg{flex:none}
+.linkbtn{font:inherit;font-size:14px;min-height:34px;padding:4px 12px;border:1px solid #b9c2cf;border-radius:6px;background:#fff;color:var(--navy);cursor:pointer;font-weight:500}
+.linkbtn:hover{background:#fff;border-color:var(--navy)}
 
-/* Threshold slider: two range inputs stacked on one track; only the thumbs take pointer events. */
-.thresh{border:0;margin:0;padding:0;flex:1 1 340px;max-width:560px}
-.thresh legend{float:left;width:100%;padding:0;font-size:14px;font-weight:500;color:var(--muted)}
-.thresh:disabled{opacity:.5}
-.dual{position:relative;height:44px;clear:both}
-.dual .track{position:absolute;left:12px;right:12px;top:17px;height:10px;border-radius:5px;background:var(--nodata)}
-.dual input{position:absolute;left:0;top:10px;width:100%;height:24px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
-.dual input.top{z-index:1}
-.dual input::-webkit-slider-runnable-track{height:24px;background:none;border:0}
-.dual input::-moz-range-track{height:24px;background:none;border:0}
-.dual input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--navy);box-shadow:0 1px 3px rgba(0,30,70,.35);cursor:grab}
-.dual input::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--navy);box-shadow:0 1px 3px rgba(0,30,70,.35);cursor:grab}
-.dual input:focus{outline:none}
-.dual input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--gold);outline-offset:2px}
-.dual input:focus-visible::-moz-range-thumb{outline:3px solid var(--gold);outline-offset:2px}
-.thr-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--muted)}
-.thr-read span{display:inline-flex;gap:6px;align-items:center}
-.thr-read .sw{margin-top:0}
-.linkbtn{font:inherit;font-size:14px;min-height:32px;padding:4px 12px;border:1px solid #b9c2cf;border-radius:6px;background:#fff;color:var(--navy);cursor:pointer}
-.linkbtn:hover{background:var(--bg2)}
-
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:18px 0 8px}
-.stat .n{font:600 clamp(30px,4vw,42px)/1 "Source Serif 4",Georgia,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 24px;margin:18px 0 10px}
+.stat .n{font:600 clamp(28px,3.6vw,40px)/1 "Source Serif 4",Georgia,serif;color:var(--navy);font-variant-numeric:tabular-nums}
 .stat .k{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:14px;margin-top:6px}
-.sw{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none;margin-top:3px;border:1px solid rgba(0,0,0,.15)}
 
 .mapbox{position:relative}
 svg.map{display:block;width:100%;height:auto;aspect-ratio:975/610}
 .counties path{stroke:#fff;stroke-width:.35px;vector-effect:non-scaling-stroke}
 path.states,path.nation{fill:none;stroke:#8c8c8c;stroke-width:.7px;vector-effect:non-scaling-stroke;pointer-events:none}
 path.hover{fill:none;stroke:#111;stroke-width:2px;vector-effect:non-scaling-stroke;pointer-events:none}
+.state-polys path{fill:var(--state-neutral);stroke:#fff;stroke-width:1.1px;vector-effect:non-scaling-stroke;transition:fill .12s ease}
+.state-polys path.flagged{fill:var(--state-flagged);cursor:pointer}
+.state-polys path.flagged:hover{fill:#d3dce8}
+.state-polys path.selected{fill:var(--state-selected)}
+path.selected-outline{fill:none;stroke:var(--navy);stroke-width:2.3px;vector-effect:non-scaling-stroke;pointer-events:none}
+.leaders line{stroke:var(--navy);stroke-width:1.1px;stroke-dasharray:2 2;opacity:.7;pointer-events:none;vector-effect:non-scaling-stroke}
+
+.caution-marker{cursor:pointer}
+.caution-marker .hit{fill:transparent}
+.caution-marker .ring{fill:none;stroke:var(--navy);stroke-width:2.2px;opacity:0;transition:opacity .12s ease}
+.caution-marker:hover .tri,.caution-marker:focus-visible .tri{transform:scale(1.13)}
+.caution-marker.selected .ring{opacity:1;fill:rgba(0,53,107,.12)}
+.caution-marker .tri{transition:transform .12s ease;filter:drop-shadow(0 2px 3px rgba(0,30,70,.26))}
+.caution-marker:focus{outline:none}
+.caution-marker:focus-visible .ring{opacity:1;stroke:var(--gold);stroke-width:3px}
+
 .status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:15px;background:rgba(255,255,255,.85)}
 .status.err{color:var(--red)}
 .status[hidden]{display:none}
@@ -99,12 +99,71 @@ path.hover{fill:none;stroke:#111;stroke-width:2px;vector-effect:non-scaling-stro
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:500;color:var(--muted);font-size:14px;border-bottom:1px solid #b9c2cf}
-td.r,th.r{text-align:right}
-#cases-table td:first-child{white-space:nowrap}
-.tblwrap{margin-top:26px}
-.tblwrap h3{margin-bottom:10px}
-.morebtn{font:inherit;font-size:15px;font-weight:500;min-height:44px;margin-top:12px;padding:8px 16px;border:1px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
-.morebtn:hover{background:var(--bg2)}
+td.r,th.r{text-align:right;white-space:nowrap}
+.tblwrap{margin-top:24px}
+.filterbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:14px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.filterbar .pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filterbar .pills-label{font-size:13px;font-weight:500;color:var(--muted);margin-right:4px}
+.pill{font:inherit;font-size:13px;font-weight:500;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid #b9c2cf;background:#fff;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.pill:hover{background:#eef4fc;border-color:var(--navy)}
+.pill[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill .mini-tri{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--gold);border:1px solid rgba(0,30,70,.45)}
+.pill[aria-pressed="true"] .mini-tri{border-color:#fff}
+.tblhead{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+
+#alerts-table th,#alerts-table td{padding:10px 10px}
+#alerts-table th{border-bottom:2px solid #b9c2cf;white-space:nowrap}
+td.jcol{min-width:210px}
+td.gcol{min-width:320px;max-width:560px}
+tr.state-row{background:#f5f8fc}
+tr.state-row.clickable{cursor:pointer}
+tr.state-row.clickable:hover{background:#eaf1fb}
+tr.state-row td{border-top:1px solid #c5cfdc;border-bottom:1px solid #c5cfdc}
+tr.state-row .jname{font-weight:600;color:var(--navy);font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+tr.county-row td.jcol{padding-left:28px}
+tr.county-row .jname{font-weight:500;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+tr.county-row.has-alert{background:#fffdf4}
+tr.empty-counties td{padding-left:28px;color:var(--faint);font-size:14px;font-style:italic}
+.jmeta{font-size:13px;color:var(--muted);margin-top:3px;font-weight:400}
+.drill-hint{font-size:13px;font-weight:500;color:var(--navy);margin-top:4px;display:inline-block}
+
+.tag{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.45;white-space:nowrap}
+a.tag{text-decoration:none}
+a.tag:hover{text-decoration:underline}
+.tag.cases{background:#fde2e1;color:#8a1c16;border:1px solid #f5b9b6}
+.tag.alert{background:#fff1c2;color:#5c4100;border:1px solid #e6c660}
+.tag.lvl{background:#e8eef6;color:var(--navy)}
+.tag.vmoc{background:var(--lime);color:#14233d;font-weight:600;border:1px solid #b9d32e}
+
+.guidance-item + .guidance-item{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.guidance-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:4px}
+.guidance-head a{font-weight:600}
+.guidance-date{font-size:13px;color:var(--faint)}
+.guidance-date a{color:var(--faint);font-weight:400}
+.guidance-body{font-size:14px;color:var(--ink);line-height:1.48}
+.claim-item + .claim-item{margin-top:6px}
+.cite-links{font-size:13px;color:var(--muted)}
+.cite-links a{font-weight:500}
+.no-guidance{color:var(--faint);font-size:13.5px}
+.th-src{display:block;font-size:12px;font-weight:400;color:var(--faint)}
+.county-alert-callout{margin-top:8px;padding:7px 10px;border-radius:6px;background:#fff9e2;border:1px solid #ecd688;font-size:13.5px}
+
+.vmoc-box{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #cdd6e2;border-left:4px solid var(--navy)}
+.guidance-block + .vmoc-box{margin-top:10px}
+.vmoc-box:first-child{margin-top:0}
+.vmoc-head{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:5px}
+.vmoc-bl{font-size:14px;color:var(--ink);line-height:1.48}
+details.vmoc-details{margin-top:7px;border:0;border-radius:0;padding:0}
+details.vmoc-details[open]{padding-bottom:0}
+details.vmoc-details > summary{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:26px;font-size:13px;font-weight:500;color:var(--navy);list-style:none}
+details.vmoc-details > summary::-webkit-details-marker{display:none}
+details.vmoc-details > summary::before{content:"▸";font-size:12px;transition:transform .12s ease}
+details.vmoc-details[open] > summary::before{transform:rotate(90deg)}
+.vmoc-cols{margin-top:8px;display:grid;gap:8px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.vmoc-sec-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--navy);margin-bottom:2px}
+.vmoc-cols ul{margin:0;padding-left:18px}
+.vmoc-cols li{margin:2px 0}
+.vmoc-cols li.hi-mmr{background:#fff8db;padding:1px 5px;border-radius:4px}
 
 /* Coverage */
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 6px;font-size:14px;color:var(--muted)}
@@ -129,18 +188,21 @@ details table{font-size:14px}
 footer{background:var(--navy);color:#dbe7ff;font-size:14px;padding:22px 0}
 footer a{color:#fff}
 
-#tip{position:fixed;z-index:10;max-width:280px;background:#fff;color:var(--ink);border:1px solid #b9c2cf;border-radius:8px;box-shadow:0 6px 20px rgba(0,30,70,.18);padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none}
-#tip b{display:block;color:var(--navy);font-size:15px}
+#tip{position:fixed;z-index:20;max-width:310px;background:#fff;color:var(--ink);border:1px solid #b9c2cf;border-radius:8px;box-shadow:0 6px 20px rgba(0,30,70,.18);padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none}
+#tip b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
 #tip .row{display:flex;justify-content:space-between;gap:16px}
 #tip .row span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
-#tip .meta{color:var(--faint);font-size:13px;margin-top:4px}
+#tip .meta{color:var(--faint);font-size:13px;margin-top:5px}
+#tip .cta{color:var(--navy);font-weight:500;font-size:13px;margin-top:4px}
 
 @media (max-width:860px){
   .links,.grid2{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:600px){
-  table{font-size:13px}
-  th,td{padding:7px 6px}
+@media (max-width:720px){
+  table{font-size:13.5px}
+  th,td,#alerts-table th,#alerts-table td{padding:8px 6px}
+  td.gcol{min-width:240px}
+  .rule-key{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -184,46 +246,70 @@ footer a{color:#fff}
 <main>
   <section id="cases" aria-labelledby="cases-title">
     <div class="wrap">
-      <p class="label">Measles cases by state and county · Johns Hopkins University</p>
-      <h2 id="cases-title">Loading case data…</h2>
-      <p class="sub" id="cases-sub">Laboratory-confirmed cases compiled by the Johns Hopkins University Measles Tracking Team.</p>
+      <p class="label">State-level overview · <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> · <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC briefs</a> · <a href="data/health_alerts.csv">Cited public health advisories</a></p>
+      <h2 id="cases-title">Loading state case data…</h2>
+      <p class="sub" id="cases-sub">Checking 4-week state totals from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> and cited state and county health advisories.</p>
 
       <div class="controls">
-        <div><label for="week">Week ending</label><select id="week" disabled></select></div>
-        <fieldset class="thresh" id="thresh" disabled>
-          <legend>Color thresholds: cases in the past 4 weeks</legend>
-          <div class="dual">
-            <div class="track" id="thr-track"></div>
-            <input type="range" id="thr-yel" min="0" max="0" step="1" aria-label="Yellow county threshold starts at">
-            <input type="range" id="thr-red" min="0" max="0" step="1" aria-label="Red state threshold starts at">
-          </div>
-          <div class="thr-read"><span id="thr-read" class="thr-read"></span><button type="button" class="linkbtn" id="thr-reset">Reset to 3 and 50</button></div>
-        </fieldset>
+        <div class="field">
+          <label for="week">Week ending</label>
+          <select id="week" disabled></select>
+        </div>
+        <div class="rule-key" aria-label="Caution icon rule">
+          <svg width="20" height="18" viewBox="-12 -12 24 22" aria-hidden="true">
+            <path d="M0 -9.5 L10 8.5 Q10.6 9.6 9.3 9.6 L-9.3 9.6 Q-10.6 9.6 -10 8.5 Z" fill="#ffc232" stroke="#00356b" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="-1.15" y="-3.8" width="2.3" height="6.2" rx="1.1" fill="#00356b"/>
+            <circle cx="0" cy="5.4" r="1.3" fill="#00356b"/>
+          </svg>
+          <span><strong>Caution icon:</strong> 50+ state cases in past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>) <em>or</em> cited <a href="data/health_alerts.csv">state/county alert</a></span>
+        </div>
       </div>
 
       <div class="stats" id="cases-stats" aria-live="polite"></div>
 
       <div class="mapbox">
-        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="Map of US states and counties colored by measles cases in the past 4 weeks"></svg>
-        <p class="status" id="cases-status">Loading county boundaries and case data…</p>
+        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="State-level US map with clickable caution icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
+        <p class="status" id="cases-status">Loading state boundaries and JHU case data…</p>
       </div>
 
-      <div class="tblwrap">
-        <h3 id="cases-tbl-title">Counties with new cases in the past 4 weeks</h3>
+      <div class="tblwrap" id="details-panel">
+        <div class="filterbar">
+          <div class="pills" id="state-pills" role="group" aria-label="Filter table by flagged state"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="linkbtn" id="expand-all-btn" aria-pressed="false">Expand counties for all flagged states</button>
+            <button type="button" class="linkbtn" id="clear-filter-btn" hidden>Show all flagged states</button>
+          </div>
+        </div>
+
+        <div class="tblhead">
+          <h3 id="cases-tbl-title">Flagged states</h3>
+          <p class="jmeta" id="cases-tbl-meta"></p>
+        </div>
+
         <div class="scroll">
-          <table id="cases-table">
-            <thead><tr><th>County</th><th>State</th><th class="r">Past week</th><th class="r">Past 4 weeks</th><th class="r">State, past 4 weeks</th><th class="r">Since Jan 2025</th></tr></thead>
+          <table id="alerts-table" aria-live="polite">
+            <thead>
+              <tr>
+                <th>Jurisdiction</th>
+                <th class="r">Past week<span class="th-src"><a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Tracker</a></span></th>
+                <th class="r">Past 4 weeks<span class="th-src"><a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Tracker</a></span></th>
+                <th class="r">Since Jan 2025<span class="th-src"><a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Tracker</a></span></th>
+                <th>State situation brief (<a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC</a>) &amp; cited early-MMR guidance</th>
+              </tr>
+            </thead>
             <tbody></tbody>
           </table>
         </div>
-        <button type="button" class="morebtn" id="cases-more" aria-controls="cases-table" aria-expanded="false" hidden>Show all counties</button>
+        <p class="note" id="cases-tbl-footnote"></p>
       </div>
 
       <p class="note">
-        <strong>How the map is colored.</strong> Counts are laboratory-confirmed cases in the selected week and the 3 weeks before it (4 weeks total), by the date health departments reported them. Weeks end on Saturday.
-        Colors follow the thresholds set with the slider. By default, an entire state turns red when the state reports 50 or more cases in the past 4 weeks; in other states, counties with 3 or more cases in the past 4 weeks are yellow and counties with 0–2 cases are blue. Counties with no cases reported since January 2025 count as 0.
-        State totals include cases reported without a county. On the county map and table, cases reported for a multi-county health district or region are placed in one of its counties, usually the largest, and most cases reported without a county are not assigned to a county.
-        Source: JHU Measles Tracking Team Data Repository at Johns Hopkins University (<a href="https://github.com/CSSEGISandData/measles_data">CSSEGISandData/measles_data</a>, CC BY 4.0), compiled in the <a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_measles">PopHIVE/Ingest measles bundle</a>.
+        <strong>Sources &amp; methodology.</strong>
+        State and county case counts are laboratory-confirmed cases compiled by the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins University U.S. Measles Tracker</a> for the selected week ending Saturday and the 3 weeks before it (4 weeks total).
+        State 4-week totals come directly from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a> state series (not a sum of county rows, because state totals include cases reported without an assigned county).
+        A state receives a caution icon when its 4-week state total is 50 or more (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>), or when the state or any county within it has a cited public health advisory in <a href="data/health_alerts.csv"><code>data/health_alerts.csv</code></a> (each claim links directly to its official health department publication).
+        State situation briefs load live from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC Measles Special Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports" target="_blank" rel="noopener"><code>PopHIVE/VMOC_Measles</code></a>).
+        Clicking a caution icon filters the table to that state's total, Yale VMoC brief, and statewide guidance, followed by all <strong>counties of concern</strong> in that state: every county with 1 or more cases in the past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>) plus any county with its own cited county-level guidance.
       </p>
     </div>
   </section>
@@ -244,7 +330,7 @@ footer a{color:#fff}
             <svg class="map" id="map-kg" viewBox="0 0 975 610" role="img" aria-label="Map of kindergarten MMR coverage by county"></svg>
             <p class="status" id="kg-status">Loading kindergarten data…</p>
           </div>
-          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post, in the PopHIVE/Ingest childhood immunization bundle. Each county shows its latest school year. Connecticut reports by planning region, which these county boundaries do not include.</p>
+          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post, in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
         </figure>
 
         <figure class="panel" aria-labelledby="iis-title">
@@ -255,7 +341,7 @@ footer a{color:#fff}
             <svg class="map" id="map-iis" viewBox="0 0 975 610" role="img" aria-label="Map of MMR coverage among young children from state immunization registries"></svg>
             <p class="status" id="iis-status">Loading state registry data…</p>
           </div>
-          <p class="note" id="iis-note">MMR coverage among children about 2 years old (usually 1 or more doses) from state immunization information system (IIS) dashboards, collected in PopHIVE/state_iis_scrapers. Age window and data date differ by state, so compare counties within a state more than across states.</p>
+          <p class="note" id="iis-note">MMR coverage among children about 2 years old (usually 1 or more doses) from state immunization information system (IIS) dashboards, collected in <a href="https://github.com/PopHIVE/state_iis_scrapers/tree/main/data" target="_blank" rel="noopener">PopHIVE/state_iis_scrapers</a>. Age window and data date differ by state, so compare counties within a state more than across states.</p>
           <details>
             <summary>States, age groups and data dates</summary>
             <div class="scroll">
@@ -277,11 +363,15 @@ footer a{color:#fff}
       <div class="srcs">
         <div>
           <h3>Measles cases</h3>
-          <p>JHU Measles Tracking Team Data Repository at Johns Hopkins University (<a href="https://github.com/CSSEGISandData/measles_data">CSSEGISandData/measles_data</a>, CC BY 4.0), via the <a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_measles">PopHIVE/Ingest measles bundle</a> (<code>measles_county.parquet</code> and <code>measles_state.parquet</code>).</p>
+          <p>Johns Hopkins University <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">U.S. Measles Tracker</a> (International Vaccine Access Center and Center for Systems Science and Engineering; data repository: <a href="https://github.com/CSSEGISandData/measles_data" target="_blank" rel="noopener">CSSEGISandData/measles_data</a>, CC BY 4.0).</p>
+        </div>
+        <div>
+          <h3>State briefs &amp; health advisories</h3>
+          <p><a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC Measles Special Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank" rel="noopener">PopHIVE/VMOC_Measles</a>), and state and local health department early-MMR advisories cited inline (<a href="data/health_alerts.csv">data/health_alerts.csv</a>).</p>
         </div>
         <div>
           <h3>Kindergarten MMR coverage</h3>
-          <p>The Washington Post school vaccination data, via the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet">PopHIVE/Ingest childhood immunization bundle</a>. Wisconsin: <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx">Wisconsin DHS School Immunization Assessment Data</a>.</p>
+          <p>The Washington Post school vaccination data, via the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet">PopHIVE/Ingest childhood immunization bundle</a>. Wisconsin: <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx">Wisconsin DHS School Immunization Assessment Data</a>. Connecticut planning-region to county crosswalk (<a href="data/ct_crosswalk.csv">data/ct_crosswalk.csv</a>): <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>.</p>
         </div>
         <div>
           <h3>Registry (IIS) MMR coverage</h3>
@@ -302,7 +392,8 @@ footer a{color:#fff}
 
 <div id="tip" role="tooltip" hidden></div>
 
-<!-- Wisconsin DHS county data, built by scripts/build_wisconsin.R (DHS files can't be fetched from a browser) -->
+<!-- Curated state and county early-MMR health advisories & Wisconsin DHS county MMR data -->
+<script src="data/health_alerts.js" charset="utf-8"></script>
 <script src="data/wisconsin_mmr.js" charset="utf-8"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -313,12 +404,15 @@ footer a{color:#fff}
 // ---------------------------------------------------------------------------
 const INGEST = 'https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/';
 const IIS_BASE = 'https://raw.githubusercontent.com/PopHIVE/state_iis_scrapers/main/data/';
+const VMOC_RAW = 'https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/main/';
+const VMOC_GH_REPORTS = 'https://github.com/PopHIVE/VMOC_Measles/blob/main/data/json/reports/';
 const SRC = {
   topo: 'https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-albers-10m.json',
   cases: INGEST + 'bundle_measles/dist/measles_county.parquet', // JHU rows: source == JHU_SOURCE
   stateCases: INGEST + 'bundle_measles/dist/measles_state.parquet',
   kg: INGEST + 'bundle_childhood_immunizations/dist/wapo_vax_counties.parquet',
-  manifest: 'https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/main/raw/manifest.csv',
+  manifest: VMOC_RAW + 'raw/manifest.csv',
+  vmocReports: VMOC_RAW + 'data/json/reports/',
   hyparquet: 'https://cdn.jsdelivr.net/npm/hyparquet@1.33.1/+esm',
 };
 const JHU_SOURCE = 'jhu_measles_cases';
@@ -348,6 +442,33 @@ const IIS = [
 const WI = window.WISCONSIN_MMR;
 const WI_ST = '55';
 
+// Connecticut reports kindergarten MMR rates for its 9 planning regions (09110–09190, Census county
+// equivalents since 2022), while us-atlas@3.0.1 draws the 8 historical counties (09001–09015).
+// Exact 2020 Census town-population weights across all 169 CT municipalities (see data/ct_crosswalk.csv):
+//   Crosswalk: https://github.com/CT-Data-Collaborative/2022-tract-crosswalk
+//   Populations: https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv
+const CT_PLANNING_REGIONS = {
+  '09110': 'Capitol Planning Region',
+  '09120': 'Greater Bridgeport Planning Region',
+  '09130': 'Lower Connecticut River Valley Planning Region',
+  '09140': 'Naugatuck Valley Planning Region',
+  '09150': 'Northeastern Connecticut Planning Region',
+  '09160': 'Northwest Hills Planning Region',
+  '09170': 'South Central Connecticut Planning Region',
+  '09180': 'Southeastern Connecticut Planning Region',
+  '09190': 'Western Connecticut Planning Region',
+};
+const CT_COUNTY_FROM_REGIONS = {
+  '09001': [['09190', 590749], ['09120', 325774], ['09140', 40883]],  // Fairfield County (957,406)
+  '09003': [['09110', 827269], ['09140', 60847],  ['09160', 11395]],  // Hartford County (899,511)
+  '09005': [['09160', 101070], ['09140', 54332],  ['09190', 29770]],  // Litchfield County (185,172)
+  '09007': [['09130', 164250]],                                       // Middlesex County (164,250)
+  '09009': [['09170', 570455], ['09140', 294373]],                    // New Haven County (864,828)
+  '09011': [['09180', 256006], ['09130', 9975],   ['09150', 2569]],   // New London County (268,550)
+  '09013': [['09110', 149006], ['09150', 781]],                       // Tolland County (149,787)
+  '09015': [['09150', 91986],  ['09180', 24422]],                     // Windham County (116,408)
+};
+
 const IIS_NOT_SHOWN = [
   ['Tennessee', 'its ages 2–3 MMR rate (county median about 41%) appears to use a different method and is not comparable'],
   ['Washington', 'MMR values in the published file are not on a percent scale'],
@@ -357,25 +478,34 @@ const IIS_NOT_SHOWN = [
 // Values under this are treated as data errors (e.g. 0% or 1% county coverage).
 const MIN_PLAUSIBLE = 20;
 
-// Case classes by cases in the past 4 weeks. An entire state turns red when its 4-week state
-// total is at least RED_MIN; in other states, counties are yellow at YEL_MIN+ and blue below YEL_MIN.
-// Counties with no reported cases count as 0 (blue unless their state is red).
-// Colors checked for color-vision deficiency separation (blue / yellow / red).
-// The slider sets YEL_MIN (county) and RED_MIN (state); its positions are the values in THR_STEPS.
+// State-level caution map rule: 50+ state cases in past 4 weeks (state series) OR cited health alert.
 const LOOKBACK_WEEKS = 4;
-const THR_STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000];
-const THR_DEFAULT = {yel: 3, red: 50};
-let YEL_MIN = THR_DEFAULT.yel, RED_MIN = THR_DEFAULT.red;
-const CLS = {red: {color:'#d73027'}, yel: {color:'#ffc232'}, blu: {color:'#74add1'}};
-const nCases = (lo, hi) => lo === hi ? `${fmtN(lo)} ${lo === 1 ? 'case' : 'cases'}` : `${fmtN(lo)}–${fmtN(hi)} cases`;
-const thrLabel = c => c === 'red' ? `State: ${fmtN(RED_MIN)}+ cases (entire state)`
-  : c === 'yel' ? `County: ${fmtN(YEL_MIN)}+ cases`
-  : `County: ${YEL_MIN === 1 ? '0 cases' : `0–${fmtN(YEL_MIN - 1)} cases`}`;
-const caseClass = (n4, stRed) => stRed ? 'red' : n4 >= YEL_MIN ? 'yel' : 'blu';
-const NO_CASES = {n1: 0, n4: 0, cum: 0}; // county not in the JHU data
-const NO_STATE_CASES = {n1: 0, n4: 0, cum: 0, isRed: false};
+const STATE_THR = 50;
 const NODATA = '#e2e2e2';
-const TABLE_ROWS = 10; // county table rows shown before "Show all"
+const RAW_ALERTS = (window.HEALTH_ALERTS && Array.isArray(window.HEALTH_ALERTS.alerts))
+  ? window.HEALTH_ALERTS.alerts : [];
+
+// Optical nudges in 975x610 Albers USA space; `callout: true` draws a leader line for small coastal states.
+const STATE_NUDGE = {
+  '06': {dx: -4, dy: 6},
+  '09': {dx: 32, dy: 16, callout: true},  // CT
+  '10': {dx: 38, dy: 4,  callout: true},  // DE
+  '11': {dx: 44, dy: 24, callout: true},  // DC
+  '12': {dx: 15, dy: 6},                  // FL
+  '15': {dx: 0,  dy: 0},                  // HI
+  '16': {dx: 0,  dy: 12},                 // ID
+  '21': {dx: 6,  dy: 3},                  // KY
+  '22': {dx: -8, dy: -4},                 // LA
+  '24': {dx: 42, dy: 14, callout: true},  // MD
+  '25': {dx: 34, dy: -6, callout: true},  // MA
+  '26': {dx: 6,  dy: 14},                 // MI (Lower Peninsula)
+  '33': {dx: 24, dy: -16, callout: true}, // NH
+  '34': {dx: 30, dy: -4, callout: true},  // NJ
+  '36': {dx: -2, dy: -2},                 // NY
+  '44': {dx: 32, dy: 4,  callout: true},  // RI
+  '50': {dx: -14, dy: -22, callout: true},// VT
+  '51': {dx: 6,  dy: 4},                  // VA
+};
 
 // Coverage scale: PopHIVE magma, binned; lower coverage is darker.
 const BINS = [80, 85, 90, 95];
@@ -429,10 +559,32 @@ function status(id, msg, isErr) {
 // Geography (pre-projected Albers USA, 975 x 610)
 // ---------------------------------------------------------------------------
 let GEO;
+function largestPartCentroid(path, feature) {
+  const geom = feature.geometry;
+  if (!geom) return path.centroid(feature);
+  if (geom.type === 'MultiPolygon') {
+    let best = null, bestArea = -1;
+    for (const coords of geom.coordinates) {
+      const poly = {type: 'Polygon', coordinates: coords};
+      const a = path.area(poly);
+      if (a > bestArea) { bestArea = a; best = poly; }
+    }
+    if (best) return path.centroid(best);
+  }
+  return path.centroid(feature);
+}
+
 function buildGeo(topo) {
   const path = d3.geoPath();
   const counties = topojson.feature(topo, topo.objects.counties).features;
   const states = topojson.feature(topo, topo.objects.states).features;
+  const anchors = new Map();
+  for (const f of states) {
+    const [cx, cy] = largestPartCentroid(path, f);
+    if (!Number.isFinite(cx) || !Number.isFinite(cy)) continue;
+    const n = STATE_NUDGE[f.id] || {dx: 0, dy: 0};
+    anchors.set(f.id, {cx, cy, x: cx + (n.dx || 0), y: cy + (n.dy || 0), callout: !!n.callout});
+  }
   return {
     path, counties, states,
     D: new Map(counties.map(f => [f.id, path(f)])),
@@ -442,6 +594,7 @@ function buildGeo(topo) {
     stateName: new Map(states.map(f => [f.id, f.properties.name])),
     stateFips: new Map(states.map(f => [f.properties.name, f.id])),
     countyName: new Map(counties.map(f => [f.id, f.properties.name])),
+    anchors,
   };
 }
 const stName = st => GEO.stateName.get(st) || st;
@@ -484,10 +637,15 @@ const countyLabel = g => `${GEO.countyName.get(g) || g}, ${stName(g.slice(0, 2))
 const tipRow = (k, v) => `<div class="row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`;
 
 // ---------------------------------------------------------------------------
-// 1. JHU state and county cases
+// 1. State-level measles caution map, Yale VMoC briefs & cited advisories
 // ---------------------------------------------------------------------------
-// The bundle holds weekly new laboratory-confirmed cases per state and per county (weeks end
-// Saturday). Every county or state that has reported a case has a row for every week (0 if none).
+const CITE = {
+  jhuTracker: 'https://publichealth.jhu.edu/ivac/measles-tracker',
+  alertsCsv: 'data/health_alerts.csv',
+  vmocDeck: 'https://speakerdeck.com/ysph_vmoc',
+  vmocRepo: 'https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports',
+};
+
 function jhuModel(countyRows, stateRows) {
   const recs = [];
   for (const r of countyRows) {
@@ -504,173 +662,726 @@ function jhuModel(countyRows, stateRows) {
     const st = GEO.stateFips.get(name);
     if (st) stRecs.push({st, t, v: Math.max(0, v)});
   }
+  const weeks = [...new Set([...stRecs.map(r => r.t), ...recs.map(r => r.t)])].sort();
   return {
-    weeks: [...new Set(recs.map(r => r.t))].sort(),
+    weeks,
     byCounty: d3.rollup(recs, v => d3.sum(v, r => r.v), r => r.g, r => r.t),
     byState: d3.rollup(stRecs, v => d3.sum(v, r => r.v), r => r.st, r => r.t),
     byUS: d3.rollup(usRecs, v => d3.sum(v, r => r.v), r => r.t),
   };
 }
 
-// Compute 4-week state and county case totals ending week T. Any state with RED_MIN or more
-// cases in the past 4 weeks turns red across all of its counties; otherwise counties are
-// classified by their own 4-week count against YEL_MIN.
-function jhuWeek(M, T) {
+let CM, stateMapParts;
+let caseUI = {
+  T: null,
+  selectedState: null,
+  expandAllCounties: false,
+  snapshot: null,
+  vmocByState: null,
+};
+
+function computeSnapshot(T) {
   const win = Array.from({length: LOOKBACK_WEEKS}, (_, i) => shift(T, -7 * i));
+  const stateAlertsBySt = d3.group(RAW_ALERTS.filter(a => a.level === 'state'), a => a.state_fips);
+  const countyAlertsBySt = d3.group(RAW_ALERTS.filter(a => a.level === 'county'), a => a.state_fips);
+  const countyAlertsByFips = d3.group(RAW_ALERTS.filter(a => a.level === 'county'), a => a.geography);
+
+  const countyTotals = new Map();
+  for (const [g, byWeek] of CM.byCounty) {
+    let cum = 0;
+    for (const [t, v] of byWeek) if (t <= T) cum += v;
+    const n1 = byWeek.get(T) ?? 0;
+    const n4 = d3.sum(win, t => byWeek.get(t) ?? 0);
+    if (cum > 0 || n4 > 0) countyTotals.set(g, {g, st: g.slice(0, 2), n1, n4, cum});
+  }
+
   const states = new Map();
-  for (const [st, byWeek] of M.byState) {
-    let cum = 0;
-    for (const [t, v] of byWeek) if (t <= T) cum += v;
-    const n1 = byWeek.get(T) ?? 0;
-    const n4 = d3.sum(win, t => byWeek.get(t) ?? 0);
-    states.set(st, {st, cum, n1, n4, isRed: n4 >= RED_MIN});
+  for (const f of GEO.states) {
+    const st = f.id;
+    const byWeek = CM.byState.get(st);
+    let cum = 0, n1 = 0, n4 = 0;
+    if (byWeek) {
+      for (const [t, v] of byWeek) if (t <= T) cum += v;
+      n1 = byWeek.get(T) ?? 0;
+      n4 = d3.sum(win, t => byWeek.get(t) ?? 0);
+    }
+    const stAlerts = stateAlertsBySt.get(st) || [];
+    const coAlerts = countyAlertsBySt.get(st) || [];
+    const highCases = n4 >= STATE_THR;
+    const hasAlert = stAlerts.length > 0 || coAlerts.length > 0;
+    const flagged = highCases || hasAlert;
+
+    const concernFips = new Set();
+    for (const [g, c] of countyTotals) if (c.st === st && c.n4 >= 1) concernFips.add(g);
+    for (const a of coAlerts) if (/^\d{5}$/.test(a.geography)) concernFips.add(a.geography);
+
+    const countiesOfConcern = [...concernFips].map(g => {
+      const c = countyTotals.get(g) || {g, st, n1: 0, n4: 0, cum: 0};
+      const cAlerts = countyAlertsByFips.get(g) || [];
+      const rawName = GEO.countyName.get(g) || CT_PLANNING_REGIONS[g] || (cAlerts[0] && cAlerts[0].county_name) || g;
+      return {
+        g, st,
+        name: /County|Parish|Borough|City|Area|Municipality|Planning Region/i.test(rawName) ? rawName : `${rawName} County`,
+        n1: c.n1, n4: c.n4, cum: c.cum,
+        alerts: cAlerts,
+      };
+    }).sort((a, b) =>
+      d3.descending(a.alerts.length > 0 ? 1 : 0, b.alerts.length > 0 ? 1 : 0)
+      || d3.descending(a.n4, b.n4)
+      || d3.descending(a.n1, b.n1)
+      || d3.descending(a.cum, b.cum)
+      || d3.ascending(a.name, b.name)
+    );
+
+    const countySum4 = d3.sum([...countyTotals.values()].filter(c => c.st === st), c => c.n4);
+    states.set(st, {
+      st, name: stName(st), n1, n4, cum, countySum4,
+      highCases, hasAlert, flagged,
+      stateAlerts: stAlerts, countyAlerts: coAlerts, countiesOfConcern,
+    });
   }
-  const counties = new Map();
-  for (const [g, byWeek] of M.byCounty) {
-    let cum = 0;
-    for (const [t, v] of byWeek) if (t <= T) cum += v;
-    if (!cum) continue;
-    const st = g.slice(0, 2);
-    const n1 = byWeek.get(T) ?? 0;
-    const n4 = d3.sum(win, t => byWeek.get(t) ?? 0);
-    const stInfo = states.get(st) || NO_STATE_CASES;
-    counties.set(g, {g, st, cum, n1, n4, st4: stInfo.n4, cls: caseClass(n4, stInfo.isRed)});
-  }
-  const us4 = M.byUS.size ? d3.sum(win, t => M.byUS.get(t) ?? 0)
+
+  const us4 = CM.byUS.size ? d3.sum(win, t => CM.byUS.get(t) ?? 0)
     : d3.sum([...states.values()], s => s.n4);
-  return {counties, states, us4};
+  const flaggedList = [...states.values()].filter(s => s.flagged)
+    .sort((a, b) => d3.descending(a.n4, b.n4) || d3.descending(a.hasAlert ? 1 : 0, b.hasAlert ? 1 : 0) || d3.ascending(a.name, b.name));
+
+  return {T, states, flaggedList, us4};
 }
 
-let CM, casesMap, caseState = {T: null, counties: new Map(), states: new Map()};
+function hideStateTip() {
+  tip.hidden = true;
+  if (stateMapParts) stateMapParts.hoverPath.attr('d', null);
+}
+function positionStateTip(ev) {
+  const pad = 14, w = tip.offsetWidth, ht = tip.offsetHeight;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + ht > innerHeight - 8) y = ev.clientY - ht - pad;
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = Math.max(8, y) + 'px';
+}
 
-function countyInfo(g) {
-  const st = g.slice(0, 2);
-  const s = caseState.states.get(st) || NO_STATE_CASES;
-  const c = caseState.counties.get(g) || NO_CASES;
-  return {n1: c.n1, n4: c.n4, cum: c.cum, st4: s.n4, stRed: s.isRed, cls: caseClass(c.n4, s.isRed)};
+function stateTipHtml(st) {
+  if (!caseUI.snapshot) return '';
+  const s = caseUI.snapshot.states.get(st);
+  if (!s) return '';
+  const reasons = [];
+  if (s.highCases) reasons.push(`${fmtN(STATE_THR)}+ cases in past 4 weeks`);
+  if (s.stateAlerts.length) reasons.push(`${plural(s.stateAlerts.length, 'state-level advisory', 'state-level advisories')}`);
+  if (s.countyAlerts.length) reasons.push(`${plural(s.countyAlerts.length, 'county advisory', 'county advisories')}`);
+  const meta = s.flagged
+    ? `<div class="meta"><strong>Caution flag:</strong> ${esc(reasons.join(' · '))}</div>` +
+      `<div class="cta">${caseUI.selectedState === st ? 'Click to clear state filter' : 'Click caution icon to filter table below'}</div>`
+    : `<div class="meta">Under ${fmtN(STATE_THR)} cases in the past 4 weeks and no early-MMR alert in table.</div>`;
+  return `<b>${esc(s.name)}</b>` +
+    tipRow('Past week (JHU state series)', fmtN(s.n1)) +
+    tipRow('Past 4 weeks (JHU state series)', fmtN(s.n4)) +
+    tipRow('Since Jan 2025', fmtN(s.cum)) +
+    tipRow('Counties of concern', fmtN(s.countiesOfConcern.length)) +
+    meta;
+}
+
+function makeStateMap(svgId) {
+  const svg = d3.select('#' + svgId);
+  svg.selectAll('*').remove();
+  const statePolys = svg.append('g').attr('class', 'state-polys')
+    .selectAll('path').data(GEO.states, d => d.id).join('path')
+    .attr('d', d => GEO.stateD.get(d.id))
+    .on('pointermove', (ev, d) => {
+      if (ev.pointerType && ev.pointerType !== 'mouse') return;
+      tip.innerHTML = stateTipHtml(d.id);
+      tip.hidden = false;
+      stateMapParts.hoverPath.attr('d', GEO.stateD.get(d.id));
+      positionStateTip(ev);
+    })
+    .on('pointerleave', hideStateTip)
+    .on('click', (ev, d) => {
+      hideStateTip();
+      const s = caseUI.snapshot && caseUI.snapshot.states.get(d.id);
+      if (s && s.flagged) toggleStateFilter(d.id);
+    });
+  svg.append('path').attr('class', 'nation').attr('d', GEO.nationD);
+  const hoverPath = svg.append('path').attr('class', 'hover');
+  const selectedOutline = svg.append('path').attr('class', 'selected-outline');
+  const leaders = svg.append('g').attr('class', 'leaders');
+  const markers = svg.append('g').attr('class', 'markers');
+  return {svg, statePolys, hoverPath, selectedOutline, leaders, markers};
+}
+
+function toggleStateFilter(st, scrollIntoView = false) {
+  caseUI.selectedState = (caseUI.selectedState === st) ? null : st;
+  renderCasesView();
+  if (scrollIntoView && caseUI.selectedState) {
+    $('details-panel').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+}
+
+function renderCites(citations, fallbackLabel, fallbackUrl) {
+  const list = Array.isArray(citations) && citations.length
+    ? citations
+    : (fallbackUrl ? [{label: fallbackLabel || 'Source', url: fallbackUrl}] : []);
+  if (!list.length) return '';
+  return ` <span class="cite-links">[${list.map(ci =>
+    `<a href="${esc(ci.url)}" target="_blank" rel="noopener">${esc(ci.label)}</a>`
+  ).join('; ')}]</span>`;
+}
+
+function renderClaimsHtml(a) {
+  if (Array.isArray(a.claims) && a.claims.length) {
+    return a.claims.map(cl =>
+      `<div class="claim-item">${esc(cl.text)}${renderCites(cl.citations, a.title, a.url)}</div>`
+    ).join('');
+  }
+  return `<div class="claim-item">${esc(a.summary || '')}${renderCites(null, a.title, a.url)}</div>`;
+}
+
+function renderAlertBlock(a) {
+  return `<div class="guidance-item">` +
+    `<div class="guidance-head">` +
+      `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` +
+      (a.date_label ? `<span class="guidance-date">(<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.date_label)}</a>)</span>` : '') +
+    `</div>` +
+    `<div class="guidance-body">${renderClaimsHtml(a)}</div>` +
+  `</div>`;
+}
+
+function renderFlagBadges(s) {
+  const out = [];
+  if (s.highCases) {
+    out.push(`<a class="tag cases" href="${CITE.jhuTracker}" target="_blank" rel="noopener" title="Source: Johns Hopkins U.S. Measles Tracker">${fmtN(STATE_THR)}+ cases (4 wks)</a>`);
+  }
+  if (s.stateAlerts.length) {
+    out.push(`<a class="tag alert" href="${esc(s.stateAlerts[0].url)}" target="_blank" rel="noopener">State guidance</a>`);
+  }
+  if (s.countyAlerts.length) {
+    out.push(`<a class="tag alert" href="${esc(s.countyAlerts[0].url)}" target="_blank" rel="noopener">${plural(s.countyAlerts.length, 'county alert', 'county alerts')}</a>`);
+  }
+  return out.join(' ');
+}
+
+// Yale VMoC report JSON loader & state parser
+const VMOC = {
+  manifest: null,
+  reportCache: new Map(),
+};
+
+function cleanVmocText(str) {
+  let t = String(str ?? '').replace(/(^|\s)•\s+([a-z])/g, (_, pre, ch) => (pre ? ' ' : '') + 'o' + ch);
+  t = t.replace(/:([A-Z])/g, ': $1');
+  t = t.replace(/[◷⌖▣▥⬡⌕◎⌁▰✓◈■▪●]+/g, ' ').replace(/\s+/g, ' ').trim();
+  t = t.replace(/^[•\-\u2022!]\s*/, '').replace(/\s+[•!i]$/, '').trim();
+  return t;
+}
+
+function clipText(str, maxLen) {
+  const s = String(str ?? '').trim();
+  if (s.length <= maxLen) return s;
+  const sub = s.slice(0, maxLen);
+  const dot = sub.lastIndexOf('. ');
+  if (dot >= maxLen * 0.55) return sub.slice(0, dot + 1);
+  const sp = sub.lastIndexOf(' ');
+  return (sp > 0 ? sub.slice(0, sp) : sub).replace(/[,;:\s]+$/, '') + '…';
+}
+
+function repairUnclosedParen(item, fullFlat) {
+  const opens = (item.match(/\(/g) || []).length;
+  const closes = (item.match(/\)/g) || []).length;
+  if (opens > closes) {
+    const anchor = item.slice(-20);
+    const idx = fullFlat.indexOf(anchor);
+    if (idx !== -1) {
+      const tail = fullFlat.slice(idx + anchor.length, idx + anchor.length + 60);
+      const m = tail.match(/^\s*([^)]*\)\.?)/);
+      if (m) return (item + ' ' + m[1].trim()).replace(/\(\s+/g, '(');
+    }
+  }
+  return item;
+}
+
+function cleanVmocItems(contentList, fullFlat) {
+  const out = [];
+  let prevWasBareBullet = false;
+  for (const raw of (contentList || [])) {
+    const s = String(raw ?? '').trim();
+    if (!s || s === 'i' || s === '!') continue;
+    if (s === '•' || s === '■' || s === '▪') { prevWasBareBullet = true; continue; }
+    const isLeadingLowerO = /^•\s+[a-z]/.test(s);
+    if (isLeadingLowerO && out.length) {
+      out[out.length - 1] = out[out.length - 1].replace(/\s+$/, '') + ' o' + s.replace(/^•\s+/, '');
+      prevWasBareBullet = false;
+      continue;
+    }
+    const startsWithBullet = prevWasBareBullet || (/^[•■▪●]/.test(s) && !isLeadingLowerO);
+    prevWasBareBullet = false;
+    let c = cleanVmocText(s);
+    if (!c || c.length <= 2) continue;
+    c = repairUnclosedParen(c, fullFlat);
+
+    const last = out[out.length - 1];
+    if (last && last.endsWith(':') && c.length < 42 && !c.endsWith('.')) {
+      out[out.length - 1] = last + ' ' + c;
+    } else if (last && /:\s+[^.]+$/.test(last) && c.length < 36 && !c.endsWith('.') && /^[A-Z][a-z]+\s+[\d(+]/.test(c)) {
+      out[out.length - 1] = last + ', ' + c;
+    } else if (last && !/[.!?)]$/.test(last) && !startsWithBullet) {
+      out[out.length - 1] = last + ' ' + c;
+    } else {
+      out.push(c);
+    }
+  }
+  return out;
+}
+
+function parseVmocReport(d, manifestRow) {
+  const bySt = new Map();
+  if (!GEO || !d || !Array.isArray(d.slides)) return bySt;
+  const stateNames = [...GEO.stateFips.keys()].sort((a, b) => b.length - a.length);
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const titlePat = new RegExp(
+    '^(?:UNITED\\s+STATES\\s*[\\-\\u2013\\u2014]\\s*)?(' + stateNames.map(escRe).join('|') + ')(?:\\s+STATE)?\\s+(?:MEASLES\\s+OUTBREAK|OUTBREAK|\\(202\\d(?:[\\-\\u2013]202\\d)?\\))',
+    'i'
+  );
+  const upperToFips = new Map(stateNames.map(n => [n.toUpperCase(), GEO.stateFips.get(n)]));
+  const reportUrl = d.source_url || (manifestRow && manifestRow.source_url) || '';
+  const jsonGhUrl = VMOC_GH_REPORTS + encodeURIComponent(d.report_id || manifestRow.report_id) + '.json';
+
+  const ensureRec = st => {
+    if (!bySt.has(st)) {
+      bySt.set(st, {
+        st,
+        reportId: d.report_id || manifestRow.report_id,
+        reportDate: d.report_date || manifestRow.report_date,
+        reportUrl,
+        jsonGhUrl,
+        spotlightSlides: [],
+        newsSlides: [],
+        dataCurrent: '',
+        bottomLine: '',
+        context: [],
+        severity: [],
+        vaxResponse: [],
+        news: [],
+      });
+    }
+    return bySt.get(st);
+  };
+
+  for (const sl of d.slides) {
+    const txt = String(sl.full_slide_text || '');
+    const fullFlat = cleanVmocText(txt.replace(/\n/g, ' '));
+    const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) continue;
+
+    let matchedSt = null;
+    for (const l of lines.slice(0, 4)) {
+      const m = l.match(titlePat);
+      if (m) {
+        matchedSt = upperToFips.get(m[1].toUpperCase()) || null;
+        break;
+      }
+    }
+    if (matchedSt) {
+      const rec = ensureRec(matchedSt);
+      if (!rec.spotlightSlides.includes(sl.slide_number)) rec.spotlightSlides.push(sl.slide_number);
+      for (const ns of (sl.narrative_sections || [])) {
+        const h = String(ns.heading || '').toUpperCase().trim();
+        const items = cleanVmocItems(ns.content, fullFlat);
+        if (!items.length) continue;
+        if (h === 'DATA CURRENT' && !rec.dataCurrent) {
+          const mDc = items[0].match(/^(\d{1,2}\s+[A-Z]{3,9}\s+202\d)/i);
+          rec.dataCurrent = mDc ? mDc[1] : items[0].slice(0, 28);
+        } else if ((h === 'BOTTOM LINE' || h === 'ASSESSMENT') && !rec.bottomLine) {
+          rec.bottomLine = items[0].split(/\bSOURCES?\b[:\s·]/i)[0].trim();
+        } else if (['OUTBREAK CONTEXT', 'WHERE CASES ARE CONCENTRATED', 'GEOGRAPHIC SPREAD', "WHERE IT'S GROWING", 'SITUATION OVERVIEW', 'BACKGROUND', 'CURRENT SITUATION'].some(k => h.includes(k))) {
+          for (const it of items) if (!rec.context.includes(it)) rec.context.push(it);
+        } else if (['SEVERITY', 'SURVEILLANCE', 'KEY EPIDEMIOLOGIC'].some(k => h.includes(k))) {
+          for (const it of items) if (!rec.severity.includes(it)) rec.severity.push(it);
+        } else if (['VACCINATION', 'STATE RESPONSE', 'MEASLES IN PREGNANCY'].some(k => h.includes(k))) {
+          for (const it of items) if (!rec.vaxResponse.includes(it)) rec.vaxResponse.push(it);
+        }
+      }
+    }
+
+    if (lines.slice(0, 2).some(l => /NEWS UPDATES:\s*US|MEASLES IN THE NEWS/i.test(l))) {
+      let curSt = null, buf = [];
+      const flush = () => {
+        if (curSt && buf.length) {
+          const joined = cleanVmocText(buf.join(' '));
+          if (joined) {
+            const rec = ensureRec(curSt);
+            if (!rec.newsSlides.includes(sl.slide_number)) rec.newsSlides.push(sl.slide_number);
+            rec.news.push(joined);
+          }
+        }
+      };
+      for (const l of lines.slice(1)) {
+        const stHit = (l === l.toUpperCase()) ? upperToFips.get(l) : null;
+        if (stHit) { flush(); curSt = stHit; buf = []; }
+        else if (curSt) buf.push(l);
+      }
+      flush();
+    }
+  }
+  return bySt;
+}
+
+async function fetchVmocReportMap(manifestRow) {
+  const id = manifestRow.report_id;
+  if (!VMOC.reportCache.has(id)) {
+    const p = getJSON(SRC.vmocReports + encodeURIComponent(id) + '.json')
+      .then(json => parseVmocReport(json, manifestRow))
+      .catch(err => {
+        console.warn('Could not load VMoC report JSON', id, err);
+        return new Map();
+      });
+    VMOC.reportCache.set(id, p);
+  }
+  return VMOC.reportCache.get(id);
+}
+
+let vmocReqSeq = 0;
+async function updateVmocForWeek(T) {
+  if (!VMOC.manifest || !VMOC.manifest.length || !T) return;
+  const seq = ++vmocReqSeq;
+  const cutoff = shift(T, 3);
+  const eligible = VMOC.manifest.filter(r => r.report_date <= cutoff);
+  const picked = (eligible.length ? eligible : VMOC.manifest.slice(0, 1)).slice(-3).reverse();
+  const maps = await Promise.all(picked.map(fetchVmocReportMap));
+  if (seq !== vmocReqSeq) return;
+
+  const merged = new Map();
+  maps.forEach((mp, idx) => {
+    for (const [st, info] of mp) {
+      if (!merged.has(st)) merged.set(st, {...info, isFallbackReport: idx > 0});
+    }
+  });
+  caseUI.vmocByState = merged;
+  renderCasesView();
+}
+
+const isEarlyMmrBullet = txt => /6[\-\u2013\u2014]11\s*month|6\s+through\s+11\s*month|6\s+to\s+11\s*month|early[\s\-]+MMR|zero\s+dose|dose\s*0\b/i.test(txt);
+
+function renderVmocBlock(v, autoOpen) {
+  if (!v) return '';
+  const allSlides = [...new Set([...v.spotlightSlides, ...v.newsSlides])];
+  const firstSlide = v.spotlightSlides[0] || v.newsSlides[0] || '';
+  const slideLabel = allSlides.length === 1
+    ? `Slide ${allSlides[0]}`
+    : allSlides.length > 1
+    ? `Slides ${allSlides.join(', ')}`
+    : '';
+  const deckHref = v.reportUrl
+    ? `${v.reportUrl}${firstSlide && /^https:\/\/speakerdeck\.com\//.test(v.reportUrl) ? `?slide=${firstSlide}` : ''}`
+    : '';
+  const reportLink = deckHref
+    ? `<a href="${esc(deckHref)}" target="_blank" rel="noopener"><strong>${esc(fmtDate(v.reportDate))} report${slideLabel ? ` (${slideLabel})` : ''}</strong></a>`
+    : `<span><strong>${esc(fmtDate(v.reportDate))} report${slideLabel ? ` (${slideLabel})` : ''}</strong></span>`;
+
+  const lead = v.bottomLine || v.context[0] || (v.news[0] ? clipText(v.news[0], 260) : '');
+  const sections = [];
+  if (v.context.length) {
+    sections.push(`<div><div class="vmoc-sec-title">Outbreak context &amp; spread</div><ul>` +
+      v.context.map(x => `<li${isEarlyMmrBullet(x) ? ' class="hi-mmr"' : ''}>${esc(x)}</li>`).join('') + `</ul></div>`);
+  }
+  if (v.severity.length) {
+    sections.push(`<div><div class="vmoc-sec-title">Severity &amp; surveillance</div><ul>` +
+      v.severity.map(x => `<li>${esc(x)}</li>`).join('') + `</ul></div>`);
+  }
+  if (v.vaxResponse.length) {
+    sections.push(`<div><div class="vmoc-sec-title">Vaccination &amp; state response</div><ul>` +
+      v.vaxResponse.map(x => `<li${isEarlyMmrBullet(x) ? ' class="hi-mmr"' : ''}>${esc(x)}</li>`).join('') + `</ul></div>`);
+  }
+  if (v.news.length && (v.bottomLine || v.context.length)) {
+    sections.push(`<div><div class="vmoc-sec-title">Curated US news brief</div><ul>` +
+      v.news.map(x => `<li>${esc(clipText(x, 360))}</li>`).join('') + `</ul></div>`);
+  }
+
+  const detailsHtml = sections.length
+    ? `<details class="vmoc-details"${autoOpen ? ' open' : ''}>` +
+        `<summary>${autoOpen ? 'Yale VMoC state details' : 'Expand VMoC outbreak context, severity & response'}</summary>` +
+        `<div class="vmoc-cols">${sections.join('')}</div>` +
+      `</details>`
+    : '';
+
+  return `<div class="vmoc-box">` +
+    `<div class="vmoc-head">` +
+      `<span class="tag vmoc">Yale VMoC brief</span>` +
+      reportLink +
+      (v.dataCurrent ? `<span>· Data current: ${esc(v.dataCurrent)}</span>` : '') +
+      (v.isFallbackReport ? `<span>· most recent VMoC mention</span>` : '') +
+      `<span>· <a href="${esc(v.jsonGhUrl)}" target="_blank" rel="noopener">extracted JSON</a></span>` +
+    `</div>` +
+    (lead ? `<div class="vmoc-bl">${esc(lead)}</div>` : '') +
+    detailsHtml +
+  `</div>`;
+}
+
+const inlineCautionSvg = `<svg width="16" height="15" viewBox="-12 -12 24 22" aria-hidden="true" style="flex:none">` +
+  `<path d="M0 -9.5 L10 8.5 Q10.6 9.6 9.3 9.6 L-9.3 9.6 Q-10.6 9.6 -10 8.5 Z" fill="#ffc232" stroke="#00356b" stroke-width="1.8" stroke-linejoin="round"/>` +
+  `<rect x="-1.15" y="-3.8" width="2.3" height="6.2" rx="1.1" fill="#00356b"/>` +
+  `<circle cx="0" cy="5.4" r="1.3" fill="#00356b"/></svg>`;
+
+function renderStateAndCountiesRows(s, isOverviewMode) {
+  const rows = [];
+  const stateGuidanceHtml = s.stateAlerts.length
+    ? `<div class="guidance-block">${s.stateAlerts.map(renderAlertBlock).join('')}</div>`
+    : `<div class="guidance-block"><span class="no-guidance">Flagged for ${fmtN(STATE_THR)}+ cases in the past 4 weeks (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)${s.countyAlerts.length ? ' and county guidance cited below' : ''}.</span></div>`;
+
+  const vmocInfo = caseUI.vmocByState && caseUI.vmocByState.get(s.st);
+  const vmocHtml = renderVmocBlock(vmocInfo, !isOverviewMode);
+
+  const countyAlertPreview = (isOverviewMode && !caseUI.expandAllCounties && s.countyAlerts.length)
+    ? `<div class="county-alert-callout"><strong>County-specific guidance in ${esc(s.name)}:</strong>` +
+      s.countyAlerts.map(a =>
+        `<div style="margin-top:6px"><a href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.jurisdiction)}</strong></a> ` +
+        `<span class="guidance-date">(<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.date_label)}</a>)</span>` +
+        `<div style="margin-top:2px">${renderClaimsHtml(a)}</div></div>`
+      ).join('') + `</div>`
+    : '';
+
+  const nConcern = s.countiesOfConcern.length;
+  const drillText = isOverviewMode && !caseUI.expandAllCounties
+    ? `<span class="drill-hint">Click to view ${nConcern ? plural(nConcern, 'county of concern', 'counties of concern') : 'state details'} →</span>`
+    : '';
+  const diffNote = (s.n4 !== s.countySum4 && (!isOverviewMode || caseUI.expandAllCounties))
+    ? `<div class="jmeta"><a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU state total</a>: ${fmtN(s.n4)} · <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">County rows</a> sum to ${fmtN(s.countySum4)}</div>`
+    : `<div class="jmeta">${nConcern ? `${plural(nConcern, 'county of concern', 'counties of concern')} (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)` : `0 counties with 1+ case (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)`}</div>`;
+
+  rows.push(
+    `<tr class="state-row${isOverviewMode && !caseUI.expandAllCounties ? ' clickable' : ''}" data-st="${esc(s.st)}">` +
+      `<td class="jcol">` +
+        `<div class="jname">${inlineCautionSvg}<span>${esc(s.name)}</span><span class="tag lvl">State total</span></div>` +
+        `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">${renderFlagBadges(s)}</div>` +
+        diffNote +
+        drillText +
+      `</td>` +
+      `<td class="r"><strong>${fmtN(s.n1)}</strong></td>` +
+      `<td class="r"><strong>${fmtN(s.n4)}</strong></td>` +
+      `<td class="r"><strong>${fmtN(s.cum)}</strong></td>` +
+      `<td class="gcol">${stateGuidanceHtml}${countyAlertPreview}${vmocHtml}</td>` +
+    `</tr>`
+  );
+
+  if (!isOverviewMode || caseUI.expandAllCounties) {
+    if (!s.countiesOfConcern.length) {
+      rows.push(
+        `<tr class="empty-counties"><td colspan="5">` +
+        `0 counties in ${esc(s.name)} reported 1+ new case in the past 4 weeks (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>), and 0 county-level advisories are listed in <a href="${CITE.alertsCsv}"><code>data/health_alerts.csv</code></a>.` +
+        `</td></tr>`
+      );
+    } else {
+      for (const c of s.countiesOfConcern) {
+        const hasCoAlert = c.alerts.length > 0;
+        const cGuidance = hasCoAlert
+          ? c.alerts.map(renderAlertBlock).join('')
+          : `<span class="no-guidance">1+ case in past 4 weeks (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)</span>`;
+        const whyCounty = [];
+        if (hasCoAlert) whyCounty.push(`<a class="tag alert" href="${esc(c.alerts[0].url)}" target="_blank" rel="noopener">County guidance</a>`);
+        if (c.n4 === 0 && hasCoAlert) whyCounty.push(`<span class="jmeta">0 county cases in past 4 weeks (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)</span>`);
+        rows.push(
+          `<tr class="county-row${hasCoAlert ? ' has-alert' : ''}">` +
+            `<td class="jcol">` +
+              `<div class="jname"><span>${esc(c.name)}</span>${isOverviewMode ? `<span class="jmeta">(${esc(s.name)})</span>` : ''}</div>` +
+              (whyCounty.length ? `<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${whyCounty.join('')}</div>` : '') +
+            `</td>` +
+            `<td class="r">${fmtN(c.n1)}</td>` +
+            `<td class="r">${fmtN(c.n4)}</td>` +
+            `<td class="r">${fmtN(c.cum)}</td>` +
+            `<td class="gcol">${cGuidance}</td>` +
+          `</tr>`
+        );
+      }
+    }
+  }
+  return rows.join('');
+}
+
+function renderCasesView() {
+  if (!CM || !caseUI.T) return;
+  const snap = computeSnapshot(caseUI.T);
+  caseUI.snapshot = snap;
+  if (caseUI.selectedState && !snap.states.has(caseUI.selectedState)) caseUI.selectedState = null;
+
+  const flagged = snap.flaggedList;
+  const nHigh = flagged.filter(s => s.highCases).length;
+  const nAlertOnly = flagged.filter(s => !s.highCases && s.hasAlert).length;
+  const nStatesWithGuidance = flagged.filter(s => s.hasAlert).length;
+  const isLatest = caseUI.T === CM.shown[CM.shown.length - 1];
+
+  $('cases-title').textContent = flagged.length
+    ? `${plural(flagged.length, 'state has', 'states have')} 50+ cases in the past 4 weeks or a cited early-MMR health advisory`
+    : `No state has 50+ cases in the past 4 weeks or a cited health advisory`;
+  $('cases-sub').innerHTML =
+    `${isLatest ? 'Latest available week' : 'Week'} ending ${esc(fmtDateLong(caseUI.T))}` +
+    `${caseUI.T >= TODAY ? ' (week still in progress)' : ''}. ` +
+    `State and county case totals come from the <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a>; ` +
+    `public health advisories in <a href="${CITE.alertsCsv}"><code>data/health_alerts.csv</code></a> link directly to each jurisdiction's source publication.`;
+
+  $('cases-stats').innerHTML = [
+    `<div class="stat"><div class="n">${fmtN(flagged.length)}</div>` +
+      `<div class="k">${inlineCautionSvg}<span>flagged ${flagged.length === 1 ? 'state' : 'states'} (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a> or <a href="${CITE.alertsCsv}">cited advisory</a>)</span></div></div>`,
+    `<div class="stat"><div class="n">${fmtN(nHigh)}</div>` +
+      `<div class="k"><span>${nHigh === 1 ? 'state' : 'states'} with ${fmtN(STATE_THR)}+ cases in the past 4 weeks (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)</span></div></div>`,
+    `<div class="stat"><div class="n">${fmtN(nStatesWithGuidance)}</div>` +
+      `<div class="k"><span>${nStatesWithGuidance === 1 ? 'state' : 'states'} with cited state or county early-MMR guidance${nAlertOnly ? ` (${fmtN(nAlertOnly)} under ${fmtN(STATE_THR)} cases)` : ''} (<a href="#alerts-table">sources below</a>)</span></div></div>`,
+    `<div class="stat"><div class="n">${fmtN(snap.us4)}</div>` +
+      `<div class="k"><span>US cases in the past 4 weeks (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)</span></div></div>`,
+  ].join('');
+
+  stateMapParts.statePolys
+    .classed('flagged', d => snap.states.get(d.id)?.flagged)
+    .classed('selected', d => d.id === caseUI.selectedState);
+  stateMapParts.selectedOutline.attr('d', caseUI.selectedState ? GEO.stateD.get(caseUI.selectedState) : null);
+
+  const calloutFlagged = flagged.filter(s => GEO.anchors.get(s.st)?.callout);
+  stateMapParts.leaders.selectAll('line')
+    .data(calloutFlagged, d => d.st)
+    .join('line')
+    .attr('x1', d => GEO.anchors.get(d.st).cx)
+    .attr('y1', d => GEO.anchors.get(d.st).cy)
+    .attr('x2', d => GEO.anchors.get(d.st).x)
+    .attr('y2', d => GEO.anchors.get(d.st).y);
+
+  const markerSel = stateMapParts.markers.selectAll('g.caution-marker')
+    .data(flagged, d => d.st)
+    .join(enter => {
+      const g = enter.append('g')
+        .attr('class', 'caution-marker')
+        .attr('tabindex', '0')
+        .attr('role', 'button');
+      g.append('circle').attr('class', 'hit').attr('r', 19);
+      g.append('circle').attr('class', 'ring').attr('r', 16.5).attr('cy', 1);
+      const tri = g.append('g').attr('class', 'tri');
+      tri.append('path')
+        .attr('d', 'M0 -11.5 L12 10 Q12.8 11.4 11.2 11.4 L-11.2 11.4 Q-12.8 11.4 -12 10 Z')
+        .attr('fill', '#ffc232')
+        .attr('stroke', '#00356b')
+        .attr('stroke-width', 1.9)
+        .attr('stroke-linejoin', 'round');
+      tri.append('rect')
+        .attr('x', -1.35).attr('y', -4.6)
+        .attr('width', 2.7).attr('height', 7.3)
+        .attr('rx', 1.3).attr('fill', '#00356b');
+      tri.append('circle')
+        .attr('cx', 0).attr('cy', 6.3)
+        .attr('r', 1.5).attr('fill', '#00356b');
+      return g;
+    });
+
+  markerSel
+    .attr('transform', d => {
+      const a = GEO.anchors.get(d.st);
+      return a ? `translate(${a.x.toFixed(1)},${a.y.toFixed(1)})` : null;
+    })
+    .classed('selected', d => d.st === caseUI.selectedState)
+    .attr('aria-pressed', d => d.st === caseUI.selectedState ? 'true' : 'false')
+    .attr('aria-label', d => `${d.name}: ${fmtN(d.n4)} cases in past 4 weeks${d.hasAlert ? ', has active health guidance' : ''}. Click to filter table.`)
+    .on('pointermove', (ev, d) => {
+      ev.stopPropagation();
+      if (ev.pointerType && ev.pointerType !== 'mouse') return;
+      tip.innerHTML = stateTipHtml(d.st);
+      tip.hidden = false;
+      stateMapParts.hoverPath.attr('d', GEO.stateD.get(d.st));
+      positionStateTip(ev);
+    })
+    .on('pointerleave', hideStateTip)
+    .on('click', (ev, d) => {
+      ev.stopPropagation();
+      hideStateTip();
+      toggleStateFilter(d.st);
+    })
+    .on('keydown', (ev, d) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        toggleStateFilter(d.st, true);
+      }
+    });
+
+  stateMapParts.svg.attr('aria-label', `State-level US map for week ending ${fmtDate(caseUI.T)}. ${flagged.length} states flagged with a caution icon.`);
+
+  const pillsHtml = `<span class="pills-label">Filter by flagged state:</span>` +
+    `<button type="button" class="pill" data-st="" aria-pressed="${caseUI.selectedState === null ? 'true' : 'false'}">All flagged (${fmtN(flagged.length)})</button>` +
+    flagged.map(s =>
+      `<button type="button" class="pill" data-st="${esc(s.st)}" aria-pressed="${caseUI.selectedState === s.st ? 'true' : 'false'}">` +
+      `<i class="mini-tri" aria-hidden="true"></i>${esc(s.name)} (${fmtN(s.n4)})</button>`
+    ).join('');
+  $('state-pills').innerHTML = pillsHtml;
+  $('state-pills').querySelectorAll('button.pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const st = btn.getAttribute('data-st');
+      caseUI.selectedState = st || null;
+      renderCasesView();
+    });
+  });
+
+  const clearBtn = $('clear-filter-btn');
+  const expandBtn = $('expand-all-btn');
+  clearBtn.hidden = !caseUI.selectedState;
+  expandBtn.hidden = !!caseUI.selectedState;
+  expandBtn.setAttribute('aria-pressed', caseUI.expandAllCounties ? 'true' : 'false');
+  expandBtn.textContent = caseUI.expandAllCounties
+    ? 'Collapse counties in overview'
+    : 'Expand counties for all flagged states';
+
+  const tbody = $('alerts-table').tBodies[0];
+  if (caseUI.selectedState) {
+    const s = snap.states.get(caseUI.selectedState);
+    $('cases-tbl-title').textContent = `${s.name}: state total, guidance, and counties of concern`;
+    $('cases-tbl-meta').innerHTML = `${esc(plural(s.countiesOfConcern.length, 'county of concern', 'counties of concern'))} (1+ case in <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a> or <a href="${CITE.alertsCsv}">cited county advisory</a>)`;
+    tbody.innerHTML = renderStateAndCountiesRows(s, false);
+    $('cases-tbl-footnote').innerHTML = s.n4 !== s.countySum4
+      ? `<strong>Data citation for ${esc(s.name)}:</strong> The 4-week state total from the <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> is ${fmtN(s.n4)}, while county-level rows sum to ${fmtN(s.countySum4)} (state totals include cases reported without an assigned county).`
+      : `<strong>Data citation for ${esc(s.name)}:</strong> Both the 4-week state series and county rows from the <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> report ${fmtN(s.n4)} cases.`;
+  } else {
+    $('cases-tbl-title').textContent = caseUI.expandAllCounties
+      ? `All flagged states and their counties of concern (${fmtN(flagged.length)} states)`
+      : `Flagged states (${fmtN(flagged.length)}) — click a caution icon or state row to drill into counties of concern`;
+    const totalConcern = d3.sum(flagged, s => s.countiesOfConcern.length);
+    $('cases-tbl-meta').innerHTML = `${esc(plural(totalConcern, 'county of concern', 'counties of concern'))} (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a> / <a href="${CITE.alertsCsv}">cited alerts</a>) across ${esc(plural(flagged.length, 'flagged state', 'flagged states'))}`;
+    tbody.innerHTML = flagged.length
+      ? flagged.map(s => renderStateAndCountiesRows(s, true)).join('')
+      : `<tr><td colspan="5">No states meet the 50-case 4-week threshold (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>) or have a cited advisory in <a href="${CITE.alertsCsv}"><code>data/health_alerts.csv</code></a>.</td></tr>`;
+    $('cases-tbl-footnote').innerHTML =
+      `Case counts are compiled by the <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">Johns Hopkins University U.S. Measles Tracker</a>. Every non-VMoC advisory claim links directly to its official health department publication.`;
+
+    if (!caseUI.expandAllCounties) {
+      tbody.querySelectorAll('tr.state-row.clickable').forEach(tr => {
+        tr.addEventListener('click', ev => {
+          if (ev.target.closest('a, details, summary')) return;
+          const st = tr.getAttribute('data-st');
+          if (st) toggleStateFilter(st);
+        });
+      });
+    }
+  }
 }
 
 function initCases(countyRows, stateRows) {
   CM = jhuModel(countyRows, stateRows);
-  // The first 3 weeks don't have 3 prior weeks in the series, so they can't have a full 4-week count.
   CM.shown = CM.weeks.slice(LOOKBACK_WEEKS - 1);
-  if (!CM.shown.length) throw new Error('No JHU county rows in the measles bundle');
-  casesMap = makeMap('map-cases');
-  bindTip(casesMap, g => {
-    const r = countyInfo(g);
-    const st = g.slice(0, 2);
-    const name = `<b>${esc(countyLabel(g))}</b>`;
-    const why = r.cls === 'red'
-      ? `Entire state red: ${fmtN(RED_MIN)}+ cases in ${stName(st)} in the past 4 weeks`
-      : r.cls === 'yel'
-      ? `${fmtN(YEL_MIN)}+ county cases in the past 4 weeks (${stName(st)} under ${fmtN(RED_MIN)})`
-      : `${YEL_MIN === 1 ? '0 county cases' : `0–${fmtN(YEL_MIN - 1)} county cases`} in the past 4 weeks`;
-    return `${name}${tipRow('Past week', fmtN(r.n1))}${tipRow('Past 4 weeks', fmtN(r.n4))}${tipRow('Since Jan 2025', fmtN(r.cum))}` +
-      `${tipRow('State, past 4 weeks', fmtN(r.st4))}` +
-      `<div class="meta">${esc(why)}${r.cum ? '' : ' · no county cases since Jan 2025'}</div>`;
-  });
+  if (!CM.shown.length) throw new Error('No JHU rows in the measles bundle');
+  stateMapParts = makeStateMap('map-cases');
   const sel = $('week');
   sel.innerHTML = CM.shown.slice().reverse().map(w =>
     `<option value="${esc(w)}">${esc(fmtDate(w))}${w >= TODAY ? ' (in progress)' : ''}</option>`).join('');
   sel.disabled = false;
-  sel.addEventListener('change', () => renderCases(sel.value));
-  $('cases-more').addEventListener('click', toggleTable);
-  setupThresholds();
-  renderCases(CM.shown[CM.shown.length - 1]);
+  sel.addEventListener('change', () => {
+    caseUI.T = sel.value;
+    renderCasesView();
+    updateVmocForWeek(caseUI.T);
+  });
+  $('clear-filter-btn').addEventListener('click', () => {
+    caseUI.selectedState = null;
+    renderCasesView();
+  });
+  $('expand-all-btn').addEventListener('click', () => {
+    caseUI.expandAllCounties = !caseUI.expandAllCounties;
+    renderCasesView();
+  });
+  caseUI.T = CM.shown[CM.shown.length - 1];
+  renderCasesView();
+  updateVmocForWeek(caseUI.T);
   status('cases-status', '');
-}
-
-// Two-handle slider: the left handle sets the county yellow threshold, the right sets the state red threshold.
-function setupThresholds() {
-  const yIn = $('thr-yel'), rIn = $('thr-red'), max = THR_STEPS.length - 1;
-  yIn.max = rIn.max = max;
-  const pos = v => THR_STEPS.indexOf(v);
-  const sync = () => {
-    const yi = pos(YEL_MIN), ri = pos(RED_MIN);
-    yIn.value = yi; rIn.value = ri;
-    yIn.setAttribute('aria-valuetext', `${nCases(YEL_MIN, YEL_MIN)} in county`);
-    rIn.setAttribute('aria-valuetext', `${nCases(RED_MIN, RED_MIN)} in state`);
-    // When the handles overlap, put on top the one with more room to move away.
-    yIn.classList.toggle('top', yi > max - ri);
-    const pct = i => `${(100 * i / max).toFixed(2)}%`, a = pct(yi), b = pct(ri);
-    $('thr-track').style.background =
-      `linear-gradient(to right, ${CLS.blu.color} 0 ${a}, ${CLS.yel.color} ${a} ${b}, ${CLS.red.color} ${b} 100%)`;
-    $('thr-read').innerHTML = ['blu', 'yel', 'red'].map(c =>
-      `<span><i class="sw" style="background:${CLS[c].color}"></i>${esc(thrLabel(c))}</span>`).join('');
-  };
-  let frame = 0;
-  const update = () => { sync(); cancelAnimationFrame(frame); frame = requestAnimationFrame(() => renderCases(caseState.T)); };
-  yIn.addEventListener('input', () => { YEL_MIN = THR_STEPS[Math.min(+yIn.value, pos(RED_MIN) - 1)]; update(); });
-  rIn.addEventListener('input', () => { RED_MIN = THR_STEPS[Math.max(+rIn.value, pos(YEL_MIN) + 1)]; update(); });
-  $('thr-reset').textContent = `Reset to ${THR_DEFAULT.yel} and ${THR_DEFAULT.red}`;
-  $('thr-reset').addEventListener('click', () => { YEL_MIN = THR_DEFAULT.yel; RED_MIN = THR_DEFAULT.red; update(); });
-  sync();
-  $('thresh').disabled = false;
-}
-
-function renderCases(T) {
-  caseState.T = T;
-  const {counties, states, us4} = jhuWeek(CM, T);
-  caseState.counties = counties;
-  caseState.states = states;
-  const allCounties = [...counties.values()];
-  const allStates = [...states.values()];
-  const redStates = allStates.filter(s => s.isRed).length;
-  const redCounties = GEO.counties.filter(f => countyInfo(f.id).cls === 'red').length;
-  const yel = allCounties.filter(d => d.cls === 'yel').length;
-  const blu = GEO.counties.filter(f => countyInfo(f.id).cls === 'blu').length; // includes counties with no data
-  const nStates = new Set([
-    ...allStates.filter(s => s.n4 > 0).map(s => s.st),
-    ...allCounties.filter(d => d.n4 > 0).map(d => d.st),
-  ]).size;
-  const isLatest = T === CM.shown[CM.shown.length - 1];
-
-  $('cases-title').textContent =
-    redStates ? `${plural(redStates, 'state', 'states')} reported ${fmtN(RED_MIN)} or more measles cases in the past 4 weeks`
-    : yel ? `${plural(yel, 'county', 'counties')} reported ${fmtN(YEL_MIN)} or more measles cases in the past 4 weeks`
-    : `No state reported ${fmtN(RED_MIN)} or more cases and no county reported ${fmtN(YEL_MIN)} or more in the past 4 weeks`;
-  $('cases-sub').textContent =
-    `${isLatest ? 'Latest available week' : 'Week'} ending ${fmtDateLong(T)}` +
-    `${T >= TODAY ? ' (week still in progress, so counts may rise)' : ''}. ` +
-    (nStates ? `Cases in the past 4 weeks were reported in ${plural(nStates, 'state', 'states')}. ` : '') +
-    'Laboratory-confirmed cases compiled by the Johns Hopkins University Measles Tracking Team.';
-
-  const yelRange = `${fmtN(YEL_MIN)} or more cases in the past 4 weeks, in other states`;
-  const bluRange = `${YEL_MIN === 1 ? '0 cases' : `0–${fmtN(YEL_MIN - 1)} cases`} in the past 4 weeks, in other states`;
-  const tiles = [
-    `<div class="stat"><div class="n">${fmtN(redStates)}</div>` +
-      `<div class="k"><i class="sw" style="background:${CLS.red.color}"></i><span>${redStates === 1 ? 'state' : 'states'}: ${fmtN(RED_MIN)} or more cases in the past 4 weeks (entire state red)</span></div></div>`,
-    `<div class="stat"><div class="n">${fmtN(yel)}</div>` +
-      `<div class="k"><i class="sw" style="background:${CLS.yel.color}"></i><span>${yel === 1 ? 'county' : 'counties'}: ${esc(yelRange)}</span></div></div>`,
-    `<div class="stat"><div class="n">${fmtN(blu)}</div>` +
-      `<div class="k"><i class="sw" style="background:${CLS.blu.color}"></i><span>${blu === 1 ? 'county' : 'counties'}: ${esc(bluRange)}</span></div></div>`,
-    `<div class="stat"><div class="n">${fmtN(us4)}</div><div class="k"><span>cases in the past 4 weeks, all states</span></div></div>`,
-  ];
-  $('cases-stats').innerHTML = tiles.join('');
-
-  casesMap.paths.attr('fill', d => CLS[countyInfo(d.id).cls].color);
-  casesMap.svg.attr('aria-label', `Map of US states and counties colored by measles cases in the past 4 weeks, week ending ${fmtDate(T)}. ${redStates} red ${redStates === 1 ? 'state' : 'states'} (${redCounties} counties), ${yel} yellow counties, ${blu} blue counties.`);
-
-  const rows = allCounties.filter(d => d.n4 > 0)
-    .sort((a, b) => d3.descending(a.n4, b.n4) || d3.descending(a.n1, b.n1) || d3.descending(a.st4, b.st4) || d3.descending(a.cum, b.cum));
-  $('cases-tbl-title').textContent = `Counties with new cases in the past 4 weeks (${fmtN(rows.length)})`;
-  $('cases-table').tBodies[0].innerHTML = rows.length ? rows.map((d, i) =>
-    `<tr${i >= TABLE_ROWS ? ' data-extra hidden' : ''}><td><i class="sw" style="background:${CLS[d.cls].color};margin-right:8px;vertical-align:-2px"></i>${esc(GEO.countyName.get(d.g) || d.g)}</td>` +
-    `<td>${esc(stName(d.st))}</td><td class="r">${fmtN(d.n1)}</td><td class="r">${fmtN(d.n4)}</td><td class="r">${fmtN(d.st4)}</td><td class="r">${fmtN(d.cum)}</td></tr>`).join('')
-    : `<tr><td colspan="6">No counties with new cases in the past 4 weeks.</td></tr>`;
-  const more = $('cases-more');
-  more.hidden = rows.length <= TABLE_ROWS;
-  more.setAttribute('aria-expanded', 'false');
-  more.textContent = `Show all ${fmtN(rows.length)} counties`;
-  caseState.nRows = rows.length;
-}
-
-function toggleTable() {
-  const more = $('cases-more');
-  const open = more.getAttribute('aria-expanded') !== 'true';
-  $('cases-table').querySelectorAll('tr[data-extra]').forEach(tr => { tr.hidden = !open; });
-  more.setAttribute('aria-expanded', open);
-  more.textContent = open ? `Show top ${TABLE_ROWS}` : `Show all ${fmtN(caseState.nRows)} counties`;
 }
 
 // ---------------------------------------------------------------------------
@@ -702,6 +1413,35 @@ async function loadKG() {
   }
   let dropped = 0;
   for (const [g, d] of latest) if (d.v < MIN_PLAUSIBLE) { latest.delete(g); dropped++; }
+  // Connecticut: map 9 planning-region rates (09110–09190) to 8 historical county polygons (09001–09015)
+  // via exact 2020 Census town-population weights (data/ct_crosswalk.csv).
+  const ctRegs = new Map();
+  for (const [g, d] of [...latest.entries()]) {
+    if (CT_PLANNING_REGIONS[g]) {
+      ctRegs.set(g, d);
+      latest.delete(g);
+    }
+  }
+  if (ctRegs.size) {
+    for (const [countyFips, pairs] of Object.entries(CT_COUNTY_FROM_REGIONS)) {
+      if (latest.has(countyFips)) continue;
+      let weightedSum = 0, popSum = 0, bestYr = 0, bestPop = -1;
+      const parts = [];
+      for (const [regFips, pop] of pairs) {
+        const rd = ctRegs.get(regFips);
+        if (!rd) continue;
+        weightedSum += pop * rd.v;
+        popSum += pop;
+        if (pop > bestPop) { bestPop = pop; bestYr = rd.yr; }
+        parts.push({reg: regFips, name: CT_PLANNING_REGIONS[regFips].replace(/ Planning Region$/, ''), pop, v: rd.v, yr: rd.yr});
+      }
+      if (popSum > 0) {
+        const v = weightedSum / popSum;
+        parts.forEach(p => { p.w = p.pop / popSum; });
+        if (v >= MIN_PLAUSIBLE) latest.set(countyFips, {v, yr: bestYr, ct: true, parts});
+      }
+    }
+  }
   // Wisconsin: use Wisconsin DHS school assessment data in place of the Washington Post values.
   const wiKG = WI && WI.kindergarten && WI.kindergarten.values;
   if (wiKG && Object.keys(wiKG).length) {
@@ -722,6 +1462,13 @@ function renderKG({latest, dropped}) {
     const name = `<b>${esc(countyLabel(g))}</b>`;
     if (!r) return `${name}<div class="meta">No kindergarten data</div>`;
     if (r.wi) return `${name}${tipRow('Kindergarten MMR', r.label || pct(r.v))}<div class="meta">Met the 2-dose MMR requirement · ${esc(WI.kindergarten.period)} school year · Wisconsin DHS</div>`;
+    if (r.ct) {
+      const fmtW = w => `${(w * 100).toFixed(1).replace(/\.0$/, '')}%`;
+      const detail = r.parts.length === 1
+        ? `Mapped from ${r.parts[0].name} Planning Region (100% of county pop.)`
+        : `2020 Census pop.-weighted from planning regions: ${r.parts.map(p => `${p.name} (${pct(p.v)}, ${fmtW(p.w)})`).join(', ')}`;
+      return `${name}${tipRow('Kindergarten MMR', pct(r.v))}<div class="meta">${esc(schoolYear(r.yr))} school year · ${esc(detail)}</div>`;
+    }
     return `${name}${tipRow('Kindergarten MMR', pct(r.v))}<div class="meta">${esc(schoolYear(r.yr))} school year</div>`;
   });
   const vals = [...latest.values()];
@@ -730,9 +1477,9 @@ function renderKG({latest, dropped}) {
   $('kg-big').textContent = `${fmtN(below)} of ${fmtN(vals.length)}`;
   $('kg-bigk').textContent = `counties with data are below 95% coverage (${Math.round(100 * below / vals.length)}%)`;
   $('cov-title').textContent = `Kindergarten MMR coverage is below 95% in ${fmtN(below)} of ${fmtN(vals.length)} counties with data`;
-  if (yrs.length) $('kg-note').textContent += ` Most counties: ${yrs.join(' or ')} school year.`;
-  if (vals.some(d => d.wi)) $('kg-note').textContent += ` Wisconsin: Wisconsin DHS school immunization assessment, kindergartners meeting the 2-dose MMR requirement, ${WI.kindergarten.period} school year.`;
-  if (dropped) $('kg-note').textContent += ` ${plural(dropped, 'county value', 'county values')} under ${MIN_PLAUSIBLE}% treated as data errors and not shown.`;
+  if (yrs.length) $('kg-note').insertAdjacentHTML('beforeend', ` Most counties: ${esc(yrs.join(' or '))} school year.`);
+  if (vals.some(d => d.wi)) $('kg-note').insertAdjacentHTML('beforeend', ` Wisconsin: <a href="${esc(WI.kindergarten.url)}" target="_blank" rel="noopener">Wisconsin DHS school immunization assessment</a>, kindergartners meeting the 2-dose MMR requirement, ${esc(WI.kindergarten.period)} school year.`);
+  if (dropped) $('kg-note').insertAdjacentHTML('beforeend', ` ${esc(plural(dropped, 'county value', 'county values'))} under ${MIN_PLAUSIBLE}% in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">source bundle</a> treated as data errors and not shown.`);
   m.svg.attr('aria-label', `Map of kindergarten MMR coverage by county. ${below} of ${vals.length} counties with data are below 95%.`);
   status('kg-status', '');
 }
@@ -785,7 +1532,7 @@ function renderIIS({ok, failed}) {
   $('iis-bigk').textContent = `median county coverage across ${fmtN(n)} counties in ${nStates} states${ok.some(s => s.name === 'New York City') ? ' and New York City' : ''}`;
   $('iis-table').tBodies[0].innerHTML = ok.slice().sort((a, b) => d3.ascending(a.name, b.name)).map(s =>
     `<tr><td>${esc(s.name)}</td><td>${esc(s.who)}</td><td>${esc(s.dateLabel)}</td><td class="r">${fmtN(s.vals.length)}</td></tr>`).join('');
-  if (ok.some(s => s.wi)) $('iis-note').textContent += ` Wisconsin: Wisconsin Immunization Registry county data from Wisconsin DHS, ${WI.iis.period}.`;
+  if (ok.some(s => s.wi)) $('iis-note').insertAdjacentHTML('beforeend', ` Wisconsin: Wisconsin Immunization Registry county data from <a href="${esc(WI.iis.url)}" target="_blank" rel="noopener">Wisconsin DHS</a>, ${esc(WI.iis.period)}.`);
   const dropped = d3.sum(ok, s => s.dropped);
   $('iis-excluded').textContent =
     'Not shown: ' + IIS_NOT_SHOWN.map(([st, why]) => `${st} (${why})`).join('; ') + '.' +
@@ -796,9 +1543,15 @@ function renderIIS({ok, failed}) {
 }
 
 function renderLatestBrief(text) {
-  const rows = d3.csvParse(text).filter(r => /^https:\/\/speakerdeck\.com\//.test(r.source_url || '') && /^\d{4}-\d{2}-\d{2}$/.test(r.report_date || ''));
-  if (!rows.length) return;
-  const r = rows.reduce((a, b) => b.report_date > a.report_date ? b : a);
+  const allRows = d3.csvParse(text)
+    .filter(r => r.report_id && /^\d{4}-\d{2}-\d{2}$/.test(r.report_date || ''))
+    .sort((a, b) => d3.ascending(a.report_date, b.report_date));
+  VMOC.manifest = allRows;
+  if (caseUI.T && GEO) updateVmocForWeek(caseUI.T);
+
+  const deckRows = allRows.filter(r => /^https:\/\/speakerdeck\.com\//.test(r.source_url || ''));
+  if (!deckRows.length) return;
+  const r = deckRows[deckRows.length - 1];
   const a = $('latest-brief');
   a.href = r.source_url;
   a.textContent = `Latest report: ${fmtDateLong(r.report_date)}`;
