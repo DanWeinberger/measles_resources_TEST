@@ -89,6 +89,28 @@ path.selected-outline{fill:none;stroke:var(--navy);stroke-width:2.3px;vector-eff
 .caution-marker:focus{outline:none}
 .caution-marker:focus-visible .ring{opacity:1;stroke:var(--gold);stroke-width:3px}
 
+/* County bubble map (modeled on the PopHIVE measles county bubble map) */
+.bub-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:20px 0 12px}
+.bub-controls .slider{display:flex;align-items:center;gap:12px;flex:1 1 320px}
+.bub-controls input[type=range]{flex:1;accent-color:var(--navy);min-height:28px}
+.bub-controls output{min-width:118px;font-weight:500;color:var(--navy);font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1px solid #b9c2cf;border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;font-weight:500;min-height:38px;padding:4px 16px;border:0;background:#fff;color:var(--navy);cursor:pointer}
+.seg button+button{border-left:1px solid #b9c2cf}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+#bub-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+svg#map-bub{display:block;width:100%;height:auto;aspect-ratio:975/610;touch-action:pan-y;cursor:grab}
+#map-bub .bc path{fill:#fff;stroke:rgba(0,0,0,.2);stroke-width:.25px;vector-effect:non-scaling-stroke}
+#map-bub .bs{fill:none;stroke:rgba(0,0,0,.3);stroke-width:.6px;vector-effect:non-scaling-stroke;pointer-events:none}
+#map-bub .bb circle{pointer-events:none;stroke-width:.75px;vector-effect:non-scaling-stroke;fill-opacity:.2}
+#map-bub .bb circle.hot{fill-opacity:.5}
+#map-bub .bsel{fill:none;stroke:#000;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
+.bub-legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:calc(100% - 80px);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink)}
+.bub-legend .it{display:flex;align-items:center;gap:5px}
+.bub-legend svg{overflow:visible;flex:none}
+.bub-zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.bub-zoom button{width:36px;height:36px;border-radius:50%;border:1px solid #b9c2cf;background:#fff;color:var(--navy);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.bub-zoom button:hover{border-color:var(--navy)}
 .status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:15px;background:rgba(255,255,255,.85)}
 .status.err{color:var(--red)}
 .status[hidden]{display:none}
@@ -184,6 +206,8 @@ details table{font-size:14px}
 .srcs p{font-size:15px;color:var(--muted)}
 footer{background:var(--navy);color:#dbe7ff;font-size:14px;padding:22px 0}
 footer a{color:#fff}
+.disclaimer{margin-top:14px;padding-top:14px;border-top:1px solid rgba(219,231,255,.3);font-size:12.5px;line-height:1.5;color:#c3d4f5;max-width:110ch}
+.disclaimer p{margin:0 0 8px}
 
 #tip{position:fixed;z-index:20;max-width:310px;background:#fff;color:var(--ink);border:1px solid #b9c2cf;border-radius:8px;box-shadow:0 6px 20px rgba(0,30,70,.18);padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none}
 #tip b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
@@ -271,37 +295,40 @@ footer a{color:#fff}
         <p class="note" id="cases-tbl-footnote"></p>
       </div>
 
-    <div class="links">
-      <div class="card vmoc">
-        <p class="src">Yale School of Public Health · Virtual Medical Operations Center</p>
-        <h2>Yale VMoC Measles Special Reports</h2>
-        <p>Situation briefs on measles in the United States and the Americas: case counts by state and county, outbreak timelines, vaccination and risk assessments.</p>
-        <a class="btn" href="https://speakerdeck.com/ysph_vmoc">Open the reports on SpeakerDeck <span aria-hidden="true">→</span></a>
-        <div class="more"><a id="latest-brief" href="https://speakerdeck.com/ysph_vmoc" hidden></a></div>
-      </div>
-      <div class="card aap">
-        <p class="src">American Academy of Pediatrics · December 2026</p>
-        <h2>Early MMR dose for some infants</h2>
-        <ul>
-          <li>Infants 6–11 months old at higher risk of exposure, such as in outbreak areas or before international or some long-distance domestic travel, may get an early dose ("Dose 0").</li>
-          <li>The early dose does not replace the routine 2-dose series, which still starts at 12 months.</li>
-          <li>An early dose is not recommended for all infants.</li>
-        </ul>
-        <div class="more">
-          <a href="https://publications.aap.org/aapnews/news/36886">AAP News article</a>
-          <a href="https://publications.aap.org/redbook/resources/36740/">Red Book: Early administration of MMR vaccine</a>
-        </div>
-      </div>
-    </div>
-
       <p class="note">
         <strong>Sources &amp; methodology.</strong>
         State and county case counts are laboratory-confirmed cases compiled by the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins University U.S. Measles Tracker</a> for the selected week ending Saturday and the 3 weeks before it (4 weeks total).
         State 4-week totals come directly from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a> state series (not a sum of county rows, because state totals include cases reported without an assigned county).
-        A state receives an info icon when its 4-week state total is 50 or more (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>), or when the state or any county within it has a cited public health advisory in <a href="data/health_alerts.csv"><code>data/health_alerts.csv</code></a> (each claim links directly to its official health department publication).
+        A state receives an info icon when its 4-week state total is 50 or more (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>), or when the state has dose 0 guidance in the <a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">Yale VMoC dose 0 summary table</a> or any county within it has a cited public health advisory in <a href="data/health_alerts.csv"><code>data/health_alerts.csv</code></a> (each claim links directly to its official health department publication).
         State situation briefs load live from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC Measles Special Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports" target="_blank" rel="noopener"><code>PopHIVE/VMOC_Measles</code></a>).
         Clicking an info icon filters the table to that state's total, Yale VMoC brief, and statewide guidance, followed by all <strong>counties of concern</strong> in that state: every county with 1 or more cases in the past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>) plus any county with its own cited county-level guidance.
       </p>
+    </div>
+  </section>
+
+  <section id="bubble" aria-labelledby="bub-title">
+    <div class="wrap">
+      <p class="label">Cases by county · <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a></p>
+      <h2 id="bub-title">Measles cases by county</h2>
+      <p class="sub">Map of measles cases in each county in the United States over time, 2025 to present. Use the slider to choose a week, and switch between cases in the 2 weeks ending that week (the default) and cumulative cases. Scroll or pinch to zoom, and drag to pan.</p>
+      <div class="bub-controls">
+        <div class="slider"><input type="range" id="bub-week" min="0" max="0" value="0" step="1" aria-label="Week ending" disabled><output id="bub-week-out" for="bub-week"></output></div>
+        <div class="seg" role="group" aria-label="Case count type">
+          <button type="button" id="bub-weekly" aria-pressed="true">Past 2 weeks</button>
+          <button type="button" id="bub-cum" aria-pressed="false">Cumulative</button>
+        </div>
+      </div>
+      <div id="bub-wrap">
+        <svg class="map" id="map-bub" viewBox="0 0 975 610" role="img" aria-label="Bubble map of measles cases by county"></svg>
+        <div class="bub-legend" id="bub-legend"></div>
+        <div class="bub-zoom">
+          <button type="button" id="bub-zin" aria-label="Zoom in">+</button>
+          <button type="button" id="bub-zout" aria-label="Zoom out">&minus;</button>
+          <button type="button" id="bub-zreset" aria-label="Reset view">&#8634;</button>
+        </div>
+        <p class="status" id="bub-status">Loading county case data…</p>
+      </div>
+      <p class="note">Data source: <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins University U.S. Measles Tracker</a>. The past-2-weeks view adds the selected week and the week before it. Bubble area is proportional to the case count. In the cumulative view, orange bubbles mark counties with a case in the selected week. Counties reported as multi-county health districts or regions are not drawn.</p>
     </div>
   </section>
 
@@ -347,6 +374,33 @@ footer a{color:#fff}
     </div>
   </section>
 
+  <section id="resources" aria-label="Additional resources">
+    <div class="wrap">
+    <div class="links">
+      <div class="card vmoc">
+        <p class="src">Yale School of Public Health · Virtual Medical Operations Center</p>
+        <h2>Yale VMoC Measles Special Reports</h2>
+        <p>Situation briefs on measles in the United States and the Americas: case counts by state and county, outbreak timelines, vaccination and risk assessments.</p>
+        <a class="btn" href="https://speakerdeck.com/ysph_vmoc">Open the reports on SpeakerDeck <span aria-hidden="true">→</span></a>
+        <div class="more"><a id="latest-brief" href="https://speakerdeck.com/ysph_vmoc" hidden></a></div>
+      </div>
+      <div class="card aap">
+        <p class="src">American Academy of Pediatrics · December 2026</p>
+        <h2>Early MMR dose for some infants</h2>
+        <ul>
+          <li>Infants 6–11 months old at higher risk of exposure, such as in outbreak areas or before international or some long-distance domestic travel, may get an early dose ("Dose 0").</li>
+          <li>The early dose does not replace the routine 2-dose series, which still starts at 12 months.</li>
+          <li>An early dose is not recommended for all infants.</li>
+        </ul>
+        <div class="more">
+          <a href="https://publications.aap.org/aapnews/news/36886">AAP News article</a>
+          <a href="https://publications.aap.org/redbook/resources/36740/">Red Book: Early administration of MMR vaccine</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
   <section id="sources" aria-labelledby="src-title">
     <div class="wrap">
       <h2 id="src-title">Data sources</h2>
@@ -377,7 +431,14 @@ footer a{color:#fff}
 </main>
 
 <footer>
-  <div class="wrap"><span id="loaded-at"></span></div>
+  <div class="wrap">
+    <span id="loaded-at"></span>
+    <div class="disclaimer">
+      <p>These data and PopHIVE statistical outputs are provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the authors, contributors, or copyright holders be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the data or the use or other dealings in the data.</p>
+      <p>The PopHIVE statistical outputs are research tools intended for use in the fields of public health and medicine. They are not intended for clinical decision making, are not intended to be used in the diagnosis or treatment of patients and may not be useful or appropriate for any clinical purpose. Users of the PopHIVE statistical outputs should be aware of their responsibilities to ensure the ethical and appropriate use of this technology, including adherence to any applicable legal and regulatory requirements.</p>
+      <p>The content and data provided with the statistical outputs do not replace the expertise of healthcare professionals. Healthcare professionals should use their professional judgment in evaluating the outputs of the PopHIVE statistical outputs.</p>
+    </div>
+  </div>
 </footer>
 
 <div id="tip" role="tooltip" hidden></div>
@@ -472,8 +533,29 @@ const MIN_PLAUSIBLE = 20;
 const LOOKBACK_WEEKS = 4;
 const STATE_THR = 50;
 const NODATA = '#e2e2e2';
-const RAW_ALERTS = (window.HEALTH_ALERTS && Array.isArray(window.HEALTH_ALERTS.alerts))
+let RAW_ALERTS = (window.HEALTH_ALERTS && Array.isArray(window.HEALTH_ALERTS.alerts))
   ? window.HEALTH_ALERTS.alerts : [];
+// State-level guidance is populated from the VMOC_Measles dose-0 summary table; county alerts still come from data/health_alerts.*
+const DOSE0_URL = 'https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/main/data/json/dose0_guidance/dose0_summary_table.json';
+async function loadStateGuidance() {
+  try {
+    const j = await getJSON(DOSE0_URL);
+    const fipsByName = new Map([...GEO.stateName].map(([f, n]) => [n, f]));
+    const alerts = (j.states || []).filter(r => fipsByName.has(r.state)).map(r => ({
+      id: 'dose0-' + r.state.toLowerCase().replace(/\W+/g, '-'),
+      level: 'state', status: 'confirmed',
+      state_fips: fipsByName.get(r.state), state_name: r.state, geography: fipsByName.get(r.state),
+      title: `${r.state} early-MMR guidance (${r.guidance_level})`,
+      url: r.guidance_url, date_label: '',
+      claims: [{
+        text: r.when_to_offer_dose_zero,
+        citations: [{label: r.guidance_link_text || r.state, url: r.guidance_url}]
+          .concat(r.supporting_url ? [{label: r.supporting_link_text || 'Supporting source', url: r.supporting_url}] : []),
+      }],
+    }));
+    if (alerts.length) RAW_ALERTS = RAW_ALERTS.filter(a => a.level !== 'state').concat(alerts);
+  } catch (e) { console.warn('Dose-0 state guidance unavailable; using bundled state advisories', e); }
+}
 
 // Optical nudges in 975x610 Albers USA space; `callout: true` draws a leader line for small coastal states.
 const STATE_NUDGE = {
@@ -803,6 +885,7 @@ function makeStateMap(svgId) {
 function toggleStateFilter(st, scrollIntoView = false) {
   caseUI.selectedState = (caseUI.selectedState === st) ? null : st;
   renderCasesView();
+  bubbleHighlight(caseUI.selectedState);
   if (scrollIntoView && caseUI.selectedState) {
     $('details-panel').scrollIntoView({behavior: 'smooth', block: 'nearest'});
   }
@@ -1357,6 +1440,122 @@ function renderCasesView() {
   }
 }
 
+// ---------------------------------------------------------------------------
+// County bubble map (weekly cases by default; cumulative optional)
+// ---------------------------------------------------------------------------
+let BUB = null;
+function initBubble() {
+  const weeks = [...new Set([...CM.byCounty.values()].flatMap(m => [...m.keys()]))].sort();
+  if (!weeks.length) throw new Error('No county rows');
+  const svg = d3.select('#map-bub'); svg.selectAll('*').remove();
+  const root = svg.append('g');
+  const cent = new Map(GEO.counties.map(f => [f.id, GEO.path.centroid(f)]));
+  const counties = root.append('g').attr('class', 'bc').selectAll('path').data(GEO.counties).join('path').attr('d', d => GEO.D.get(d.id));
+  root.append('path').attr('class', 'bs').attr('d', GEO.stateMeshD);
+  const layer = root.append('g').attr('class', 'bb');
+  const sel = root.append('path').attr('class', 'bsel');
+  const S = BUB = {weeks, svg, root, layer, sel, counties, cent, idx: weeks.length - 1, mode: 'recent', k: 1, vals: new Map(), hover: null};
+  const rScale = (max) => d3.scaleSqrt().domain([0, max || 1]).range([0, 30]).clamp(true);
+
+  function compute() {
+    const T = weeks[S.idx], T0 = weeks[Math.max(0, S.idx - 1)];
+    S.vals = new Map();
+    for (const [g, m] of CM.byCounty) {
+      if (!cent.has(g)) continue;
+      const wk = m.get(T) || 0;
+      let v = S.mode === 'recent' ? wk + (S.idx > 0 ? (m.get(T0) || 0) : 0) : wk;
+      if (S.mode === 'cumulative') { v = 0; for (const [t, x] of m) if (t <= T) v += x; }
+      if (v > 0) S.vals.set(g, {v, wk});
+    }
+    if (S.mode === 'cumulative') {
+      const last = weeks[weeks.length - 1];
+      S.max = d3.max([...CM.byCounty.entries()].filter(([g]) => cent.has(g)), ([, m]) => d3.sum([...m.entries()].filter(([t]) => t <= last), e => e[1])) || 1;
+    } else S.max = 100;
+  }
+  const fillOf = d => S.mode === 'cumulative' ? (d.wk > 0 ? '#f38d00' : '#73b8ff') : '#f38d00';
+  const strokeOf = d => S.mode === 'cumulative' ? (d.wk > 0 ? '#4d2300' : '#032243') : '#4d2300';
+
+  function draw() {
+    compute();
+    const r = rScale(S.max);
+    const data = [...S.vals.entries()].map(([g, d]) => ({g, ...d}));
+    S.rScale = r;
+    S.circ = layer.selectAll('circle').data(data, d => d.g).join('circle')
+      .attr('cx', d => cent.get(d.g)[0]).attr('cy', d => cent.get(d.g)[1])
+      .attr('r', d => r(d.v) / S.k)
+      .attr('fill', fillOf).attr('stroke', strokeOf).attr('class', d => d.g === S.hover ? 'hot' : null);
+    $('bub-week-out').textContent = fmtDate(weeks[S.idx]);
+    $('bub-weekly').setAttribute('aria-pressed', S.mode === 'recent');
+    $('bub-cum').setAttribute('aria-pressed', S.mode === 'cumulative');
+    legend();
+    svg.attr('aria-label', `Bubble map of ${S.mode === 'cumulative' ? 'cumulative' : 'past 2 weeks of'} measles cases by county, week ending ${fmtDate(weeks[S.idx])}. ${data.length} counties with cases.`);
+  }
+  function legend() {
+    const cum = S.mode === 'cumulative', r = S.rScale;
+    const sizes = cum ? [10, 200, 300] : [1, 25, 50];
+    const px = v => r(v) * (svg.node().clientWidth / 975) ;
+    const fill = cum ? '#73b8ff' : '#f38d00', stroke = cum ? '#032243' : '#4d2300';
+    let html = `<strong>${cum ? 'Cumulative cases' : 'Cases, past 2 weeks'}</strong>`;
+    for (const v of sizes) {
+      const rr = Math.max(1.5, px(v));
+      html += `<span class="it"><svg width="${2*rr}" height="${2*rr}" aria-hidden="true"><circle cx="${rr}" cy="${rr}" r="${rr}" fill="${fill}" fill-opacity=".2" stroke="${stroke}" stroke-width=".75"/></svg>${v}</span>`;
+    }
+    if (cum) html += `<span class="it"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#f38d00" fill-opacity=".2" stroke="#4d2300"/></svg>Case last week</span>`;
+    $('bub-legend').innerHTML = html;
+  }
+
+  // zoom / pan
+  const zoom = d3.zoom().scaleExtent([1, 8]).translateExtent([[0, 0], [975, 610]]).extent([[0, 0], [975, 610]])
+    .on('zoom', ev => {
+      const t = ev.transform; S.k = t.k;
+      root.attr('transform', t);
+      if (S.circ) S.circ.attr('r', d => S.rScale(d.v) / t.k);
+    });
+  svg.call(zoom).on('dblclick.zoom', null);
+  S.zoom = zoom;
+  $('bub-zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.5);
+  $('bub-zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, .75);
+  $('bub-zreset').onclick = () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity);
+
+  // tooltip
+  const hide = () => { tip.hidden = true; if (S.hover) { S.hover = null; layer.selectAll('circle.hot').attr('class', null); } };
+  const show = ev => {
+    const d = ev.target.__data__;
+    if (!d || !d.id || !ev.target.parentNode.classList.contains('bc')) return hide();
+    const g = d.id, v = S.vals.get(g);
+    if (!v) return hide();
+    if (S.hover !== g) { S.hover = g; layer.selectAll('circle').attr('class', c => c.g === g ? 'hot' : null); }
+    tip.innerHTML = `<strong>${fmtN(v.v)}</strong> ${S.mode === 'cumulative' ? 'cumulative cases' : 'cases in past 2 weeks'}<div class="meta">Week ending ${esc(fmtDate(weeks[S.idx]))}, ${esc(countyLabel(g))}</div>`;
+    tip.hidden = false;
+    const pad = 14, w = tip.offsetWidth, ht = tip.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + ht > innerHeight - 8) y = ev.clientY - ht - pad;
+    tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+  };
+  svg.on('pointermove.tip', show).on('pointerleave.tip', hide);
+
+  // controls
+  const slider = $('bub-week');
+  slider.max = weeks.length - 1; slider.value = S.idx; slider.disabled = false;
+  slider.addEventListener('input', () => { S.idx = +slider.value; draw(); });
+  $('bub-weekly').onclick = () => { S.mode = 'recent'; draw(); };
+  $('bub-cum').onclick = () => { S.mode = 'cumulative'; draw(); };
+  addEventListener('resize', () => legend());
+  draw();
+  status('bub-status', '');
+}
+function bubbleHighlight(st) {
+  const S = BUB; if (!S) return;
+  S.sel.attr('d', st ? GEO.stateD.get(st) : null);
+  if (!st) return;
+  const f = GEO.states.find(x => x.id === st); if (!f) return;
+  const [[x0, y0], [x1, y1]] = GEO.path.bounds(f);
+  const k = Math.min(8, 0.9 / Math.max((x1 - x0) / 975, (y1 - y0) / 610));
+  const t = d3.zoomIdentity.translate(975 / 2 - k * (x0 + x1) / 2, 610 / 2 - k * (y0 + y1) / 2).scale(k);
+  S.svg.transition().duration(750).call(S.zoom.transform, t);
+}
+
 function initCases(countyRows, stateRows) {
   CM = jhuModel(countyRows, stateRows);
   CM.shown = CM.weeks.slice(LOOKBACK_WEEKS - 1);
@@ -1383,6 +1582,7 @@ function initCases(countyRows, stateRows) {
   renderCasesView();
   updateVmocForWeek(caseUI.T);
   status('cases-status', '');
+  try { initBubble(); } catch (err) { console.error(err); status('bub-status', 'Could not draw county map. ' + (err.message || err), true); }
 }
 
 // ---------------------------------------------------------------------------
@@ -1579,7 +1779,7 @@ async function loadCases() {
 }
 
 getText(SRC.manifest).then(renderLatestBrief).catch(err => console.warn('VMoC manifest', err));
-Promise.all([loadCases(), geoP]).then(([[countyRows, stateRows]]) => initCases(countyRows, stateRows)).catch(fail('cases-status', 'JHU case data'));
+Promise.all([loadCases(), geoP.then(loadStateGuidance)]).then(([[countyRows, stateRows]]) => initCases(countyRows, stateRows)).catch(fail('cases-status', 'JHU case data'));
 Promise.all([loadKG(), geoP]).then(([kg]) => renderKG(kg)).catch(fail('kg-status', 'kindergarten data'));
 Promise.all([loadIIS(), geoP]).then(([iis]) => renderIIS(iis)).catch(fail('iis-status', 'state registry data'));
 $('loaded-at').textContent = `Data loaded ${new Date().toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'})}.`;
