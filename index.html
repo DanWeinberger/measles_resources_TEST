@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Measles resources</title>
+<title>Measles resources (Prototype, use with caution)</title>
 <meta name="description" content="State measles activity, public health alerts on early MMR vaccination for infants 6–11 months, Yale VMoC situation briefs, Johns Hopkins U.S. Measles Tracker case counts, and county MMR vaccination coverage for kindergartners and young children.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -310,8 +310,7 @@ footer a{color:#fff}
   <section id="coverage" aria-labelledby="cov-title">
     <div class="wrap">
       <p class="label">MMR vaccination coverage by county</p>
-      <h2 id="cov-title">How many children are vaccinated against measles</h2>
-      <p class="sub">Two data systems: school-entry records for kindergartners, and state immunization registries for toddlers. Both maps use the same color scale. Measles outbreaks are less likely to spread where coverage is at least 95%.</p>
+      <h2 id="cov-title">Kindergarten MMR by county, measured by school surveys and state immunization registries</h2>
       <div class="legend" id="cov-legend" aria-label="Color scale for MMR coverage"></div>
 
       <div class="grid2">
@@ -323,7 +322,7 @@ footer a{color:#fff}
             <svg class="map" id="map-kg" viewBox="0 0 975 610" role="img" aria-label="Map of kindergarten MMR coverage by county"></svg>
             <p class="status" id="kg-status">Loading kindergarten data…</p>
           </div>
-          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post, in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
+          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post (except TN and WI), in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
         </figure>
 
         <figure class="panel" aria-labelledby="iis-title">
@@ -1467,9 +1466,8 @@ function renderKG({latest, dropped}) {
   const vals = [...latest.values()];
   const below = vals.filter(d => d.v < 95).length;
   const yrs = d3.rollups(vals, v => v.length, d => d.yr).sort((a, b) => b[1] - a[1]).slice(0, 2).map(d => schoolYear(d[0]));
-  $('kg-big').textContent = `${fmtN(below)} of ${fmtN(vals.length)}`;
-  $('kg-bigk').textContent = `counties with data are below 95% coverage (${Math.round(100 * below / vals.length)}%)`;
-  $('cov-title').textContent = `Kindergarten MMR coverage is below 95% in ${fmtN(below)} of ${fmtN(vals.length)} counties with data`;
+  $('kg-big').textContent = pct(d3.median(vals, d => d.v));
+  $('kg-bigk').textContent = `median county coverage across ${fmtN(vals.length)} counties with data`;
   if (yrs.length) $('kg-note').insertAdjacentHTML('beforeend', ` Most counties: ${esc(yrs.join(' or '))} school year.`);
   if (vals.some(d => d.wi)) $('kg-note').insertAdjacentHTML('beforeend', ` Wisconsin: <a href="${esc(WI.kindergarten.url)}" target="_blank" rel="noopener">Wisconsin DHS school immunization assessment</a>, kindergartners meeting the 2-dose MMR requirement, ${esc(WI.kindergarten.period)} school year.`);
   if (dropped) $('kg-note').insertAdjacentHTML('beforeend', ` ${esc(plural(dropped, 'county value', 'county values'))} under ${MIN_PLAUSIBLE}% in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">source bundle</a> treated as data errors and not shown.`);
