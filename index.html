@@ -225,20 +225,18 @@ footer a{color:#fff}
           <label for="week">Week ending</label>
           <select id="week" disabled></select>
         </div>
-        <div class="rule-key" aria-label="Caution icon rule">
-          <svg width="20" height="18" viewBox="-12 -12 24 22" aria-hidden="true">
-            <path d="M0 -9.5 L10 8.5 Q10.6 9.6 9.3 9.6 L-9.3 9.6 Q-10.6 9.6 -10 8.5 Z" fill="#ffc232" stroke="#00356b" stroke-width="1.8" stroke-linejoin="round"/>
-            <rect x="-1.15" y="-3.8" width="2.3" height="6.2" rx="1.1" fill="#00356b"/>
-            <circle cx="0" cy="5.4" r="1.3" fill="#00356b"/>
+        <div class="rule-key" aria-label="Info icon rule">
+          <svg width="20" height="18" viewBox="-12 -12 24 24" aria-hidden="true">
+            <circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/>
           </svg>
-          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 22" aria-hidden="true" style="vertical-align:-1px"><path d="M0 -9.5 L10 8.5 Q10.6 9.6 9.3 9.6 L-9.3 9.6 Q-10.6 9.6 -10 8.5 Z" fill="#ffc232" stroke="#00356b" stroke-width="1.8" stroke-linejoin="round"/><rect x="-1.15" y="-3.8" width="2.3" height="6.2" rx="1.1" fill="#00356b"/><circle cx="0" cy="5.4" r="1.3" fill="#00356b"/></svg> cited <a href="data/health_alerts.csv">state or county advisory</a> on early MMR (dose 0); <svg width="14" height="14" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-2px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><polyline points="-6,4.5 -2,-0.5 1.5,2.5 5.5,-4" fill="none" stroke="#00356b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="7,-6 7,-0.5 1.8,-4" fill="#00356b"/></svg> 50+ state cases in past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>); both icons appear when both apply</span>
+          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="data/health_alerts.csv">state or county advisory</a> on early MMR (dose 0) or 50+ state cases in the past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>)</span>
         </div>
       </div>
 
       <div class="stats" id="cases-stats" aria-live="polite"></div>
 
       <div class="mapbox">
-        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="State-level US map with clickable caution icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
+        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
         <p class="status" id="cases-status">Loading state boundaries and JHU case data…</p>
       </div>
 
@@ -300,9 +298,9 @@ footer a{color:#fff}
         <strong>Sources &amp; methodology.</strong>
         State and county case counts are laboratory-confirmed cases compiled by the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins University U.S. Measles Tracker</a> for the selected week ending Saturday and the 3 weeks before it (4 weeks total).
         State 4-week totals come directly from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a> state series (not a sum of county rows, because state totals include cases reported without an assigned county).
-        A state receives a caution icon when its 4-week state total is 50 or more (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>), or when the state or any county within it has a cited public health advisory in <a href="data/health_alerts.csv"><code>data/health_alerts.csv</code></a> (each claim links directly to its official health department publication).
+        A state receives an info icon when its 4-week state total is 50 or more (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>), or when the state or any county within it has a cited public health advisory in <a href="data/health_alerts.csv"><code>data/health_alerts.csv</code></a> (each claim links directly to its official health department publication).
         State situation briefs load live from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC Measles Special Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports" target="_blank" rel="noopener"><code>PopHIVE/VMOC_Measles</code></a>).
-        Clicking a caution icon filters the table to that state's total, Yale VMoC brief, and statewide guidance, followed by all <strong>counties of concern</strong> in that state: every county with 1 or more cases in the past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>) plus any county with its own cited county-level guidance.
+        Clicking an info icon filters the table to that state's total, Yale VMoC brief, and statewide guidance, followed by all <strong>counties of concern</strong> in that state: every county with 1 or more cases in the past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>) plus any county with its own cited county-level guidance.
       </p>
     </div>
   </section>
@@ -668,6 +666,7 @@ let caseUI = {
   T: null,
   selectedState: null,
   expandAllCounties: false,
+  countiesOpenFor: null,
   snapshot: null,
   vmocByState: null,
 };
@@ -763,8 +762,8 @@ function stateTipHtml(st) {
   if (s.stateAlerts.length) reasons.push(`${plural(s.stateAlerts.length, 'state-level advisory', 'state-level advisories')}`);
   if (s.countyAlerts.length) reasons.push(`${plural(s.countyAlerts.length, 'county advisory', 'county advisories')}`);
   const meta = s.flagged
-    ? `<div class="meta"><strong>Caution flag:</strong> ${esc(reasons.join(' · '))}</div>` +
-      `<div class="cta">${caseUI.selectedState === st ? 'Click to clear state filter' : 'Click caution icon to filter table below'}</div>`
+    ? `<div class="meta"><strong>Flag:</strong> ${esc(reasons.join(' · '))}</div>` +
+      `<div class="cta">${caseUI.selectedState === st ? 'Click to clear state filter' : 'Click info icon to filter table below'}</div>`
     : `<div class="meta">Under ${fmtN(STATE_THR)} cases in the past 4 weeks and no early-MMR alert in table.</div>`;
   return `<b>${esc(s.name)}</b>` +
     tipRow('Past week (JHU state series)', fmtN(s.n1)) +
@@ -1108,10 +1107,8 @@ function renderVmocBlock(v, autoOpen) {
   `</div>`;
 }
 
-const inlineCautionSvg = `<svg width="16" height="15" viewBox="-12 -12 24 22" aria-hidden="true" style="flex:none">` +
-  `<path d="M0 -9.5 L10 8.5 Q10.6 9.6 9.3 9.6 L-9.3 9.6 Q-10.6 9.6 -10 8.5 Z" fill="#ffc232" stroke="#00356b" stroke-width="1.8" stroke-linejoin="round"/>` +
-  `<rect x="-1.15" y="-3.8" width="2.3" height="6.2" rx="1.1" fill="#00356b"/>` +
-  `<circle cx="0" cy="5.4" r="1.3" fill="#00356b"/></svg>`;
+const inlineCautionSvg = `<svg width="16" height="15" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none">` +
+  `<circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>`;
 
 function renderStateAndCountiesRows(s, isOverviewMode) {
   const rows = [];
@@ -1120,7 +1117,7 @@ function renderStateAndCountiesRows(s, isOverviewMode) {
     : `<div class="guidance-block"><span class="no-guidance">Flagged for ${fmtN(STATE_THR)}+ cases in the past 4 weeks (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)${s.countyAlerts.length ? ' and county guidance cited below' : ''}.</span></div>`;
 
   const vmocInfo = caseUI.vmocByState && caseUI.vmocByState.get(s.st);
-  const vmocHtml = renderVmocBlock(vmocInfo, !isOverviewMode);
+  const vmocHtml = renderVmocBlock(vmocInfo, false);
 
   const countyAlertPreview = (isOverviewMode && !caseUI.expandAllCounties && s.countyAlerts.length)
     ? `<div class="county-alert-callout"><strong>County-specific guidance in ${esc(s.name)}:</strong>` +
@@ -1139,6 +1136,11 @@ function renderStateAndCountiesRows(s, isOverviewMode) {
     ? `<div class="jmeta"><a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU state total</a>: ${fmtN(s.n4)} · <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">County rows</a> sum to ${fmtN(s.countySum4)}</div>`
     : `<div class="jmeta">${nConcern ? `${plural(nConcern, 'county of concern', 'counties of concern')} (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)` : `0 counties with 1+ case (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>)`}</div>`;
 
+  const showCounties = isOverviewMode ? caseUI.expandAllCounties : caseUI.countiesOpenFor === s.st;
+  const countyToggle = !isOverviewMode
+    ? `<button type="button" class="linkbtn county-toggle" data-st="${esc(s.st)}" aria-expanded="${showCounties}">${showCounties ? 'Hide' : 'Show'} county case counts (${nConcern})</button>`
+    : '';
+
   rows.push(
     `<tr class="state-row${isOverviewMode && !caseUI.expandAllCounties ? ' clickable' : ''}" data-st="${esc(s.st)}">` +
       `<td class="jcol">` +
@@ -1146,6 +1148,7 @@ function renderStateAndCountiesRows(s, isOverviewMode) {
         `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">${renderFlagBadges(s)}</div>` +
         diffNote +
         drillText +
+        countyToggle +
       `</td>` +
       `<td class="r"><strong>${fmtN(s.n1)}</strong></td>` +
       `<td class="r"><strong>${fmtN(s.n4)}</strong></td>` +
@@ -1154,7 +1157,7 @@ function renderStateAndCountiesRows(s, isOverviewMode) {
     `</tr>`
   );
 
-  if (!isOverviewMode || caseUI.expandAllCounties) {
+  if (showCounties) {
     if (!s.countiesOfConcern.length) {
       rows.push(
         `<tr class="empty-counties"><td colspan="5">` +
@@ -1246,31 +1249,20 @@ function renderCasesView() {
       return g;
     });
 
-  // Glyphs: "!" triangle = cited advisory (MMR dose 0 guidance); rising-trend badge = 50+ cases in 4 weeks. Both yellow; both shown when both apply.
+  // Glyph: "i" info circle marks every flagged state (50+ cases in 4 weeks or a cited advisory).
   markerSel.each(function (d) {
     const g = d3.select(this);
     g.selectAll('.pos').remove();
-    const both = d.hasAlert && d.highCases;
     const place = (cls, dx) => g.append('g').attr('class', 'pos').attr('transform', `translate(${dx},0)`).append('g').attr('class', 'tri ' + cls);
     const addAlert = dx => {
       const t = place('tri-alert', dx);
-      t.append('path').attr('d', 'M0 -11.5 L12 10 Q12.8 11.4 11.2 11.4 L-11.2 11.4 Q-12.8 11.4 -12 10 Z')
-        .attr('fill', '#ffc232').attr('stroke', '#00356b').attr('stroke-width', 1.9).attr('stroke-linejoin', 'round');
-      t.append('rect').attr('x', -1.35).attr('y', -4.6).attr('width', 2.7).attr('height', 7.3).attr('rx', 1.3).attr('fill', '#00356b');
-      t.append('circle').attr('cx', 0).attr('cy', 6.3).attr('r', 1.5).attr('fill', '#00356b');
-    };
-    const addTrend = dx => {
-      const t = place('tri-trend', dx);
       t.append('circle').attr('cy', 0).attr('r', 11.5).attr('fill', '#ffc232').attr('stroke', '#00356b').attr('stroke-width', 1.9);
-      t.append('polyline').attr('points', '-6.5,5 -2,-0.5 1.5,2.5 6,-4.5')
-        .attr('fill', 'none').attr('stroke', '#00356b').attr('stroke-width', 2.2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
-      t.append('polygon').attr('points', '7.6,-6.6 7.6,-0.6 1.8,-4.4').attr('fill', '#00356b');
+      t.append('circle').attr('cx', 0).attr('cy', -5).attr('r', 1.5).attr('fill', '#00356b');
+      t.append('rect').attr('x', -1.25).attr('y', -1.7).attr('width', 2.5).attr('height', 8.2).attr('rx', 1.2).attr('fill', '#00356b');
     };
-    if (both) { addTrend(-13); addAlert(13); }
-    else if (d.highCases) addTrend(0);
-    else addAlert(0);
-    g.select('.hit').attr('r', both ? 28 : 19).attr('cx', 0);
-    g.select('.ring').attr('r', both ? 27 : 16.5).attr('cy', 1);
+    addAlert(0);
+    g.select('.hit').attr('r', 19).attr('cx', 0);
+    g.select('.ring').attr('r', 16.5).attr('cy', 1);
   });
 
   markerSel
@@ -1302,7 +1294,7 @@ function renderCasesView() {
       }
     });
 
-  stateMapParts.svg.attr('aria-label', `State-level US map for week ending ${fmtDate(caseUI.T)}. ${flagged.length} states flagged with a caution icon.`);
+  stateMapParts.svg.attr('aria-label', `State-level US map for week ending ${fmtDate(caseUI.T)}. ${flagged.length} states flagged with a info icon.`);
 
   const pillsHtml = `<span class="pills-label">Filter by flagged state:</span>` +
     `<button type="button" class="pill" data-st="" aria-pressed="${caseUI.selectedState === null ? 'true' : 'false'}">All flagged (${fmtN(flagged.length)})</button>` +
@@ -1334,13 +1326,17 @@ function renderCasesView() {
     $('cases-tbl-title').textContent = `${s.name}: state total, guidance, and counties of concern`;
     $('cases-tbl-meta').innerHTML = `${esc(plural(s.countiesOfConcern.length, 'county of concern', 'counties of concern'))} (1+ case in <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a> or <a href="${CITE.alertsCsv}">cited county advisory</a>)`;
     tbody.innerHTML = renderStateAndCountiesRows(s, false);
+    tbody.querySelectorAll('button.county-toggle').forEach(b => b.addEventListener('click', () => {
+      caseUI.countiesOpenFor = caseUI.countiesOpenFor === s.st ? null : s.st;
+      renderCasesView();
+    }));
     $('cases-tbl-footnote').innerHTML = s.n4 !== s.countySum4
       ? `<strong>Data citation for ${esc(s.name)}:</strong> The 4-week state total from the <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> is ${fmtN(s.n4)}, while county-level rows sum to ${fmtN(s.countySum4)} (state totals include cases reported without an assigned county).`
       : `<strong>Data citation for ${esc(s.name)}:</strong> Both the 4-week state series and county rows from the <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> report ${fmtN(s.n4)} cases.`;
   } else {
     $('cases-tbl-title').textContent = caseUI.expandAllCounties
       ? `All flagged states and their counties of concern (${fmtN(flagged.length)} states)`
-      : `Flagged states (${fmtN(flagged.length)}) — click a caution icon or state row to drill into counties of concern`;
+      : `Flagged states (${fmtN(flagged.length)}) — click a info icon or state row to drill into counties of concern`;
     const totalConcern = d3.sum(flagged, s => s.countiesOfConcern.length);
     $('cases-tbl-meta').innerHTML = `${esc(plural(totalConcern, 'county of concern', 'counties of concern'))} (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a> / <a href="${CITE.alertsCsv}">cited alerts</a>) across ${esc(plural(flagged.length, 'flagged state', 'flagged states'))}`;
     tbody.innerHTML = flagged.length
