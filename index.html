@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measles resources (Prototype, use with caution)</title>
-<meta name="description" content="State measles activity, public health alerts on early MMR vaccination for infants 6–11 months, Yale VMoC situation briefs, Johns Hopkins U.S. Measles Tracker case counts, and county MMR vaccination coverage for kindergartners and young children.">
+<meta name="description" content="State measles activity, public health alerts on early MMR vaccination for infants 6–11 months, Yale Measles Reports, Johns Hopkins U.S. Measles Tracker case counts, and county MMR vaccination coverage for kindergartners and young children.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ footer a{color:#fff}
 
 <header class="mast">
   <div class="wrap">
-    <h1>Measles resources</h1>
+    <h1>Measles resources (Prototype, use with caution)</h1>
     <p class="lede">Resources for providers on the latest case counts, immunizaton coverage, and published guidance on immunization.</p>
   </div>
 </header>
@@ -240,7 +240,7 @@ footer a{color:#fff}
 <main>
   <section id="cases" aria-labelledby="cases-title">
     <div class="wrap">
-      <p class="label">State-level overview · <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> · <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC briefs</a> · <a href="data/health_alerts.csv">Cited public health advisories</a></p>
+      <p class="label">State-level overview · <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> · <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> · <a href="data/health_alerts.csv">Cited public health advisories</a></p>
       <h2 id="cases-title" hidden>Loading state case data…</h2>
       <p class="sub" id="cases-sub" hidden>Checking 4-week state totals from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> and cited state and county health advisories.</p>
 
@@ -286,7 +286,7 @@ footer a{color:#fff}
                 <th class="r">Past week<span class="th-src"><a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Tracker</a></span></th>
                 <th class="r">Past 4 weeks<span class="th-src"><a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Tracker</a></span></th>
                 <th class="r">Since Jan 2025<span class="th-src"><a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Tracker</a></span></th>
-                <th>State situation brief (<a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC</a>) &amp; cited early-MMR guidance</th>
+                <th>State situation brief (<a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a>) &amp; cited early-MMR guidance</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -295,14 +295,16 @@ footer a{color:#fff}
         <p class="note" id="cases-tbl-footnote"></p>
       </div>
 
+      <details class="note">
+      <summary>Sources &amp; methodology</summary>
       <p class="note">
-        <strong>Sources &amp; methodology.</strong>
         State and county case counts are laboratory-confirmed cases compiled by the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins University U.S. Measles Tracker</a> for the selected week ending Saturday and the 3 weeks before it (4 weeks total).
         State 4-week totals come directly from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a> state series (not a sum of county rows, because state totals include cases reported without an assigned county).
-        A state receives an info icon when its 4-week state total is 50 or more (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>), or when the state has dose 0 guidance in the <a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">Yale VMoC dose 0 summary table</a> or any county within it has a cited public health advisory in <a href="data/health_alerts.csv"><code>data/health_alerts.csv</code></a> (each claim links directly to its official health department publication).
-        State situation briefs load live from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC Measles Special Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports" target="_blank" rel="noopener"><code>PopHIVE/VMOC_Measles</code></a>).
-        Clicking an info icon filters the table to that state's total, Yale VMoC brief, and statewide guidance, followed by all <strong>counties of concern</strong> in that state: every county with 1 or more cases in the past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>) plus any county with its own cited county-level guidance.
+        A state receives an info icon when its 4-week state total is 50 or more (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>), or when the state has dose 0 guidance in the <a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">Yale Measles Reports dose 0 summary table</a> or any county within it has a cited public health advisory in <a href="data/health_alerts.csv"><code>data/health_alerts.csv</code></a> (each claim links directly to its official health department publication).
+        State situation briefs load live from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports" target="_blank" rel="noopener"><code>PopHIVE/VMOC_Measles</code></a>).
+        Clicking an info icon filters the table to that state's total, Yale Measles Report brief, and statewide guidance, followed by all <strong>counties of concern</strong> in that state: every county with 1 or more cases in the past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>) plus any county with its own cited county-level guidance.
       </p>
+      </details>
     </div>
   </section>
 
@@ -379,7 +381,7 @@ footer a{color:#fff}
     <div class="links">
       <div class="card vmoc">
         <p class="src">Yale School of Public Health · Virtual Medical Operations Center</p>
-        <h2>Yale VMoC Measles Special Reports</h2>
+        <h2>Yale Measles Reports</h2>
         <p>Situation briefs on measles in the United States and the Americas: case counts by state and county, outbreak timelines, vaccination and risk assessments.</p>
         <a class="btn" href="https://speakerdeck.com/ysph_vmoc">Open the reports on SpeakerDeck <span aria-hidden="true">→</span></a>
         <div class="more"><a id="latest-brief" href="https://speakerdeck.com/ysph_vmoc" hidden></a></div>
@@ -403,7 +405,8 @@ footer a{color:#fff}
 
   <section id="sources" aria-labelledby="src-title">
     <div class="wrap">
-      <h2 id="src-title">Data sources</h2>
+      <details>
+      <summary><h2 id="src-title" style="margin:0">Data sources</h2></summary>
       <div class="srcs">
         <div>
           <h3>Measles cases</h3>
@@ -411,7 +414,7 @@ footer a{color:#fff}
         </div>
         <div>
           <h3>State briefs &amp; health advisories</h3>
-          <p><a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC Measles Special Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank" rel="noopener">PopHIVE/VMOC_Measles</a>), and state and local health department early-MMR advisories cited inline (<a href="data/health_alerts.csv">data/health_alerts.csv</a>).</p>
+          <p><a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank" rel="noopener">PopHIVE/VMOC_Measles</a>), and state and local health department early-MMR advisories cited inline (<a href="data/health_alerts.csv">data/health_alerts.csv</a>).</p>
         </div>
         <div>
           <h3>Kindergarten MMR coverage</h3>
@@ -426,6 +429,7 @@ footer a{color:#fff}
           <p>US Census Bureau cartographic boundaries, via <a href="https://github.com/topojson/us-atlas">us-atlas</a>.</p>
         </div>
       </div>
+      </details>
     </div>
   </section>
 </main>
@@ -674,13 +678,26 @@ const stName = st => GEO.stateName.get(st) || st;
 function makeMap(svgId) {
   const svg = d3.select('#' + svgId);
   svg.selectAll('*').remove();
-  const paths = svg.append('g').attr('class', 'counties')
+  const root = svg.append('g');
+  const paths = root.append('g').attr('class', 'counties')
     .selectAll('path').data(GEO.counties).join('path')
     .attr('d', d => GEO.D.get(d.id)).attr('fill', NODATA);
-  svg.append('path').attr('class', 'states').attr('d', GEO.stateMeshD);
-  svg.append('path').attr('class', 'nation').attr('d', GEO.nationD);
-  const extra = svg.append('g');
-  const hi = svg.append('path').attr('class', 'hover');
+  root.append('path').attr('class', 'states').attr('d', GEO.stateMeshD);
+  root.append('path').attr('class', 'nation').attr('d', GEO.nationD);
+  const extra = root.append('g');
+  const hi = root.append('path').attr('class', 'hover');
+
+  // zoom / pan (scroll or pinch to zoom, drag to pan; buttons for keyboard/mouse users)
+  const zoom = d3.zoom().scaleExtent([1, 12]).translateExtent([[0, 0], [975, 610]]).extent([[0, 0], [975, 610]])
+    .on('zoom', ev => root.attr('transform', ev.transform));
+  svg.call(zoom).on('dblclick.zoom', null);
+  const box = svg.node().parentNode;
+  box.querySelector('.bub-zoom')?.remove();
+  const ctl = d3.select(box).append('div').attr('class', 'bub-zoom');
+  const btn = (label, aria, fn) => ctl.append('button').attr('type', 'button').attr('aria-label', aria).html(label).on('click', fn);
+  btn('+', 'Zoom in', () => svg.transition().duration(300).call(zoom.scaleBy, 1.5));
+  btn('&minus;', 'Zoom out', () => svg.transition().duration(300).call(zoom.scaleBy, .75));
+  btn('&#8634;', 'Reset view', () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity));
   return {svg, paths, extra, hi};
 }
 
@@ -709,7 +726,7 @@ const countyLabel = g => `${GEO.countyName.get(g) || g}, ${stName(g.slice(0, 2))
 const tipRow = (k, v) => `<div class="row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`;
 
 // ---------------------------------------------------------------------------
-// 1. State-level measles caution map, Yale VMoC briefs & cited advisories
+// 1. State-level measles caution map, Yale Measles Reports & cited advisories
 // ---------------------------------------------------------------------------
 const CITE = {
   jhuTracker: 'https://publichealth.jhu.edu/ivac/measles-tracker',
@@ -922,9 +939,6 @@ function renderAlertBlock(a) {
 
 function renderFlagBadges(s) {
   const out = [];
-  if (s.highCases) {
-    out.push(`<a class="tag cases" href="${CITE.jhuTracker}" target="_blank" rel="noopener" title="Source: Johns Hopkins U.S. Measles Tracker">${fmtN(STATE_THR)}+ cases (4 wks)</a>`);
-  }
   if (s.stateAlerts.length) {
     out.push(`<a class="tag alert" href="${esc(s.stateAlerts[0].url)}" target="_blank" rel="noopener">State guidance</a>`);
   }
@@ -1172,17 +1186,17 @@ function renderVmocBlock(v, autoOpen) {
 
   const detailsHtml = sections.length
     ? `<details class="vmoc-details"${autoOpen ? ' open' : ''}>` +
-        `<summary>${autoOpen ? 'Yale VMoC state details' : 'Expand VMoC outbreak context, severity & response'}</summary>` +
+        `<summary>${autoOpen ? 'Yale Measles Reports state details' : 'Expand outbreak context, severity & response'}</summary>` +
         `<div class="vmoc-cols">${sections.join('')}</div>` +
       `</details>`
     : '';
 
   return `<div class="vmoc-box">` +
     `<div class="vmoc-head">` +
-      `<span class="tag vmoc">Yale VMoC brief</span>` +
+      `<span class="tag vmoc">Yale Measles Report brief</span>` +
       reportLink +
       (v.dataCurrent ? `<span>· Data current: ${esc(v.dataCurrent)}</span>` : '') +
-      (v.isFallbackReport ? `<span>· most recent VMoC mention</span>` : '') +
+      (v.isFallbackReport ? `<span>· most recent Yale Measles Reports mention</span>` : '') +
       `<span>· <a href="${esc(v.jsonGhUrl)}" target="_blank" rel="noopener">extracted JSON</a></span>` +
     `</div>` +
     (lead ? `<div class="vmoc-bl">${esc(lead)}</div>` : '') +
@@ -1426,7 +1440,7 @@ function renderCasesView() {
       ? flagged.map(s => renderStateAndCountiesRows(s, true)).join('')
       : `<tr><td colspan="5">No states meet the 50-case 4-week threshold (<a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a>) or have a cited advisory in <a href="${CITE.alertsCsv}"><code>data/health_alerts.csv</code></a>.</td></tr>`;
     $('cases-tbl-footnote').innerHTML =
-      `Case counts are compiled by the <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">Johns Hopkins University U.S. Measles Tracker</a>. Every non-VMoC advisory claim links directly to its official health department publication.`;
+      `Case counts are compiled by the <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">Johns Hopkins University U.S. Measles Tracker</a>.`;
 
     if (!caseUI.expandAllCounties) {
       tbody.querySelectorAll('tr.state-row.clickable').forEach(tr => {
