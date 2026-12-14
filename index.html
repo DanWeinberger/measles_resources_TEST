@@ -35,7 +35,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .mast{background:var(--navy);color:#fff;padding:28px 0 34px}
 .mast h1{color:#fff}
 .mast .lede{max-width:62ch;margin-top:10px;font-size:17px;color:#e6eeff}
-.links{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:26px}
+.links{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin:26px 0}
 .card{border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;color:#14233d}
 .card h2{font-size:clamp(24px,2.6vw,30px);color:var(--navy)}
 .card p{color:#14233d}
@@ -210,29 +210,6 @@ footer a{color:#fff}
   <div class="wrap">
     <h1>Measles resources</h1>
     <p class="lede">Resources for providers on the latest case counts, immunizaton coverage, and published guidance on immunization.</p>
-
-    <div class="links">
-      <div class="card vmoc">
-        <p class="src">Yale School of Public Health · Virtual Medical Operations Center</p>
-        <h2>Yale VMoC Measles Special Reports</h2>
-        <p>Situation briefs on measles in the United States and the Americas: case counts by state and county, outbreak timelines, vaccination and risk assessments.</p>
-        <a class="btn" href="https://speakerdeck.com/ysph_vmoc">Open the reports on SpeakerDeck <span aria-hidden="true">→</span></a>
-        <div class="more"><a id="latest-brief" href="https://speakerdeck.com/ysph_vmoc" hidden></a></div>
-      </div>
-      <div class="card aap">
-        <p class="src">American Academy of Pediatrics · December 2026</p>
-        <h2>Early MMR dose for some infants</h2>
-        <ul>
-          <li>Infants 6–11 months old at higher risk of exposure, such as in outbreak areas or before international or some long-distance domestic travel, may get an early dose ("Dose 0").</li>
-          <li>The early dose does not replace the routine 2-dose series, which still starts at 12 months.</li>
-          <li>An early dose is not recommended for all infants.</li>
-        </ul>
-        <div class="more">
-          <a href="https://publications.aap.org/aapnews/news/36886">AAP News article</a>
-          <a href="https://publications.aap.org/redbook/resources/36740/">Red Book: Early administration of MMR vaccine</a>
-        </div>
-      </div>
-    </div>
   </div>
 </header>
 
@@ -240,8 +217,8 @@ footer a{color:#fff}
   <section id="cases" aria-labelledby="cases-title">
     <div class="wrap">
       <p class="label">State-level overview · <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> · <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale VMoC briefs</a> · <a href="data/health_alerts.csv">Cited public health advisories</a></p>
-      <h2 id="cases-title">Loading state case data…</h2>
-      <p class="sub" id="cases-sub">Checking 4-week state totals from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> and cited state and county health advisories.</p>
+      <h2 id="cases-title" hidden>Loading state case data…</h2>
+      <p class="sub" id="cases-sub" hidden>Checking 4-week state totals from the <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Johns Hopkins U.S. Measles Tracker</a> and cited state and county health advisories.</p>
 
       <div class="controls">
         <div class="field">
@@ -254,7 +231,7 @@ footer a{color:#fff}
             <rect x="-1.15" y="-3.8" width="2.3" height="6.2" rx="1.1" fill="#00356b"/>
             <circle cx="0" cy="5.4" r="1.3" fill="#00356b"/>
           </svg>
-          <span><strong>Caution icon:</strong> <svg width="14" height="13" viewBox="-12 -12 24 22" aria-hidden="true" style="vertical-align:-1px"><path d="M0 -9.5 L10 8.5 Q10.6 9.6 9.3 9.6 L-9.3 9.6 Q-10.6 9.6 -10 8.5 Z" fill="#d73027" stroke="#00356b" stroke-width="1.8" stroke-linejoin="round"/></svg> red = 50+ state cases in past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>), with or without guidance; <svg width="14" height="13" viewBox="-12 -12 24 22" aria-hidden="true" style="vertical-align:-1px"><path d="M0 -9.5 L10 8.5 Q10.6 9.6 9.3 9.6 L-9.3 9.6 Q-10.6 9.6 -10 8.5 Z" fill="#ffc232" stroke="#00356b" stroke-width="1.8" stroke-linejoin="round"/></svg> yellow = cited <a href="data/health_alerts.csv">state/county guidance</a> only</span>
+          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 22" aria-hidden="true" style="vertical-align:-1px"><path d="M0 -9.5 L10 8.5 Q10.6 9.6 9.3 9.6 L-9.3 9.6 Q-10.6 9.6 -10 8.5 Z" fill="#ffc232" stroke="#00356b" stroke-width="1.8" stroke-linejoin="round"/><rect x="-1.15" y="-3.8" width="2.3" height="6.2" rx="1.1" fill="#00356b"/><circle cx="0" cy="5.4" r="1.3" fill="#00356b"/></svg> cited <a href="data/health_alerts.csv">state or county advisory</a> on early MMR (dose 0); <svg width="14" height="14" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-2px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><polyline points="-6,4.5 -2,-0.5 1.5,2.5 5.5,-4" fill="none" stroke="#00356b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="7,-6 7,-0.5 1.8,-4" fill="#00356b"/></svg> 50+ state cases in past 4 weeks (<a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">JHU Measles Tracker</a>); both icons appear when both apply</span>
         </div>
       </div>
 
@@ -295,6 +272,29 @@ footer a{color:#fff}
         </div>
         <p class="note" id="cases-tbl-footnote"></p>
       </div>
+
+    <div class="links">
+      <div class="card vmoc">
+        <p class="src">Yale School of Public Health · Virtual Medical Operations Center</p>
+        <h2>Yale VMoC Measles Special Reports</h2>
+        <p>Situation briefs on measles in the United States and the Americas: case counts by state and county, outbreak timelines, vaccination and risk assessments.</p>
+        <a class="btn" href="https://speakerdeck.com/ysph_vmoc">Open the reports on SpeakerDeck <span aria-hidden="true">→</span></a>
+        <div class="more"><a id="latest-brief" href="https://speakerdeck.com/ysph_vmoc" hidden></a></div>
+      </div>
+      <div class="card aap">
+        <p class="src">American Academy of Pediatrics · December 2026</p>
+        <h2>Early MMR dose for some infants</h2>
+        <ul>
+          <li>Infants 6–11 months old at higher risk of exposure, such as in outbreak areas or before international or some long-distance domestic travel, may get an early dose ("Dose 0").</li>
+          <li>The early dose does not replace the routine 2-dose series, which still starts at 12 months.</li>
+          <li>An early dose is not recommended for all infants.</li>
+        </ul>
+        <div class="more">
+          <a href="https://publications.aap.org/aapnews/news/36886">AAP News article</a>
+          <a href="https://publications.aap.org/redbook/resources/36740/">Red Book: Early administration of MMR vaccine</a>
+        </div>
+      </div>
+    </div>
 
       <p class="note">
         <strong>Sources &amp; methodology.</strong>
@@ -1243,24 +1243,35 @@ function renderCasesView() {
         .attr('role', 'button');
       g.append('circle').attr('class', 'hit').attr('r', 19);
       g.append('circle').attr('class', 'ring').attr('r', 16.5).attr('cy', 1);
-      const tri = g.append('g').attr('class', 'tri');
-      tri.append('path')
-        .attr('d', 'M0 -11.5 L12 10 Q12.8 11.4 11.2 11.4 L-11.2 11.4 Q-12.8 11.4 -12 10 Z')
-        .attr('fill', '#ffc232')
-        .attr('stroke', '#00356b')
-        .attr('stroke-width', 1.9)
-        .attr('stroke-linejoin', 'round');
-      tri.append('rect')
-        .attr('x', -1.35).attr('y', -4.6)
-        .attr('width', 2.7).attr('height', 7.3)
-        .attr('rx', 1.3).attr('fill', '#00356b');
-      tri.append('circle')
-        .attr('cx', 0).attr('cy', 6.3)
-        .attr('r', 1.5).attr('fill', '#00356b');
       return g;
     });
 
-  markerSel.select('.tri path').attr('fill', d => d.highCases ? '#d73027' : '#ffc232');
+  // Glyphs: "!" triangle = cited advisory (MMR dose 0 guidance); rising-trend badge = 50+ cases in 4 weeks. Both yellow; both shown when both apply.
+  markerSel.each(function (d) {
+    const g = d3.select(this);
+    g.selectAll('.pos').remove();
+    const both = d.hasAlert && d.highCases;
+    const place = (cls, dx) => g.append('g').attr('class', 'pos').attr('transform', `translate(${dx},0)`).append('g').attr('class', 'tri ' + cls);
+    const addAlert = dx => {
+      const t = place('tri-alert', dx);
+      t.append('path').attr('d', 'M0 -11.5 L12 10 Q12.8 11.4 11.2 11.4 L-11.2 11.4 Q-12.8 11.4 -12 10 Z')
+        .attr('fill', '#ffc232').attr('stroke', '#00356b').attr('stroke-width', 1.9).attr('stroke-linejoin', 'round');
+      t.append('rect').attr('x', -1.35).attr('y', -4.6).attr('width', 2.7).attr('height', 7.3).attr('rx', 1.3).attr('fill', '#00356b');
+      t.append('circle').attr('cx', 0).attr('cy', 6.3).attr('r', 1.5).attr('fill', '#00356b');
+    };
+    const addTrend = dx => {
+      const t = place('tri-trend', dx);
+      t.append('circle').attr('cy', 0).attr('r', 11.5).attr('fill', '#ffc232').attr('stroke', '#00356b').attr('stroke-width', 1.9);
+      t.append('polyline').attr('points', '-6.5,5 -2,-0.5 1.5,2.5 6,-4.5')
+        .attr('fill', 'none').attr('stroke', '#00356b').attr('stroke-width', 2.2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+      t.append('polygon').attr('points', '7.6,-6.6 7.6,-0.6 1.8,-4.4').attr('fill', '#00356b');
+    };
+    if (both) { addTrend(-13); addAlert(13); }
+    else if (d.highCases) addTrend(0);
+    else addAlert(0);
+    g.select('.hit').attr('r', both ? 28 : 19).attr('cx', 0);
+    g.select('.ring').attr('r', both ? 27 : 16.5).attr('cy', 1);
+  });
 
   markerSel
     .attr('transform', d => {
