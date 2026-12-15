@@ -227,6 +227,16 @@ footer a{color:#fff}
   th,td,#alerts-table th,#alerts-table td{padding:8px 6px}
   td.gcol{min-width:240px}
   .rule-key{margin-left:0}
+  #alerts-table thead{display:none}
+  #alerts-table,#alerts-table tbody{display:block;width:100%}
+  #alerts-table tr.state-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;border-bottom:1px solid var(--line);padding:6px 0}
+  #alerts-table tr.state-row td{border-bottom:0;min-width:0}
+  #alerts-table tr.state-row td.jcol,#alerts-table tr.state-row td.gcol{grid-column:1/-1;min-width:0;max-width:none}
+  #alerts-table tr.state-row td.r{text-align:left;white-space:normal}
+  #alerts-table tr.state-row td.r::before{display:block;font-size:11.5px;font-weight:400;color:var(--faint)}
+  #alerts-table tr.state-row td:nth-child(2)::before{content:"Past week"}
+  #alerts-table tr.state-row td:nth-child(3)::before{content:"Past 4 weeks"}
+  #alerts-table tr.state-row td:nth-child(4)::before{content:"Since Jan 2025"}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -859,7 +869,7 @@ function makeStateMap(svgId) {
     .on('click', (ev, d) => {
       hideStateTip();
       const s = caseUI.snapshot && caseUI.snapshot.states.get(d.id);
-      if (s && s.flagged) toggleStateFilter(d.id);
+      if (s && s.flagged) toggleStateFilter(d.id, true);
     });
   svg.append('path').attr('class', 'nation').attr('d', GEO.nationD);
   const hoverPath = svg.append('path').attr('class', 'hover');
@@ -1319,6 +1329,7 @@ function renderCasesView() {
       const st = btn.getAttribute('data-st');
       caseUI.selectedState = st || null;
       renderCasesView();
+      if (st) $('details-panel').scrollIntoView({behavior: 'smooth', block: 'start'});
     });
   });
 
