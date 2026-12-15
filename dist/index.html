@@ -789,8 +789,9 @@ function computeSnapshot(T) {
   for (const f of GEO.states) {
     const st = f.id;
     const cum = stateCumAt(st, T);
-    const n1 = cum - stateCumAt(st, shift(T, -7));
-    const n4 = cum - stateCumAt(st, shift(T, -7 * LOOKBACK_WEEKS));
+    // Cumulative counts can be revised downward; never show negative new cases.
+    const n1 = Math.max(0, cum - stateCumAt(st, shift(T, -7)));
+    const n4 = Math.max(0, cum - stateCumAt(st, shift(T, -7 * LOOKBACK_WEEKS)));
     const stAlerts = stateAlertsBySt.get(st) || [];
     const coAlerts = countyAlertsBySt.get(st) || [];
     const highCases = n4 >= STATE_THR;
