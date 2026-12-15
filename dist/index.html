@@ -65,6 +65,7 @@ section + section{border-top:1px solid var(--line)}
 .controls label{font-size:14px;font-weight:500;color:var(--muted)}
 select{font:inherit;font-size:15px;min-height:40px;padding:6px 34px 6px 12px;border:1px solid #b9c2cf;border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
 .rule-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-left:auto}
+.map-legend{margin:10px 0 14px}.map-legend .rule-key{margin-left:0}
 .rule-key svg{flex:none}
 .linkbtn{font:inherit;font-size:14px;min-height:34px;padding:4px 12px;border:1px solid #b9c2cf;border-radius:6px;background:#fff;color:var(--navy);cursor:pointer;font-weight:500}
 .linkbtn:hover{background:#fff;border-color:var(--navy)}
@@ -266,6 +267,15 @@ footer a{color:#fff}
         <div class="field">
           <span class="label">Updated: <strong id="week">…</strong></span>
         </div>
+      </div>
+
+      <h3 class="map-title">States to Watch: Infant Early Dose MMR Guidance</h3>
+      <div class="stats" id="cases-stats" aria-live="polite"></div>
+        <div class="mapbox">
+        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
+        <p class="status" id="cases-status">Loading state boundaries and Yale Measles Report case data…</p>
+      </div>
+      <div class="controls map-legend">
         <div class="rule-key" aria-label="Info icon rule">
           <svg width="20" height="18" viewBox="-12 -12 24 24" aria-hidden="true">
             <circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/>
@@ -278,14 +288,6 @@ footer a{color:#fff}
             <span class="lvl-key"><i style="background:#ffe27a"></i>Yellow: limited guidance</span>
           </span>
         </div>
-      </div>
-
-      <div class="stats" id="cases-stats" aria-live="polite"></div>
-
-      <h3 class="map-title">States to Watch: Infant Early Dose MMR Guidance</h3>
-        <div class="mapbox">
-        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
-        <p class="status" id="cases-status">Loading state boundaries and Yale Measles Report case data…</p>
       </div>
       <p><strong>If you have updates or new data to add to this map, please contact the team at <a href="mailto:updates@commonhealthcoalition.org">updates@commonhealthcoalition.org</a></strong></p>
 
@@ -355,7 +357,9 @@ footer a{color:#fff}
             <svg class="map" id="map-kg" viewBox="0 0 975 610" role="img" aria-label="Map of kindergarten MMR coverage by county"></svg>
             <p class="status" id="kg-status">Loading kindergarten data…</p>
           </div>
+          <details class="about-data"><summary>About the data</summary>
           <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post (except TN and WI), in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
+          </details>
         </figure>
 
         <figure class="panel" aria-labelledby="iis-title">
@@ -366,6 +370,7 @@ footer a{color:#fff}
             <svg class="map" id="map-iis" viewBox="0 0 975 610" role="img" aria-label="Map of MMR coverage among young children from state immunization registries"></svg>
             <p class="status" id="iis-status">Loading state registry data…</p>
           </div>
+          <details class="about-data"><summary>About the data</summary>
           <p class="note" id="iis-note">MMR coverage among children about 2 years old (usually 1 or more doses) from state immunization information system (IIS) dashboards, collected in <a href="https://github.com/PopHIVE/state_iis_scrapers/tree/main/data" target="_blank" rel="noopener">PopHIVE/state_iis_scrapers</a>. Age window and data date differ by state, so compare counties within a state more than across states.</p>
           <details>
             <summary>States, age groups and data dates</summary>
@@ -376,6 +381,7 @@ footer a{color:#fff}
               </table>
             </div>
             <p class="note" id="iis-excluded"></p>
+          </details>
           </details>
         </figure>
       </div>
@@ -805,7 +811,7 @@ function computeSnapshot(T) {
     const level = !lvlAlert ? null : lvlAlert.guidance_level === 'Statewide' ? 'statewide' : lvlAlert.guidance_level ? 'limited' : 'none';
     const topline = lvlAlert ? lvlAlert.topline : '';
     const hasAlert = stAlerts.length > 0 || coAlerts.length > 0;
-    const flagged = highCases || hasAlert;
+    const flagged = stAlerts.length > 0; // only states listed in dose0_summary_table get an icon
     states.set(st, {
       st, name: stName(st), n1, n4, cum,
       highCases, hasAlert, flagged, level, topline, gLevel: lvlAlert ? lvlAlert.guidance_level : '',
@@ -845,9 +851,6 @@ function stateTipHtml(st) {
       `<div class="cta">${caseUI.selectedState === st ? 'Click to clear state filter' : 'Click info icon to filter table below'}</div>`
     : `<div class="meta">No early-MMR guidance in table.</div>`;
   return `<b>${esc(s.name)}</b>` +
-    tipRow('Past week (Yale Measles Reports)', fmtN(s.n1)) +
-    tipRow('Past 4 weeks (Yale Measles Reports)', fmtN(s.n4)) +
-    tipRow('Since Jan 2025', fmtN(s.cum)) +
     meta;
 }
 
@@ -1232,8 +1235,8 @@ function renderCasesView() {
   const isLatest = caseUI.T === CM.shown[CM.shown.length - 1];
 
   $('cases-title').textContent = flagged.length
-    ? `${plural(flagged.length, 'state has', 'states have')} 50+ cases in the past 4 weeks or a cited early-MMR health advisory`
-    : `No state has 50+ cases in the past 4 weeks or a cited health advisory`;
+    ? `${plural(flagged.length, 'state has', 'states have')} a cited early-MMR (dose 0) health advisory`
+    : `No state has a cited early-MMR health advisory`;
   $('cases-sub').innerHTML =
     `${isLatest ? 'Latest available report' : 'Report'} dated ${esc(fmtDateLong(caseUI.T))}. ` +
     `State case totals come from the <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>; ` +
@@ -1323,7 +1326,7 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
     `<button type="button" class="pill" data-st="" aria-pressed="${caseUI.selectedState === null ? 'true' : 'false'}">All flagged (${fmtN(flagged.length)})</button>` +
     flagged.map(s =>
       `<button type="button" class="pill" data-st="${esc(s.st)}" aria-pressed="${caseUI.selectedState === s.st ? 'true' : 'false'}">` +
-      `<i class="mini-tri" aria-hidden="true"></i>${esc(s.name)} (${fmtN(s.n4)})</button>`
+      `<i class="mini-tri" aria-hidden="true"></i>${esc(s.name)}</button>`
     ).join('');
   $('state-pills').innerHTML = pillsHtml;
   $('state-pills').querySelectorAll('button.pill').forEach(btn => {
