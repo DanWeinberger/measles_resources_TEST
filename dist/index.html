@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Measles Dashboard for Providers</title>
+<title>Measles Guidance and Data Dashboard</title>
 <meta name="description" content="State measles activity, public health alerts on early MMR vaccination for infants 6–11 months, Yale Measles Reports, county measles case counts from the Johns Hopkins U.S. Measles Tracker, and county MMR vaccination coverage for kindergartners and young children.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +56,10 @@ section + section{border-top:1px solid var(--line)}
 .label{font-size:14px;font-weight:500;color:var(--faint);margin-bottom:6px}
 .sub{color:var(--muted);margin-top:8px;max-width:75ch}
 .note{color:var(--faint);font-size:14px;max-width:80ch;margin-top:12px}
+.howto{border:1px solid var(--line,#d0d7de);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+.howto summary{cursor:pointer;font-weight:600}
+.howto ol{margin:8px 0 0;padding-left:20px}
+.howto li{margin:4px 0}
 .controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin:20px 0 10px;padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
 .controls .field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .controls label{font-size:14px;font-weight:500;color:var(--muted)}
@@ -245,38 +249,46 @@ footer a{color:#fff}
 
 <header class="mast">
   <div class="wrap">
-    <h1>Measles Dashboard for Providers</h1>
-    <p class="lede">Resources for providers on the latest case counts, immunization coverage, and published guidance on immunization. Compiled by Yale School of Public Health (PopHIVE and Virtual Medical Operations Center) and Common Health Coalition</p>
+    <h1>Measles Guidance and Data Dashboard</h1>
+    <p class="lede">This dashboard is intended to help inform decisions about early MMR vaccines for infants based on current public health guidance and data on measles cases in the U.S.  Data are compiled by Yale School of Public Health (PopHIVE and Virtual Medical Operations Center) and Common Health Coalition. Updates to the data and guidance occur weekly on Monday.</p>
   </div>
 </header>
 
 <main>
   <section id="cases" aria-labelledby="cases-title">
     <div class="wrap">
-      <p class="label">State-level overview · <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> · <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv" target="_blank" rel="noopener">Cited public health advisories</a></p>
       <h2 id="cases-title" hidden>Loading state case data…</h2>
       <p class="sub" id="cases-sub" hidden>Checking 4-week state totals from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> and cited state and county health advisories.</p>
 
       <div class="controls">
         <div class="field">
-          <label for="week">Report date</label>
-          <select id="week" disabled></select>
+          <span class="label">Updated: <strong id="week">…</strong></span>
         </div>
         <div class="rule-key" aria-label="Info icon rule">
           <svg width="20" height="18" viewBox="-12 -12 24 24" aria-hidden="true">
             <circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/>
           </svg>
-          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0) or 50+ state cases in the past 4 weeks (<a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a>)</span>
+          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
         </div>
       </div>
 
       <div class="stats" id="cases-stats" aria-live="polite"></div>
 
-      <h3 class="map-title">States to Watch: Infant early dose MMR Guidance</h3>
+      <h3 class="map-title">States to Watch: Infant Early Dose MMR Guidance</h3>
         <div class="mapbox">
         <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
         <p class="status" id="cases-status">Loading state boundaries and Yale Measles Report case data…</p>
       </div>
+      <p><strong>If you have updates or new data to add to this map, please contact the team at <a href="mailto:updates@commonhealthcoalition.org">updates@commonhealthcoalition.org</a></strong></p>
+
+      <details class="howto">
+        <summary>How to use this map</summary>
+        <ol>
+          <li>Select a state and scroll down for information on the location of recent cases and state guidance on early dose MMR for infants under 12 months.</li>
+          <li>Click &ldquo;Expand outbreak context, severity &amp; response&rdquo; for additional details on the outbreak.</li>
+          <li>Scroll down for a county-level map of measles cases and a map of MMR vaccination rate among kindergartners.</li>
+        </ol>
+      </details>
 
       <div class="tblwrap" id="details-panel">
         <div class="filterbar">
@@ -1483,15 +1495,8 @@ function initCases(countyRows, vmocCsv) {
   CM.shown = CM.weeks.slice(LOOKBACK_WEEKS - 1);
   if (!CM.shown.length) throw new Error('No state rows in the Yale Measles Reports table');
   stateMapParts = makeStateMap('map-cases');
-  const sel = $('week');
-  sel.innerHTML = CM.shown.slice().reverse().map(w =>
-    `<option value="${esc(w)}">${esc(fmtDate(w))}${w >= TODAY ? ' (in progress)' : ''}</option>`).join('');
-  sel.disabled = false;
-  sel.addEventListener('change', () => {
-    caseUI.T = sel.value;
-    renderCasesView();
-    updateVmocForWeek(caseUI.T);
-  });
+  const latestW = CM.shown[CM.shown.length - 1];
+  $('week').textContent = fmtDate(latestW) + (latestW >= TODAY ? ' (in progress)' : '');
   $('clear-filter-btn').addEventListener('click', () => {
     caseUI.selectedState = null;
     renderCasesView();
