@@ -1210,13 +1210,10 @@ function renderStateRow(s, isOverviewMode) {
       ).join('') + `</div>`
     : '';
 
-  const drillText = isOverviewMode ? `<span class="drill-hint">Click to view state details →</span>` : '';
-
   return `<tr class="state-row${isOverviewMode ? ' clickable' : ''}" data-st="${esc(s.st)}">` +
       `<td class="jcol">` +
         `<div class="jname">${inlineCautionSvg}<span>${esc(s.name)}</span><span class="tag lvl">State total</span></div>` +
         `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">${renderFlagBadges(s)}</div>` +
-        drillText +
       `</td>` +
       `<td class="r"><strong>${fmtN(s.n1)}</strong></td>` +
       `<td class="r"><strong>${fmtN(s.n4)}</strong></td>` +
