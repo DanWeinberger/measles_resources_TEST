@@ -43,7 +43,16 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .mast-logos img.chc{height:56px;width:auto}
 .mast-logos img.yle{height:34px;width:auto}
 .mast-logos img.ysph{width:100%;height:auto}
-@media (max-width:760px){.mast-inner{flex-direction:column;align-items:flex-start}.mast-logos{justify-content:start}}
+@media (max-width:760px){
+  .mast-inner{flex-direction:column;align-items:flex-start;width:100%}
+  .mast-logos{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;column-gap:18px;row-gap:14px;width:100%;max-width:100%;min-width:0}
+  .mast-logos a{max-width:100%;min-width:0}
+  .mast-logos .ysph-link{flex:0 0 100%;max-width:300px}
+  .mast-logos img{max-width:100%}
+  .mast-logos img.pophive{height:24px}
+  .mast-logos img.chc{height:44px}
+  .mast-logos img.yle{height:26px}
+}
 .mast .lede{max-width:62ch;margin-top:10px;font-size:17px;color:#e6eeff}
 .mast .lede a{color:#fff;text-decoration:underline}
 .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
