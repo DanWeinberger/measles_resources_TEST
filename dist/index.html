@@ -874,7 +874,6 @@ function stateTipHtml(st) {
   if (s.countyAlerts.length) reasons.push(`${plural(s.countyAlerts.length, 'county advisory', 'county advisories')}`);
   const meta = s.flagged
     ? (s.topline ? `<div class="meta"><strong>${esc(s.level === 'none' ? 'No early-dose recommendation' : (s.gLevel || 'Guidance') + ' guidance for an early MMR dose')}:</strong> ${esc(s.topline)}</div>` : '') +
-      (reasons.length ? `<div class="meta"><strong>Flag:</strong> ${esc(reasons.join(' · '))}</div>` : '') +
       `<div class="cta">${caseUI.selectedState === st ? 'Click to clear state filter' : 'Click info icon to filter table below'}</div>`
     : `<div class="meta">No early-MMR guidance in table.</div>`;
   return `<b>${esc(s.name)}</b>` +
