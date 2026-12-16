@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Measles Guidance and Data Dashboard</title>
+<title>MMR Early Dose Guidance Dashboard</title>
 <meta name="description" content="State measles activity, public health alerts on early MMR vaccination for infants 6–11 months, Yale Measles Reports, county measles case counts from the Johns Hopkins U.S. Measles Tracker, and county MMR vaccination coverage for kindergartners and young children.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,8 +158,8 @@ tr.empty-counties td{padding-left:28px;color:var(--faint);font-size:14px;font-st
 .drill-hint{font-size:13px;font-weight:500;color:var(--navy);margin-top:4px;display:inline-block}
 
 .tag{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.45;white-space:nowrap}
-a.tag{text-decoration:none}
-a.tag:hover{text-decoration:underline}
+a.tag{text-decoration:underline;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+a.tag:hover{filter:brightness(.95);box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .tag.cases{background:#fde2e1;color:#8a1c16;border:1px solid #f5b9b6}
 .tag.alert{background:#fff1c2;color:#5c4100;border:1px solid #e6c660}
 .tag.lvl{background:#e8eef6;color:var(--navy)}
@@ -253,7 +253,7 @@ footer a{color:#fff}
 
 <header class="mast">
   <div class="wrap">
-    <h1>Measles Guidance and Data Dashboard</h1>
+    <h1>MMR Early Dose Guidance Dashboard</h1>
     <p class="lede">This dashboard is intended to provide information about early MMR vaccines for infants based on current public health guidance and data on measles cases in the U.S.  Data are compiled by Yale School of Public Health (<a href="https://pophive.org" target="_blank" rel="noopener">PopHIVE</a> and <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Virtual Medical Operations Center</a>) and Common Health Coalition. Updates to the data and guidance occur weekly on Monday. Case counts in a location may not be reflective of community spread and risk to the overall community. Some outbreaks might be contained to specific communities, and an individual's risk varies depending on their unique circumstances.</p>
   </div>
 </header>
@@ -290,7 +290,7 @@ footer a{color:#fff}
           </span>
         </div>
         <div class="rule-key" aria-label="Icon definitions" style="display:block;flex-basis:100%">
-          <p style="margin:0 0 6px">A state receives an icon when a state or local public health agency issues communication recommending or advising an early MMR dose (&ldquo;dose zero&rdquo;) for infants 6&ndash;11 months. The recommendation must cover one of the following:</p>
+          <p style="margin:0 0 6px">A state receives an icon when a state or local public health agency issues communication recommending or advising an early MMR dose (&ldquo;dose zero&rdquo;) for infants 6&ndash;11 months due to a measles outbreak. The recommendation must cover one of the following:</p>
           <ol style="margin:0;padding-left:20px">
             <li><strong>Statewide (<svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#f5a02b" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> orange i):</strong> all infants 6&ndash;11 months in the state.</li>
             <li><strong>Targeted (<svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffe27a" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> yellow i):</strong> all infants 6&ndash;11 months in a specific county, region or community identified by the health department (whether named explicitly in the communication or not).</li>
@@ -329,7 +329,7 @@ footer a{color:#fff}
                 <th class="r">Past week</th>
                 <th class="r">Past 4 weeks</th>
                 <th class="r">Since Jan 2025</th>
-                <th>State situation brief (<a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a>) &amp; cited early-MMR guidance</th>
+                <th>Guidance and Measles Situation Brief</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -929,13 +929,9 @@ function renderAlertBlock(a) {
 
 function renderFlagBadges(s) {
   const out = [];
-  if (s.stateAlerts.length) {
-    out.push(`<a class="tag alert" href="${esc(s.stateAlerts[0].url)}" target="_blank" rel="noopener">State guidance</a>`);
-  }
   if (s.countyAlerts.length) {
     out.push(`<a class="tag alert" href="${esc(s.countyAlerts[0].url)}" target="_blank" rel="noopener">${plural(s.countyAlerts.length, 'county alert', 'county alerts')}</a>`);
   }
-  out.push(`<a class="tag cases" href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Case counts</a>`);
   return out.join(' ');
 }
 
@@ -1188,7 +1184,6 @@ function renderVmocBlock(v, autoOpen) {
       reportLink +
       (v.dataCurrent ? `<span>· Data current: ${esc(v.dataCurrent)}</span>` : '') +
       (v.isFallbackReport ? `<span>· most recent Yale Measles Reports mention</span>` : '') +
-      `<span>· <a href="${esc(v.jsonGhUrl)}" target="_blank" rel="noopener">extracted JSON</a></span>` +
     `</div>` +
     (lead ? `<div class="vmoc-bl">${esc(lead)}</div>` : '') +
     detailsHtml +
