@@ -12,26 +12,7 @@ A single static page, `index.html`, with:
 4. A county map of kindergarten MMR coverage (Washington Post data, from the PopHIVE/Ingest childhood immunization bundle).
 5. A county map of MMR coverage among young children from state immunization registries (PopHIVE/state_iis_scrapers).
 
-The page fetches most data from GitHub each time it opens, so it updates when the source repos update. Curated state and county early-MMR health advisories live in `data/health_alerts.js` (mirrored in `data/health_alerts.csv`), and Wisconsin's vaccination coverage comes from a small file built by an R script (see below). The page is hosted on GitHub Pages (above); `index.html` and the `data/` folder also work on any other static host, or when opened over a local static server.
-
-## Wisconsin (Wisconsin DHS data)
-
-For Wisconsin, both coverage maps use Wisconsin DHS data:
-
-| Map | Source | Measure |
-|---|---|---|
-| Kindergarten (replaces the Washington Post values) | [School Immunization Assessment Data, P-01892](https://www.dhs.wisconsin.gov/publications/p01892.xlsx), sheet "By County" | "Kindergarten: % Met Minimum MMR Requirements" (2 doses), latest school year (2025–26). Pepin County is reported as ">95"; it is plotted at 95% and labeled ">95%". |
-| Registry (IIS) | [Child and Adolescent Vaccine Data](https://www.dhs.wisconsin.gov/immunization/child-adolescent-vaccine-data.htm), county data CSV | 24-month-olds with 1+ dose of MMR ("MMR (1)"), latest year (2025) |
-
-The DHS server doesn't allow browser pages to fetch its files (no CORS headers), so `scripts/build_wisconsin.R` downloads both files and writes `data/wisconsin_mmr.js`, which the page loads. It also writes `data/wisconsin_mmr.csv`, the same values in a form that's easy to check. Both DHS sources update about once a year. To refresh, run from this folder:
-
-```sh
-Rscript scripts/build_wisconsin.R
-```
-
-It needs the readxl and jsonlite packages, maps county names to FIPS with `PopHIVE/Ingest/resources/all_fips.csv.gz`, and stops with an error if a county name doesn't match. If `data/wisconsin_mmr.js` is missing, the page falls back to the Washington Post kindergarten values for Wisconsin and shows no Wisconsin registry data.
-
-The `iis_wi` source in PopHIVE/state_iis_scrapers scrapes the DHS *adult* vaccine page, so it has no childhood MMR. Adding the child county CSV and P-01892 there (as `iis_wi` and a new `schoolvax_wi`) would let the page read Wisconsin from GitHub like the other states and drop this script.
+The page fetches most data from GitHub each time it opens, so it updates when the source repos update. Curated state and county early-MMR health advisories live in `data/health_alerts.js` (mirrored in `data/health_alerts.csv`). The page is hosted on GitHub Pages (above); `index.html` and the `data/` folder also work on any other static host, or when opened over a local static server.
 
 ## Data loaded at page view
 
@@ -46,7 +27,6 @@ The `iis_wi` source in PopHIVE/state_iis_scrapers scrapes the DHS *adult* vaccin
 | Connecticut planning-region ↔ county crosswalk | `data/ct_crosswalk.csv` (2020 Census town-population weights embedded in `index.html`) |
 | Registry (IIS) MMR coverage | `PopHIVE/state_iis_scrapers/main/data/iis_<state>/standard/*.csv.gz`, one file per state (list in `IIS` in the script) |
 | State and county boundaries | `us-atlas@3.0.1/counties-albers-10m.json` (jsDelivr) |
-| Wisconsin kindergarten and registry MMR | `data/wisconsin_mmr.js`, a local file built by `scripts/build_wisconsin.R` |
 
 Libraries: d3 7.9.0, topojson-client 3.1.0, hyparquet 1.33.1 (for reading parquet in the browser).
 
@@ -74,7 +54,7 @@ State totals in `measles_state.parquet` include cases reported without a county.
 
 ## Registry (IIS) map: which measure per state
 
-The map uses one MMR measure per state, about age 2 (19–35 months, 24 months, 2 years, or 3 years for Oklahoma). Each state uses its latest data date. The `IIS` array in the script sets the file, column, and age filter for each state; Wisconsin comes from `data/wisconsin_mmr.js` instead (see above). Data dates range from 2019 (Montana) to 2026.
+The map uses one MMR measure per state, about age 2 (19–35 months, 24 months, 2 years, or 3 years for Oklahoma). Each state uses its latest data date. The `IIS` array in the script sets the file, column, and age filter for each state; Wisconsin uses `data_child_adolescent.csv.gz` (24 months). Data dates range from 2019 (Montana) to 2026.
 
 Not shown, and listed on the page:
 

@@ -394,7 +394,7 @@ footer a{color:#fff}
             <p class="status" id="kg-status">Loading kindergarten data…</p>
           </div>
           <details class="about-data"><summary>About the data</summary>
-          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post (except TN and WI), in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
+          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post (except TN), in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
           </details>
         </figure>
 
@@ -467,7 +467,7 @@ footer a{color:#fff}
         </div>
         <div>
           <h3>Kindergarten MMR coverage</h3>
-          <p>The Washington Post school vaccination data (except WI and TN), via the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet">PopHIVE/Ingest childhood immunization bundle</a>. Wisconsin: <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx">Wisconsin DHS School Immunization Assessment Data</a>. Connecticut planning-region to county crosswalk (<a href="data/ct_crosswalk.csv">data/ct_crosswalk.csv</a>): <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>.</p>
+          <p>The Washington Post school vaccination data (except TN), via the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet">PopHIVE/Ingest childhood immunization bundle</a>. Connecticut planning-region to county crosswalk (<a href="data/ct_crosswalk.csv">data/ct_crosswalk.csv</a>): <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>.</p>
         </div>
         <div>
           <h3>Registry (IIS) MMR coverage</h3>
@@ -496,9 +496,8 @@ footer a{color:#fff}
 
 <div id="tip" role="tooltip" hidden></div>
 
-<!-- Curated state and county early-MMR health advisories & Wisconsin DHS county MMR data -->
+<!-- Curated state and county early-MMR health advisories -->
 <script src="data/health_alerts.js" charset="utf-8"></script>
-<script src="data/wisconsin_mmr.js" charset="utf-8"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script type="module">
@@ -539,13 +538,8 @@ const IIS = [
   {st:'40', name:'Oklahoma',      path:'iis_ok/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'36 Months',    who:'3-year-olds'},
   {st:'41', name:'Oregon',        path:'iis_or/standard/data_ec.csv.gz',      col:'iis_ec_mmr_rate',                         who:'2-year-olds'},
   {st:'49', name:'Utah',          path:'iis_ut/standard/data_routine.csv.gz', col:'iis_mmr_rate',        age:'24-35 Months', who:'24–35 months, 1+ dose'},
+  {st:'55', name:'Wisconsin',     path:'iis_wi/standard/data_child_adolescent.csv.gz', col:'iis_mmr_rate', age:'24 Months', who:'24-month-olds'},
 ];
-// Wisconsin replaces the Washington Post kindergarten values and adds registry values,
-// from Wisconsin DHS (data/wisconsin_mmr.js). If that file is missing, Wisconsin falls back
-// to the Washington Post kindergarten data and has no registry data.
-const WI = window.WISCONSIN_MMR;
-const WI_ST = '55';
-
 // Connecticut reports kindergarten MMR rates for its 9 planning regions (09110–09190, Census county
 // equivalents since 2022), while us-atlas@3.0.1 draws the 8 historical counties (09001–09015).
 // Exact 2020 Census town-population weights across all 169 CT municipalities (see data/ct_crosswalk.csv):
@@ -1596,15 +1590,6 @@ async function loadKG() {
       }
     }
   }
-  // Wisconsin: use Wisconsin DHS school assessment data in place of the Washington Post values.
-  const wiKG = WI && WI.kindergarten && WI.kindergarten.values;
-  if (wiKG && Object.keys(wiKG).length) {
-    for (const g of [...latest.keys()]) if (g.startsWith(WI_ST)) latest.delete(g);
-    for (const [g, d] of Object.entries(wiKG)) {
-      const v = Number(d && d.v);
-      if (/^\d{5}$/.test(g) && Number.isFinite(v) && v >= MIN_PLAUSIBLE) latest.set(g, {v, yr: WI.kindergarten.start_year, wi: true, label: d.label});
-    }
-  }
   return {latest, dropped};
 }
 
@@ -1615,7 +1600,6 @@ function renderKG({latest, dropped}) {
     const r = latest.get(g);
     const name = `<b>${esc(countyLabel(g))}</b>`;
     if (!r) return `${name}<div class="meta">No kindergarten data</div>`;
-    if (r.wi) return `${name}${tipRow('Kindergarten MMR', r.label || pct(r.v))}<div class="meta">Met the 2-dose MMR requirement · ${esc(WI.kindergarten.period)} school year · Wisconsin DHS</div>`;
     if (r.ct) {
       const fmtW = w => `${(w * 100).toFixed(1).replace(/\.0$/, '')}%`;
       const detail = r.parts.length === 1
@@ -1631,7 +1615,6 @@ function renderKG({latest, dropped}) {
   $('kg-big').textContent = pct(d3.median(vals, d => d.v));
   $('kg-bigk').textContent = `median county coverage across ${fmtN(vals.length)} counties with data`;
   if (yrs.length) $('kg-note').insertAdjacentHTML('beforeend', ` Most counties: ${esc(yrs.join(' or '))} school year.`);
-  if (vals.some(d => d.wi)) $('kg-note').insertAdjacentHTML('beforeend', ` Wisconsin: <a href="${esc(WI.kindergarten.url)}" target="_blank" rel="noopener">Wisconsin DHS school immunization assessment</a>, kindergartners meeting the 2-dose MMR requirement, ${esc(WI.kindergarten.period)} school year.`);
   if (dropped) $('kg-note').insertAdjacentHTML('beforeend', ` ${esc(plural(dropped, 'county value', 'county values'))} under ${MIN_PLAUSIBLE}% in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">source bundle</a> treated as data errors and not shown.`);
   m.svg.attr('aria-label', `Map of kindergarten MMR coverage by county. ${below} of ${vals.length} counties with data are below 95%.`);
   status('kg-status', '');
@@ -1654,15 +1637,6 @@ async function loadIIS() {
   }));
   const ok = [], failed = [];
   settled.forEach((r, i) => r.status === 'fulfilled' ? ok.push(r.value) : failed.push(IIS[i].name));
-  // Wisconsin: Wisconsin Immunization Registry county data from Wisconsin DHS.
-  const wiIIS = WI && WI.iis && WI.iis.values;
-  if (wiIIS) {
-    const all = Object.entries(wiIIS)
-      .map(([g, d]) => ({g, v: Number(d && d.v), label: d && d.label}))
-      .filter(r => /^\d{5}$/.test(r.g) && r.g.startsWith(WI_ST) && Number.isFinite(r.v));
-    const vals = all.filter(r => r.v >= MIN_PLAUSIBLE);
-    if (vals.length) ok.push({st: WI_ST, name: 'Wisconsin', who: '24-month-olds, 1+ dose', dateLabel: WI.iis.period, vals, dropped: all.length - vals.length, wi: true});
-  }
   if (!ok.length) throw new Error('No state registry files could be read');
   return {ok, failed};
 }
@@ -1685,7 +1659,6 @@ function renderIIS({ok, failed}) {
   $('iis-bigk').textContent = `median county coverage across ${fmtN(n)} counties in ${nStates} states${ok.some(s => s.name === 'New York City') ? ' and New York City' : ''}`;
   $('iis-table').tBodies[0].innerHTML = ok.slice().sort((a, b) => d3.ascending(a.name, b.name)).map(s =>
     `<tr><td>${esc(s.name)}</td><td>${esc(s.who)}</td><td>${esc(s.dateLabel)}</td><td class="r">${fmtN(s.vals.length)}</td></tr>`).join('');
-  if (ok.some(s => s.wi)) $('iis-note').insertAdjacentHTML('beforeend', ` Wisconsin: Wisconsin Immunization Registry county data from <a href="${esc(WI.iis.url)}" target="_blank" rel="noopener">Wisconsin DHS</a>, ${esc(WI.iis.period)}.`);
   const dropped = d3.sum(ok, s => s.dropped);
   $('iis-excluded').textContent =
     'Not shown: ' + IIS_NOT_SHOWN.map(([st, why]) => `${st} (${why})`).join('; ') + '.' +
