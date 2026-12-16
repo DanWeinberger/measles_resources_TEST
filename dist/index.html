@@ -34,6 +34,15 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 /* Masthead */
 .mast{background:var(--navy);color:#fff;padding:28px 0 34px}
 .mast h1{color:#fff}
+.mast-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.mast-logos{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:center;column-gap:22px;row-gap:16px;flex:0 0 auto}
+.mast-logos a{display:block}
+.mast-logos .ysph-link{grid-column:1 / -1}
+.mast-logos img{display:block}
+.mast-logos img.pophive{height:30px;width:auto}
+.mast-logos img.chc{height:56px;width:auto}
+.mast-logos img.ysph{width:100%;height:auto}
+@media (max-width:760px){.mast-inner{flex-direction:column;align-items:flex-start}.mast-logos{justify-content:start}}
 .mast .lede{max-width:62ch;margin-top:10px;font-size:17px;color:#e6eeff}
 .mast .lede a{color:#fff;text-decoration:underline}
 .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
@@ -252,9 +261,16 @@ footer a{color:#fff}
 <body>
 
 <header class="mast">
-  <div class="wrap">
+  <div class="wrap mast-inner">
+    <div class="mast-text">
     <h1>MMR Early Dose Guidance Dashboard</h1>
     <p class="lede">This dashboard provides information on early MMR vaccination for infants, based on current public health guidance and U.S. measles case data. Data are compiled by the Yale School of Public Health (<a href="https://pophive.org" target="_blank" rel="noopener">PopHIVE</a> and <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener"> the Virtual Medical Operations Center</a>) and the Common Health Coalition. Data and guidance are updated every Monday.</p>
+    </div>
+    <div class="mast-logos">
+      <a class="logo-link pophive-link" href="https://pophive.org" target="_blank" rel="noopener"><img class="pophive" src="logos/pophive-white.svg" alt="PopHIVE"></a>
+      <a class="logo-link chc-link" href="https://www.commonhealthcoalition.org/" target="_blank" rel="noopener"><img class="chc" src="logos/chc-white.png" alt="Common Health Coalition"></a>
+      <a class="logo-link ysph-link" href="https://ysph.yale.edu/" target="_blank" rel="noopener"><img class="ysph" src="logos/yale-ysph-white.svg" alt="Yale School of Public Health"></a>
+    </div>
   </div>
 </header>
 
@@ -292,6 +308,7 @@ footer a{color:#fff}
             <li><strong>Statewide (<svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#f5a02b" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>):</strong> all infants 6&ndash;11 months in the state.</li>
             <li><strong>Targeted (<svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffe27a" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>):</strong> all infants 6&ndash;11 months in a specific county, region or community identified by the health department (whether named explicitly in the communication or not).</li>
           </ol>
+          <p style="margin:6px 0 0"><strong>No icon does not mean no risk.</strong></p>
         </div>
       </div>
       <p><strong>If you have updates or new data to add to this map, please contact the team at <a href="mailto:updates@commonhealthcoalition.org">updates@commonhealthcoalition.org</a></strong></p>
