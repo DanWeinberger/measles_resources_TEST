@@ -7,3 +7,4 @@ Thumbs.db
 desktop.ini
 .claude/
 .vscode/
+.wrangler/cache/wrangler-account.json
