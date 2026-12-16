@@ -589,7 +589,19 @@ async function loadStateGuidance() {
     const WESTON_URL = 'https://health.wyo.gov/measles-outbreak-confirmed-in-weston-county/';
     for (const r of (j.states || [])) {
       if (r.state === 'Wyoming' && r.supporting_link_text === 'Weston County') r.supporting_url = WESTON_URL;
+      if (r.state === 'Wyoming') (r.supporting_links || []).forEach(l => { if (l.text === 'Weston County') l.url = WESTON_URL; });
     }
+    // Build citations from the full guidance_links / supporting_links arrays (a state can have several);
+    // fall back to the singular *_url fields. De-duplicated by URL.
+    const citesFor = r => {
+      const out = [], seen = new Set();
+      const add = (label, url) => { if (url && !seen.has(url)) { seen.add(url); out.push({label, url}); } };
+      const g = Array.isArray(r.guidance_links) ? r.guidance_links : [];
+      if (g.length) g.forEach(l => add(l.text || r.state, l.url)); else add(r.guidance_link_text || r.state, r.guidance_url);
+      const s = Array.isArray(r.supporting_links) ? r.supporting_links : [];
+      if (s.length) s.forEach(l => add(l.text || 'Supporting source', l.url)); else add(r.supporting_link_text || 'Supporting source', r.supporting_url);
+      return out;
+    };
     const alerts = (j.states || []).filter(r => fipsByName.has(r.state)).map(r => ({
       id: 'dose0-' + r.state.toLowerCase().replace(/\W+/g, '-'),
       level: 'state', status: 'confirmed',
@@ -599,8 +611,7 @@ async function loadStateGuidance() {
       guidance_level: r.guidance_level || '', topline: r.when_to_offer_dose_zero || '',
       claims: [{
         text: r.when_to_offer_dose_zero,
-        citations: [{label: r.guidance_link_text || r.state, url: r.guidance_url}]
-          .concat(r.supporting_url ? [{label: r.supporting_link_text || 'Supporting source', url: r.supporting_url}] : []),
+        citations: citesFor(r),
       }],
     }));
     if (alerts.length) RAW_ALERTS = RAW_ALERTS.filter(a => a.level !== 'state').concat(alerts);
