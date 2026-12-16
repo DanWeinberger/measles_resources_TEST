@@ -4,6 +4,7 @@
   "assets": { "directory": "./dist" },
   "routes": [
     { "pattern": "measlesinfo.org", "custom_domain": true },
-    { "pattern": "www.measlesinfo.org", "custom_domain": true }
+    { "pattern": "www.measlesinfo.org", "custom_domain": true },
+    { "pattern": "measlesinfo.pophive.org", "custom_domain": true }
   ]
 }
