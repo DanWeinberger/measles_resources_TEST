@@ -215,6 +215,8 @@ a.tag:hover{filter:brightness(.95);box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .no-guidance{color:var(--faint);font-size:14px}
 .th-src{display:block;font-size:14px;font-weight:400;color:var(--faint)}
 .county-alert-callout{margin-top:8px;padding:7px 10px;border-radius:6px;background:#fff9e2;border:1px solid #ecd688;font-size:14px}
+.county-cases{margin-top:8px;padding:7px 10px;border-radius:6px;background:#f4f7fb;border:1px solid #cdd6e2;font-size:14px;line-height:1.5}
+.county-cases-note{margin-top:4px;color:var(--muted);font-size:13px}
 
 .vmoc-box{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #cdd6e2;border-left:4px solid var(--navy)}
 .guidance-block + .vmoc-box{margin-top:10px}
@@ -531,7 +533,8 @@ const VMOC_GH_REPORTS = 'https://github.com/PopHIVE/VMOC_Measles/blob/main/data/
 const SRC = {
   topo: 'https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-albers-10m.json',
   cases: INGEST + 'bundle_measles/dist/measles_county.parquet', // JHU rows: source == JHU_SOURCE
-  vmocStateCases: VMOC_RAW + 'data/tables/us_state_cases_by_report.csv',
+  vmocStateCases: VMOC_RAW + 'data/tables/us_state_cases_combined.csv',
+  vmocCountyCases: VMOC_RAW + 'data/tables/us_county_cases_combined.csv',
   kg: INGEST + 'bundle_childhood_immunizations/dist/wapo_vax_counties.parquet',
   manifest: VMOC_RAW + 'raw/manifest.csv',
   vmocReports: VMOC_RAW + 'data/json/reports/',
@@ -828,6 +831,8 @@ const CITE = {
   alertsCsv: 'https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv',
   vmocDeck: 'https://speakerdeck.com/ysph_vmoc',
   vmocRepo: 'https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports',
+  stateCsv: 'https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_state_cases_combined.csv',
+  countyCsv: 'https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_county_cases_combined.csv',
 };
 
 function caseModel(countyRows, vmocCsv) {
@@ -839,16 +844,44 @@ function caseModel(countyRows, vmocCsv) {
     if (/^\d{5}$/.test(g) && t && Number.isFinite(v)) recs.push({g, t, v: Math.max(0, v)});
   }
   // State series: cumulative cases per Yale Measles Report, by report date.
-  const stRows = d3.csvParse(vmocCsv).filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.report_date || '') && /^\d{2}$/.test(r.fips || ''));
+  const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+  const num = x => (x === '' || x == null) ? NaN : Number(x);
+  const all = d3.csvParse(vmocCsv).filter(r => /^\d{2}$/.test(r.fips || ''));
+  const stRows = all.filter(r => r.source === 'vmoc_brief' && isDay(r.report_date));
+  const weeks = [...new Set(stRows.map(r => r.report_date))].sort();
+  const lastWeek = weeks[weeks.length - 1];
   const byState = new Map();
   for (const [st, rows] of d3.group(stRows, r => r.fips)) {
     byState.set(st, rows.map(r => ({t: r.report_date, cum: Number(r.cases_cumulative) || 0})).sort((a, b) => d3.ascending(a.t, b.t)));
   }
-  const weeks = [...new Set(stRows.map(r => r.report_date))].sort();
+  // Direct state-scraper rows (dated by as_of_date, 2026 counts only) are often newer than the latest Yale report.
+  // When a state's newest scraper row is dated after its latest Yale report, use it as the current total:
+  // the Yale report's 2025 count + the scraper's 2026 count. It is placed at that date, or at the latest
+  // report week if newer, after the Yale point so it takes precedence there.
+  const scraper = new Map();
+  for (const [st, rows] of d3.group(all.filter(r => r.source === 'direct_scraper' && isDay(r.as_of_date) && Number.isFinite(num(r.cases_2026_confirmed))), r => r.fips)) {
+    const arr = byState.get(st);
+    const yLast = arr && arr.length ? arr[arr.length - 1] : null;
+    const newest = rows.sort((a, b) => d3.ascending(a.as_of_date, b.as_of_date))[rows.length - 1];
+    if (yLast && newest.as_of_date <= yLast.t) continue;
+    // Yale 2025 count from the state's latest Yale row (cumulative − 2026, else its 2025 column), else the scraper's own.
+    const yRow = stRows.filter(r => r.fips === st).sort((a, b) => d3.ascending(a.report_date, b.report_date)).pop();
+    const y25 = yRow && Number.isFinite(num(yRow.cases_cumulative)) && Number.isFinite(num(yRow.cases_2026_confirmed))
+      ? num(yRow.cases_cumulative) - num(yRow.cases_2026_confirmed)
+      : yRow && Number.isFinite(num(yRow.cases_2025_confirmed)) ? num(yRow.cases_2025_confirmed)
+      : Number.isFinite(num(newest.cases_2025_confirmed)) ? num(newest.cases_2025_confirmed) : 0;
+    const cum = y25 + num(newest.cases_2026_confirmed);
+    const t = lastWeek && newest.as_of_date > lastWeek ? lastWeek : newest.as_of_date;
+    if (!byState.has(st)) byState.set(st, []);
+    byState.get(st).push({t, cum, scraper: true});
+    byState.get(st).sort((a, b) => d3.ascending(a.t, b.t) || d3.ascending(!!a.scraper, !!b.scraper));
+    scraper.set(st, {asOf: newest.as_of_date, url: newest.source_url, n2026: num(newest.cases_2026_confirmed)});
+  }
   return {
     weeks,
     byCounty: d3.rollup(recs, v => d3.sum(v, r => r.v), r => r.g, r => r.t),
     byState,
+    scraper,
   };
 }
 // Cumulative cases in a state as of the latest report on or before date t (0 before its first report).
@@ -860,7 +893,45 @@ function stateCumAt(st, t) {
   return v;
 }
 
-let CM, stateMapParts;
+// Counties with cases in the past LOOKBACK_WEEKS weeks, from the combined county table
+// (Yale Measles Report rows plus direct state-scraper rows). Each (county, source) series is kept
+// separate so counts from different sources are never subtracted from each other.
+// n = latest count minus the latest count on or before the window start. When a series has no report
+// that old (e.g. a scraper that started recently), n is the latest reported total and `partial` is set.
+function countyCaseModel(csv, end) {
+  const start = shift(end, -7 * LOOKBACK_WEEKS);
+  const num = x => (x === '' || x == null) ? NaN : Number(x);
+  const val = r => Number.isFinite(num(r.cases_2026)) ? num(r.cases_2026) : num(r.cases_cumulative);
+  const rows = d3.csvParse(csv).filter(r =>
+    /^\d{5}$/.test(r.county_fips || '') && /^\d{4}-\d{2}-\d{2}$/.test(r.report_date || '') &&
+    r.report_date <= end && Number.isFinite(val(r)));
+  const byState = new Map(), covered = new Set();
+  for (const [fips, bySrc] of d3.group(rows, r => r.county_fips, r => r.source || '')) {
+    let best = null;
+    for (const ser of bySrc.values()) {
+      ser.sort((a, b) => d3.ascending(a.report_date, b.report_date));
+      const last = ser[ser.length - 1];
+      if (last.report_date <= start) continue;  // no report inside the window
+      covered.add(fips.slice(0, 2));
+      const base = ser.filter(r => r.report_date <= start).pop();
+      const c = {
+        name: last.admin2 || fips, t: last.report_date, partial: !base,
+        n: base ? Math.max(0, val(last) - val(base)) : val(last),
+      };
+      // Prefer a series with a 4-week baseline, then the most recent report.
+      if (!best || (best.partial && !c.partial) || (best.partial === c.partial && c.t > best.t)) best = c;
+    }
+    if (best && best.n > 0) {
+      const st = fips.slice(0, 2);
+      if (!byState.has(st)) byState.set(st, []);
+      byState.get(st).push(best);
+    }
+  }
+  for (const arr of byState.values()) arr.sort((a, b) => d3.descending(a.n, b.n) || d3.ascending(a.name, b.name));
+  return {start, end, byState, covered};
+}
+
+let CM, CCM = null, stateMapParts;
 let caseUI = {
   T: null,
   selectedState: null,
@@ -889,7 +960,7 @@ function computeSnapshot(T) {
     const hasAlert = stAlerts.length > 0 || coAlerts.length > 0;
     const flagged = stAlerts.length > 0; // only states listed in dose0_summary_table get an icon
     states.set(st, {
-      st, name: stName(st), n1, n4, cum,
+      st, name: stName(st), n1, n4, cum, scraper: CM.scraper.get(st) || null,
       highCases, hasAlert, flagged, level, topline, gLevel: lvlAlert ? lvlAlert.guidance_level : '',
       stateAlerts: stAlerts, countyAlerts: coAlerts,
     });
@@ -1278,16 +1349,39 @@ function renderStateRow(s, isOverviewMode) {
       ).join('') + `</div>`
     : '';
 
+  const countyCasesHtml = renderCountyCases(s);
+
   return `<tr class="state-row${isOverviewMode ? ' clickable' : ''}" data-st="${esc(s.st)}">` +
       `<td class="jcol">` +
         `<div class="jname">${inlineCautionSvg}<span>${esc(s.name)}</span><span class="tag lvl">State total</span></div>` +
         `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">${renderFlagBadges(s)}</div>` +
+        (s.scraper
+          ? `<div class="county-cases-note">Totals use the ${s.scraper.url ? `<a href="${esc(s.scraper.url)}" target="_blank" rel="noopener">state health department</a>` : 'state health department'} 2026 count as of ${esc(fmtDate(s.scraper.asOf))} (${fmtN(s.scraper.n2026)} cases), newer than the latest Yale Measles Report.</div>`
+          : '') +
       `</td>` +
       `<td class="r"><strong>${fmtN(s.n1)}</strong></td>` +
       `<td class="r"><strong>${fmtN(s.n4)}</strong></td>` +
       `<td class="r"><strong>${fmtN(s.cum)}</strong></td>` +
-      `<td class="gcol">${stateGuidanceHtml}${countyAlertPreview}${vmocHtml}</td>` +
+      `<td class="gcol">${stateGuidanceHtml}${countyAlertPreview}${countyCasesHtml}${vmocHtml}</td>` +
     `</tr>`;
+}
+
+// "Counties with cases in the past 4 weeks: A (12), B (3*), ..." for one state row.
+function renderCountyCases(s) {
+  if (!CCM) return '';
+  const list = CCM.byState.get(s.st) || [];
+  const range = `${fmtDate(shift(CCM.start, 1))}–${fmtDate(CCM.end)}`;
+  const src = `<a href="${CITE.countyCsv}" target="_blank" rel="noopener">county case table</a>`;
+  const body = list.length
+    ? list.map(c => `${esc(c.name)} (${fmtN(c.n)}${c.partial ? '*' : ''})`).join(', ')
+    : CCM.covered.has(s.st)
+    ? 'No county reported new cases.'
+    : 'No county-level reports in this period.';
+  const note = list.some(c => c.partial)
+    ? `<div class="county-cases-note">* Total reported to date. County reports for these counties began less than ${LOOKBACK_WEEKS} weeks ago, so new cases cannot yet be separated from earlier ones.</div>`
+    : '';
+  return `<div class="county-cases"><strong>Counties with cases in the past ${LOOKBACK_WEEKS} weeks</strong> ` +
+    `<span class="guidance-date">(${range}; ${src})</span>: ${body}${note}</div>`;
 }
 
 function renderCasesView() {
@@ -1307,7 +1401,7 @@ function renderCasesView() {
     : `No state has a cited early-MMR health advisory`;
   $('cases-sub').innerHTML =
     `${isLatest ? 'Latest available report' : 'Report'} dated ${esc(fmtDateLong(caseUI.T))}. ` +
-    `State case totals come from the <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>; ` +
+    `State case totals come from the <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>, updated with newer state health department counts where available; ` +
     `public health advisories in <a href="${CITE.alertsCsv}"><code>data/health_alerts.csv</code></a> link directly to each jurisdiction's source publication.`;
 
   $('cases-stats').innerHTML = [
@@ -1424,7 +1518,11 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
     $('cases-tbl-title').textContent = `${s.name}: state total and guidance`;
     $('cases-tbl-meta').innerHTML = '';
     tbody.innerHTML = renderStateRow(s, false);
-    $('cases-tbl-footnote').innerHTML = `<strong>Data citation for ${esc(s.name)}:</strong> Case counts are from the state table in the <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a> (${fmtN(s.cum)} cumulative cases since January 2025 as of the report dated ${esc(fmtDateLong(caseUI.T))}).`;
+    $('cases-tbl-footnote').innerHTML = `<strong>Data citation for ${esc(s.name)}:</strong> State case counts are from the <a href="${CITE.stateCsv}" target="_blank" rel="noopener">combined state case table</a> (${fmtN(s.cum)} cumulative cases since January 2025 ` +
+      (s.scraper
+        ? `using the 2025 count from the <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a> and the state health department's 2026 count as of ${esc(fmtDateLong(s.scraper.asOf))}). `
+        : `as of the <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Report</a> dated ${esc(fmtDateLong(caseUI.T))}). `) +
+      `County lists are from the <a href="${CITE.countyCsv}" target="_blank" rel="noopener">combined county case table</a>.`;
   } else {
     $('cases-tbl-title').textContent = `Flagged states (${fmtN(flagged.length)}), click an info icon or state row for details`;
     $('cases-tbl-meta').innerHTML = '';
@@ -1432,7 +1530,8 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
       ? flagged.map(s => renderStateRow(s, true)).join('')
       : `<tr><td colspan="5">No states meet the 50-case 4-week threshold (<a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>) or have a cited advisory in <a href="${CITE.alertsCsv}"><code>data/health_alerts.csv</code></a>.</td></tr>`;
     $('cases-tbl-footnote').innerHTML =
-      `Case counts are from the state table in the <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>.`;
+      `State case counts are from the <a href="${CITE.stateCsv}" target="_blank" rel="noopener">combined state case table</a>: <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>, updated with a state health department's 2026 count when that is newer (noted in the row). ` +
+      `County lists are from the <a href="${CITE.countyCsv}" target="_blank" rel="noopener">combined county case table</a> (Yale Measles Reports and state health department pages).`;
 
     tbody.querySelectorAll('tr.state-row.clickable').forEach(tr => {
       tr.addEventListener('click', ev => {
@@ -1825,10 +1924,15 @@ const fail = (id, what) => err => { console.error(err); status(id, `Could not lo
 async function loadCases() {
   const {parquetReadObjects} = await import(SRC.hyparquet);
   const columns = ['geography', 'date', 'source', 'value'];
-  const [countyFile, vmocCsv] = await Promise.all([
+  const [countyFile, vmocCsv, countyCsv] = await Promise.all([
     fetchOk(SRC.cases).then(r => r.arrayBuffer()),
     getText(SRC.vmocStateCases),
+    // County list is optional: the state table still renders if this file fails.
+    getText(SRC.vmocCountyCases).catch(err => { console.warn('County case table', err); return null; }),
   ]);
+  if (countyCsv) {
+    try { CCM = countyCaseModel(countyCsv, TODAY); } catch (err) { console.warn('County case table', err); }
+  }
   return [await parquetReadObjects({file: countyFile, columns}), vmocCsv];
 }
 
