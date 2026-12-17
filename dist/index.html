@@ -54,23 +54,27 @@ main:focus{outline:none}
 .mast{background:var(--navy);color:#fff;padding:28px 0 34px}
 .mast h1{color:#fff}
 .mast-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
-.mast-logos{display:grid;grid-template-columns:auto auto auto;justify-content:end;align-items:center;column-gap:22px;row-gap:16px;flex:0 0 auto}
+.mast-logos{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:center;column-gap:22px;row-gap:16px;flex:0 0 auto}
 .mast-logos a{display:block}
 .mast-logos .ysph-link{grid-column:1 / -1}
+.mast-logos .mast-sub{grid-column:1 / -1;display:flex;justify-content:center;align-items:center;gap:22px}
 .mast-logos img{display:block}
 .mast-logos img.pophive{height:30px;width:auto}
 .mast-logos img.chc{height:56px;width:auto}
 .mast-logos img.yle{height:34px;width:auto}
+.mast-logos img.brown{height:56px;width:auto}
 .mast-logos img.ysph{width:100%;height:auto}
 @media (max-width:760px){
   .mast-inner{flex-direction:column;align-items:flex-start;width:100%}
   .mast-logos{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;column-gap:18px;row-gap:14px;width:100%;max-width:100%;min-width:0}
   .mast-logos a{max-width:100%;min-width:0}
   .mast-logos .ysph-link{flex:0 0 100%;max-width:300px}
+  .mast-logos .mast-sub{flex:0 0 100%;justify-content:flex-start;gap:18px}
   .mast-logos img{max-width:100%}
   .mast-logos img.pophive{height:24px}
   .mast-logos img.chc{height:44px}
   .mast-logos img.yle{height:26px}
+  .mast-logos img.brown{height:44px}
 }
 .mast .lede{max-width:62ch;margin-top:10px;font-size:17px;color:#e6eeff}
 .mast .lede a{color:#fff;text-decoration:underline}
@@ -301,8 +305,11 @@ footer a{color:#fff}
     <div class="mast-logos">
       <a class="logo-link pophive-link" href="https://pophive.org" target="_blank" rel="noopener"><img class="pophive" src="logos/pophive-white.svg" alt="PopHIVE"></a>
       <a class="logo-link chc-link" href="https://www.commonhealthcoalition.org/" target="_blank" rel="noopener"><img class="chc" src="logos/chc-white.png" alt="Common Health Coalition"></a>
-      <a class="logo-link yle-link" href="https://yourlocalepidemiologist.substack.com/" target="_blank" rel="noopener"><img class="yle" src="logos/yle-white.png" alt="Your Local Epidemiologist"></a>
       <a class="logo-link ysph-link" href="https://ysph.yale.edu/" target="_blank" rel="noopener"><img class="ysph" src="logos/yale-ysph-white.svg" alt="Yale School of Public Health"></a>
+      <div class="mast-sub">
+      <a class="logo-link yle-link" href="https://yourlocalepidemiologist.substack.com/" target="_blank" rel="noopener"><img class="yle" src="logos/yle-white.png" alt="Your Local Epidemiologist"></a>
+      <a class="logo-link brown-link" href="https://pandemics.sph.brown.edu/" target="_blank" rel="noopener"><img class="brown" src="logos/brown-pandemic-center-white.png" alt="Brown University Pandemic Center"></a>
+      </div>
     </div>
   </div>
 </header>
@@ -328,7 +335,7 @@ footer a{color:#fff}
       </div>
       <div class="controls map-legend">
         <div class="rule-key" aria-label="Info icon rule">
-          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
+          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
         </div>
         <div class="rule-key" aria-label="Icon definitions" style="display:block;flex-basis:100%">
           <p style="margin:0 0 6px">A state receives an icon when a state or local public health agency issues communication recommending or advising an early MMR dose (&ldquo;dose zero&rdquo;) for infants 6&ndash;11 months due to a measles outbreak. The recommendation must cover one of the following:</p>
@@ -384,8 +391,9 @@ footer a{color:#fff}
       <details class="note">
       <summary>Sources &amp; methodology</summary>
       <p class="note">
-        State case counts come from the state table in the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_state_cases_by_report.csv" target="_blank" rel="noopener"><code>us_state_cases_by_report.csv</code></a>), which records each state's cumulative cases since January 2025 in every weekly report. Counts for a period are the difference in cumulative cases between the selected report and the report 1 week (past week) or 4 weeks (past 4 weeks) earlier.
-        A state receives an info icon when the state has dose 0 guidance in the <a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">Yale Measles Reports dose 0 summary table</a> or any county within it has a cited public health advisory in <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv" target="_blank" rel="noopener"><code>data/health_alerts.csv</code></a> (each claim links directly to its official health department publication).
+        State case counts come from the combined state table (<a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_state_cases_combined.csv" target="_blank" rel="noopener"><code>us_state_cases_combined.csv</code></a>): each state's cumulative cases since January 2025 in every weekly <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Report</a>. When a state health department's own count is newer than the latest report, the current total is the report's 2025 count plus the department's 2026 count (noted in that state's row). Counts for a period are the difference in cumulative cases between the latest report and the report 1 week (past week) or 4 weeks (past 4 weeks) earlier.
+        County lists come from the combined county table (<a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_county_cases_combined.csv" target="_blank" rel="noopener"><code>us_county_cases_combined.csv</code></a>, Yale Measles Reports and state health department pages).
+        A state receives an info icon when the state has dose 0 guidance in the <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">Yale Measles Reports dose 0 summary table</a> or any county within it has a cited public health advisory in <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">dose 0 summary table</a> (each claim links directly to its official health department publication).
         State situation briefs load live from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports" target="_blank" rel="noopener"><code>PopHIVE/VMOC_Measles</code></a>).
         Clicking an info icon filters the table to that state's total, Yale Measles Report brief, and cited guidance.
       </p>
@@ -484,7 +492,7 @@ footer a{color:#fff}
         </div>
         <div>
           <h3>State briefs &amp; health advisories</h3>
-          <p><a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank" rel="noopener">PopHIVE/VMOC_Measles</a>), and state and local health department early-MMR advisories cited inline (<a href="https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv" target="_blank" rel="noopener">data/health_alerts.csv</a>).</p>
+          <p><a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank" rel="noopener">PopHIVE/VMOC_Measles</a>), and state and local health department early-MMR advisories cited inline (<a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">dose 0 summary table</a>).</p>
         </div>
         <div>
           <h3>Kindergarten MMR coverage</h3>
@@ -517,8 +525,6 @@ footer a{color:#fff}
 
 <div id="tip" role="tooltip" hidden></div>
 
-<!-- Curated state and county early-MMR health advisories -->
-<script src="data/health_alerts.js" charset="utf-8"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script type="module">
@@ -602,10 +608,10 @@ const MIN_PLAUSIBLE = 20;
 const LOOKBACK_WEEKS = 4;
 const STATE_THR = 50;
 const NODATA = '#e2e2e2';
-let RAW_ALERTS = (window.HEALTH_ALERTS && Array.isArray(window.HEALTH_ALERTS.alerts))
-  ? window.HEALTH_ALERTS.alerts : [];
-// State-level guidance is populated from the VMOC_Measles dose-0 summary table; county alerts still come from data/health_alerts.*
-const DOSE0_URL = 'https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/main/data/json/dose0_guidance/dose0_summary_table.json';
+// State AND county guidance both come from the VMOC_Measles dose-0 summary table (built from the Google Doc).
+// County alerts are derived from the counties named in each state's guidance text and links.
+let RAW_ALERTS = [];
+const DOSE0_URL = 'https://raw.githubusercontent.com/PopHIVE/measles_resources/main/data/json/dose0_guidance/dose0_summary_table.json';
 // Date of the last commit that touched a file (GitHub API); '' if unavailable.
 async function lastCommitDate(repo, path) {
   try {
@@ -615,7 +621,7 @@ async function lastCommitDate(repo, path) {
   } catch (e) { return ''; }
 }
 function showGuidanceDate() {
-  lastCommitDate('PopHIVE/VMOC_Measles', 'data/json/dose0_guidance/dose0_summary_table.json')
+  lastCommitDate('PopHIVE/measles_resources', 'data/json/dose0_guidance/dose0_summary_table.json')
     .then(d => { $('guid-upd').textContent = d ? fmtDate(d) : 'unavailable'; });
 }
 function showCaseFileDate() {
@@ -655,8 +661,39 @@ async function loadStateGuidance() {
         citations: citesFor(r),
       }],
     }));
-    if (alerts.length) RAW_ALERTS = RAW_ALERTS.filter(a => a.level !== 'state').concat(alerts);
-  } catch (e) { console.warn('Dose-0 state guidance unavailable; using bundled state advisories', e); }
+    // County alerts: counties named in the state's guidance text (or links). Matching is on normalized names
+    // (case/punctuation-insensitive); "<X> City" in the text means the independent city, not county X.
+    const norm = t => ' ' + String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+    const countyAlerts = [];
+    for (const r of (j.states || [])) {
+      const st = fipsByName.get(r.state); if (!st) continue;
+      const text = norm(r.when_to_offer_dose_zero);
+      const links = [...(r.guidance_links || []), ...(r.supporting_links || [])];
+      const all = citesFor(r);
+      const stCounties = GEO.counties.filter(f => String(f.id).slice(0, 2) === st).sort((x, y) => String(x.id).localeCompare(String(y.id)));
+      const seenName = new Set();
+      for (const f of stCounties) {
+        const n = norm(f.properties.name);
+        // Independent cities (e.g. Baltimore, Franklin) share a name with a county; the later FIPS is the city.
+        const isCity = seenName.has(n) || n.trim().endsWith(' city');
+        seenName.add(n);
+        const hit = isCity ? text.includes(n.trimEnd() + ' city ') || text.includes(n)&& n.trim().endsWith(' city')
+                           : text.includes(n) && !text.includes(n.trimEnd() + ' city ');
+        if (!hit) continue;
+        const own = links.filter(l => norm(l.text).includes(n)).map(l => ({label: l.text, url: l.url}));
+        const cites = own.length ? own : all;
+        countyAlerts.push({
+          id: 'dose0-' + f.id, level: 'county', status: 'confirmed',
+          state_fips: st, state_name: r.state, geography: String(f.id),
+          jurisdiction: `${f.properties.name}${isCity ? (norm(f.properties.name).trim().endsWith(' city') ? '' : ' City') : ' County'}, ${r.state}`,
+          title: `${r.state} early-MMR guidance (${r.guidance_level})`,
+          url: (cites[0] && cites[0].url) || r.guidance_url, date_label: 'source',
+          claims: [{text: `Named in ${r.state}'s ${String(r.guidance_level || '').toLowerCase()} early-MMR guidance: ${r.when_to_offer_dose_zero}`, citations: cites}],
+        });
+      }
+    }
+    RAW_ALERTS = alerts.concat(countyAlerts);
+  } catch (e) { console.warn('Dose-0 state/county guidance unavailable', e); }
 }
 
 // Optical nudges in 975x610 Albers USA space; `callout: true` draws a leader line for small coastal states.
@@ -828,7 +865,7 @@ const tipRow = (k, v) => `<div class="row"><span>${esc(k)}</span><span>${esc(v)}
 // ---------------------------------------------------------------------------
 const CITE = {
   jhuTracker: 'https://publichealth.jhu.edu/ivac/measles-tracker',
-  alertsCsv: 'https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv',
+  alertsCsv: 'https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json',
   vmocDeck: 'https://speakerdeck.com/ysph_vmoc',
   vmocRepo: 'https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports',
   stateCsv: 'https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_state_cases_combined.csv',
@@ -1402,7 +1439,7 @@ function renderCasesView() {
   $('cases-sub').innerHTML =
     `${isLatest ? 'Latest available report' : 'Report'} dated ${esc(fmtDateLong(caseUI.T))}. ` +
     `State case totals come from the <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>, updated with newer state health department counts where available; ` +
-    `public health advisories in <a href="${CITE.alertsCsv}"><code>data/health_alerts.csv</code></a> link directly to each jurisdiction's source publication.`;
+    `public health advisories in <a href="${CITE.alertsCsv}">dose 0 summary table</a> link directly to each jurisdiction's source publication.`;
 
   $('cases-stats').innerHTML = [
     `<div class="stat"><div class="n">${fmtN(flagged.length)}</div>` +
@@ -1528,7 +1565,7 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
     $('cases-tbl-meta').innerHTML = '';
     tbody.innerHTML = flagged.length
       ? flagged.map(s => renderStateRow(s, true)).join('')
-      : `<tr><td colspan="5">No states meet the 50-case 4-week threshold (<a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>) or have a cited advisory in <a href="${CITE.alertsCsv}"><code>data/health_alerts.csv</code></a>.</td></tr>`;
+      : `<tr><td colspan="5">No states meet the 50-case 4-week threshold (<a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>) or have a cited advisory in <a href="${CITE.alertsCsv}">dose 0 summary table</a>.</td></tr>`;
     $('cases-tbl-footnote').innerHTML =
       `State case counts are from the <a href="${CITE.stateCsv}" target="_blank" rel="noopener">combined state case table</a>: <a href="${CITE.vmocDeck}" target="_blank" rel="noopener">Yale Measles Reports</a>, updated with a state health department's 2026 count when that is newer (noted in the row). ` +
       `County lists are from the <a href="${CITE.countyCsv}" target="_blank" rel="noopener">combined county case table</a> (Yale Measles Reports and state health department pages).`;
