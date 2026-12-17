@@ -316,16 +316,14 @@ footer a{color:#fff}
   <div class="wrap mast-inner">
     <div class="mast-text">
     <h1>MMR Early Dose Guidance Dashboard</h1>
-    <p class="lede">This dashboard provides information on early MMR vaccination for infants, based on current public health guidance and U.S. measles case data. Data are compiled by the Yale School of Public Health (<a href="https://pophive.org" target="_blank" rel="noopener">PopHIVE</a> and <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener"> the Virtual Medical Operations Center</a>) and the Common Health Coalition. Data and guidance are updated every Monday. We appreciate input from CSTE and ASTHO in the development of this tool.</p>
+    <p class="lede">This dashboard provides information on early MMR vaccination for infants, based on current public health guidance and U.S. measles case data. Data are compiled by the Yale School of Public Health (<a href="https://pophive.org" target="_blank" rel="noopener">PopHIVE</a> and <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener"> the Virtual Medical Operations Center</a>), YLE, and the Common Health Coalition. Data and guidance are updated at least every Monday. Contributors: AAP, ASTHO, Brown Pandemic Center, CSTE.</p>
     </div>
     <div class="mast-logos">
       <a class="logo-link pophive-link" href="https://pophive.org" target="_blank" rel="noopener"><img class="pophive" src="logos/pophive-white.svg" alt="PopHIVE"></a>
       <a class="logo-link chc-link" href="https://www.commonhealthcoalition.org/" target="_blank" rel="noopener"><img class="chc" src="logos/chc-white.png" alt="Common Health Coalition"></a>
       <a class="logo-link ysph-link" href="https://ysph.yale.edu/" target="_blank" rel="noopener"><img class="ysph" src="logos/yale-ysph-white.svg" alt="Yale School of Public Health"></a>
       <div class="mast-sub">
-      <a class="logo-link yle-link" href="https://yourlocalepidemiologist.substack.com/" target="_blank" rel="noopener"><img class="yle" src="logos/yle-white.png" alt="Your Local Epidemiologist"></a>
-      <a class="logo-link brown-link" href="https://pandemics.sph.brown.edu/" target="_blank" rel="noopener"><img class="brown" src="logos/brown-pandemic-center-white.png" alt="Brown University Pandemic Center"></a>
-      </div>
+      <a class="logo-link yle-link" href="https://yourlocalepidemiologist.substack.com/" target="_blank" rel="noopener"><img class="yle" src="logos/yle-white.png" alt="Your Local Epidemiologist"></a>      </div>
     </div>
   </div>
 </header>
@@ -414,14 +412,17 @@ footer a{color:#fff}
         <p class="note" id="cases-tbl-footnote"></p>
       </div>
 
-      <details class="note">
+      <details class="note" id="sources-methodology">
       <summary>Sources &amp; methodology</summary>
       <p class="note">
+        Case data: Johns Hopkins University <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">U.S. Measles Tracker</a> (International Vaccine Access Center and Center for Systems Science and Engineering; data repository: <a href="https://github.com/CSSEGISandData/measles_data" target="_blank" rel="noopener">CSSEGISandData/measles_data</a>, CC BY 4.0).
         State case counts come from the state table in the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/blob/main/data/tables/us_state_cases_by_report.csv" target="_blank" rel="noopener"><code>us_state_cases_by_report.csv</code></a>), which records each state's cumulative cases since January 2025 in every weekly report. Counts for a period are the difference in cumulative cases between the selected report and the report 1 week (past week) or 4 weeks (past 4 weeks) earlier.
         A state receives an info icon when the state has dose 0 guidance in the <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">Yale Measles Reports dose 0 summary table</a> or any county within it has a cited public health advisory in <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">dose 0 summary table</a> (each claim links directly to its official health department publication).
         State situation briefs load live from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports" target="_blank" rel="noopener"><code>PopHIVE/VMOC_Measles</code></a>).
         Clicking an info icon filters the table to that state's total, Yale Measles Report brief, and cited guidance.
       </p>
+      <p class="note" id="kg-note"><strong>Kindergarten MMR coverage.</strong> MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post (except TN, obtained directly from the Tennessee Department of Health, and WI, from <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noopener">Wisconsin DHS</a>), in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>). Map boundaries: US Census Bureau cartographic boundaries, via <a href="https://github.com/topojson/us-atlas" target="_blank" rel="noopener">us-atlas</a>.</p>
+      <p class="note" id="iis-note"><strong>Registry (IIS) MMR coverage.</strong> MMR coverage among children about 2 years old (usually 1 or more doses) from state immunization information system (IIS) dashboards, collected in <a href="https://github.com/PopHIVE/state_iis_scrapers/tree/main/data" target="_blank" rel="noopener">PopHIVE/state_iis_scrapers</a>. Age window and data date differ by state, so compare counties within a state more than across states. Wisconsin: <a href="https://www.dhs.wisconsin.gov/immunization/child-adolescent-vaccine-data.htm" target="_blank" rel="noopener">Wisconsin DHS Child and Adolescent Vaccine Data</a>. Map boundaries: US Census Bureau cartographic boundaries, via <a href="https://github.com/topojson/us-atlas" target="_blank" rel="noopener">us-atlas</a>.</p>
       <p class="note">
         Case counts in a location may not be reflective of community spread and risk to the overall community. Some outbreaks might be contained to specific communities, and an individual's risk varies depending on their unique circumstances.
       </p>
@@ -445,7 +446,6 @@ footer a{color:#fff}
             <p class="status" id="kg-status">Loading kindergarten data…</p>
           </div>
           <details class="about-data"><summary>About the data</summary>
-          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post (except TN, obtained directly from the Tennessee Department of Health, and WI, from <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noopener">Wisconsin DHS</a>), in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
           <p class="note"><strong>Suggested citation:</strong> cite the original source, and state that it was obtained via <a href="https://pophive.org" target="_blank" rel="noopener">PopHIVE.org</a>.</p>
           </details>
         </figure>
@@ -459,7 +459,6 @@ footer a{color:#fff}
             <p class="status" id="iis-status">Loading state registry data…</p>
           </div>
           <details class="about-data"><summary>About the data</summary>
-          <p class="note" id="iis-note">MMR coverage among children about 2 years old (usually 1 or more doses) from state immunization information system (IIS) dashboards, collected in <a href="https://github.com/PopHIVE/state_iis_scrapers/tree/main/data" target="_blank" rel="noopener">PopHIVE/state_iis_scrapers</a>. Age window and data date differ by state, so compare counties within a state more than across states.</p>
           <p class="note"><strong>Suggested citation:</strong> cite the original source, and state that it was obtained via <a href="https://pophive.org" target="_blank" rel="noopener">PopHIVE.org</a>.</p>
           <details>
             <summary>States, age groups and data dates</summary>
@@ -506,35 +505,6 @@ footer a{color:#fff}
     </div>
   </section>
 
-  <section id="sources" aria-labelledby="src-title">
-    <div class="wrap">
-      <details>
-      <summary id="src-title" style="font-size:1.5em;font-weight:700" role="heading" aria-level="2">Data sources</summary>
-      <div class="srcs">
-        <div>
-          <h3>Measles cases</h3>
-          <p>Johns Hopkins University <a href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">U.S. Measles Tracker</a> (International Vaccine Access Center and Center for Systems Science and Engineering; data repository: <a href="https://github.com/CSSEGISandData/measles_data" target="_blank" rel="noopener">CSSEGISandData/measles_data</a>, CC BY 4.0).</p>
-        </div>
-        <div>
-          <h3>State briefs &amp; health advisories</h3>
-          <p><a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> (<a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank" rel="noopener">PopHIVE/VMOC_Measles</a>), and state and local health department early-MMR advisories cited inline (<a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">dose 0 summary table</a>).</p>
-        </div>
-        <div>
-          <h3>Kindergarten MMR coverage</h3>
-          <p>The Washington Post school vaccination data (except TN, obtained directly from the Tennessee Department of Health, and WI, from <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noopener">Wisconsin DHS</a>), via the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet">PopHIVE/Ingest childhood immunization bundle</a>. Connecticut planning-region to county crosswalk (<a href="data/ct_crosswalk.csv">data/ct_crosswalk.csv</a>): <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>.</p>
-        </div>
-        <div>
-          <h3>Registry (IIS) MMR coverage</h3>
-          <p>Public state immunization registry dashboards, collected in <a href="https://github.com/PopHIVE/state_iis_scrapers/tree/main/data">PopHIVE/state_iis_scrapers</a>. Wisconsin: <a href="https://www.dhs.wisconsin.gov/immunization/child-adolescent-vaccine-data.htm">Wisconsin DHS Child and Adolescent Vaccine Data</a>.</p>
-        </div>
-        <div>
-          <h3>Map boundaries</h3>
-          <p>US Census Bureau cartographic boundaries, via <a href="https://github.com/topojson/us-atlas">us-atlas</a>.</p>
-        </div>
-      </div>
-      </details>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -1981,7 +1951,7 @@ function initLookup(L) {
     return {recent, total, any};
   };
   const casesBox = c => {
-    if (!CM) return box('Measles cases (JHU tracker)', loading('Case data'));
+    if (!CM) return box('Measles cases', loading('Case data'));
     const latest = latestCaseWeek(), r = sumCases(c.g, latest);
     let extra = '';
     if (c.st === '09') {                                                      // CT: cases may be coded to the other vintage
@@ -1989,7 +1959,7 @@ function initLookup(L) {
       if (links.length) extra = `<div class="meta">Also reported under ${CT_PLANNING_REGIONS[c.g] ? 'former counties' : 'overlapping planning regions'} (not added above): ` +
         links.map(x => `${esc((byCode.get(x.k) || {}).name || x.k)}: ${fmtN(x.recent)} in 4 weeks, ${fmtN(x.total)} total`).join('; ') + '.</div>';
     }
-    return box('Measles cases (JHU tracker)',
+    return box('Measles cases',
       `<div class="big">${fmtN(r.recent)}</div><div>in the 4 weeks ending ${latest ? esc(fmtDate(latest)) : 'n/a'}</div>` +
       `<div class="meta">${fmtN(r.total)} total in the county series.${r.any ? '' : ' No cases reported for this county.'} <a href="${CITE.jhuTracker}" target="_blank" rel="noopener">JHU Measles Tracker</a></div>${extra}`);
   };
@@ -2010,9 +1980,9 @@ function initLookup(L) {
     return covBox('Kindergarten MMR', r && {big: pct(r.v), meta: `${schoolYear(r.yr)} school year${r.ct ? ' · mapped from Connecticut planning-region data' : ''}`}, 'No kindergarten data for this county.');
   };
   const iisBox = c => {
-    if (!LK.iis) return box('Young-child MMR (registry)', loading('Registry data'));
+    if (!LK.iis) return box('Toddler MMR Dose 1', loading('Registry data'));
     const r = LK.iis.get(c.g);
-    return covBox('Young-child MMR (registry)', r && {big: r.label || pct(r.v), meta: `${r.s.who} · ${r.s.name} registry, ${r.s.dateLabel}`}, 'No state registry data for this county.');
+    return covBox('Toddler MMR Dose 1', r && {big: r.label || pct(r.v), meta: `${r.s.who} · ${r.s.name} registry, ${r.s.dateLabel}`}, 'No state registry data for this county.');
   };
   const guidBox = c => {
     const st = c.st;
@@ -2035,9 +2005,9 @@ function initLookup(L) {
   const show = () => {
     if (!cur) return;
     const note = noteFor(cur);
-    $card.innerHTML = `<h3>${esc(cur.label)}</h3><div class="lk-grid">${casesBox(cur)}${kgBox(cur)}${iisBox(cur)}${guidBox(cur)}</div>` +
+    $card.innerHTML = `<h3>${esc(cur.label)}</h3><div class="lk-grid">${guidBox(cur)}${casesBox(cur)}${kgBox(cur)}${iisBox(cur)}</div>` +
       (note ? `<div class="meta" style="margin-top:6px">${note}</div>` : '') +
-      `<div class="meta" style="margin-top:6px">Details and sources: <a href="#coverage">coverage maps</a> · <a href="#sources">data sources</a></div>`;
+      `<div class="meta" style="margin-top:6px">Details and sources: <a href="#coverage">coverage maps</a> · <a href="#sources-methodology" onclick="document.getElementById('sources-methodology').open=true">sources and methodology</a></div>`;
   };
   LK.refresh = show;
 
