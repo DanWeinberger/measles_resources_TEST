@@ -32,6 +32,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .scroll{overflow-x:auto}
 
 /* Masthead */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:8px;top:-60px;z-index:100;background:#fff;color:var(--navy);padding:10px 14px;border-radius:6px;font-weight:600}.skip-link:focus{top:8px}
+main:focus{outline:none}
 .mast{background:var(--navy);color:#fff;padding:28px 0 34px}
 .mast h1{color:#fff}
 .mast-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
@@ -135,7 +138,7 @@ svg#map-bub{display:block;width:100%;height:auto;aspect-ratio:975/610;touch-acti
 #map-bub .bb circle{pointer-events:none;stroke-width:.75px;vector-effect:non-scaling-stroke;fill-opacity:.2}
 #map-bub .bb circle.hot{fill-opacity:.5}
 #map-bub .bsel{fill:none;stroke:#000;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
-.bub-legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:calc(100% - 80px);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink)}
+.bub-legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:calc(100% - 80px);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;color:var(--ink)}
 .bub-legend .it{display:flex;align-items:center;gap:5px}
 .bub-legend svg{overflow:visible;flex:none}
 .bub-zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
@@ -152,8 +155,8 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .tblwrap{margin-top:24px}
 .filterbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:14px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
 .filterbar .pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.filterbar .pills-label{font-size:13px;font-weight:500;color:var(--muted);margin-right:4px}
-.pill{font:inherit;font-size:13px;font-weight:500;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid #b9c2cf;background:#fff;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.filterbar .pills-label{font-size:14px;font-weight:500;color:var(--muted);margin-right:4px}
+.pill{font:inherit;font-size:14px;font-weight:500;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid #b9c2cf;background:#fff;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .pill:hover{background:#eef4fc;border-color:var(--navy)}
 .pill[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .pill .mini-tri{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--gold);border:1px solid rgba(0,30,70,.45)}
@@ -173,10 +176,10 @@ tr.county-row td.jcol{padding-left:28px}
 tr.county-row .jname{font-weight:500;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 tr.county-row.has-alert{background:#fffdf4}
 tr.empty-counties td{padding-left:28px;color:var(--faint);font-size:14px;font-style:italic}
-.jmeta{font-size:13px;color:var(--muted);margin-top:3px;font-weight:400}
-.drill-hint{font-size:13px;font-weight:500;color:var(--navy);margin-top:4px;display:inline-block}
+.jmeta{font-size:14px;color:var(--muted);margin-top:3px;font-weight:400}
+.drill-hint{font-size:14px;font-weight:500;color:var(--navy);margin-top:4px;display:inline-block}
 
-.tag{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.45;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:14px;font-weight:500;line-height:1.45;white-space:nowrap}
 a.tag{text-decoration:underline;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 a.tag:hover{filter:brightness(.95);box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .tag.cases{background:#fde2e1;color:#8a1c16;border:1px solid #f5b9b6}
@@ -187,29 +190,29 @@ a.tag:hover{filter:brightness(.95);box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .guidance-item + .guidance-item{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .guidance-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:4px}
 .guidance-head a{font-weight:600}
-.guidance-date{font-size:13px;color:var(--faint)}
+.guidance-date{font-size:14px;color:var(--faint)}
 .guidance-date a{color:var(--faint);font-weight:400}
 .guidance-body{font-size:14px;color:var(--ink);line-height:1.48}
 .claim-item + .claim-item{margin-top:6px}
-.cite-links{font-size:13px;color:var(--muted)}
+.cite-links{font-size:14px;color:var(--muted)}
 .cite-links a{font-weight:500}
-.no-guidance{color:var(--faint);font-size:13.5px}
-.th-src{display:block;font-size:12px;font-weight:400;color:var(--faint)}
-.county-alert-callout{margin-top:8px;padding:7px 10px;border-radius:6px;background:#fff9e2;border:1px solid #ecd688;font-size:13.5px}
+.no-guidance{color:var(--faint);font-size:14px}
+.th-src{display:block;font-size:14px;font-weight:400;color:var(--faint)}
+.county-alert-callout{margin-top:8px;padding:7px 10px;border-radius:6px;background:#fff9e2;border:1px solid #ecd688;font-size:14px}
 
 .vmoc-box{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #cdd6e2;border-left:4px solid var(--navy)}
 .guidance-block + .vmoc-box{margin-top:10px}
 .vmoc-box:first-child{margin-top:0}
-.vmoc-head{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:5px}
+.vmoc-head{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:5px}
 .vmoc-bl{font-size:14px;color:var(--ink);line-height:1.48}
 details.vmoc-details{margin-top:7px;border:0;border-radius:0;padding:0}
 details.vmoc-details[open]{padding-bottom:0}
-details.vmoc-details > summary{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:26px;font-size:13px;font-weight:500;color:var(--navy);list-style:none}
+details.vmoc-details > summary{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:26px;font-size:14px;font-weight:500;color:var(--navy);list-style:none}
 details.vmoc-details > summary::-webkit-details-marker{display:none}
-details.vmoc-details > summary::before{content:"▸";font-size:12px;transition:transform .12s ease}
+details.vmoc-details > summary::before{content:"▸";font-size:14px;transition:transform .12s ease}
 details.vmoc-details[open] > summary::before{transform:rotate(90deg)}
-.vmoc-cols{margin-top:8px;display:grid;gap:8px;font-size:13.5px;line-height:1.45;color:var(--ink)}
-.vmoc-sec-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--navy);margin-bottom:2px}
+.vmoc-cols{margin-top:8px;display:grid;gap:8px;font-size:14px;line-height:1.45;color:var(--ink)}
+.vmoc-sec-title{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--navy);margin-bottom:2px}
 .vmoc-cols ul{margin:0;padding-left:18px}
 .vmoc-cols li{margin:2px 0}
 .vmoc-cols li.hi-mmr{background:#fff8db;padding:1px 5px;border-radius:4px}
@@ -236,21 +239,21 @@ details table{font-size:14px}
 .srcs p{font-size:15px;color:var(--muted)}
 footer{background:var(--navy);color:#dbe7ff;font-size:14px;padding:22px 0}
 footer a{color:#fff}
-.disclaimer{margin-top:14px;padding-top:14px;border-top:1px solid rgba(219,231,255,.3);font-size:12.5px;line-height:1.5;color:#c3d4f5;max-width:110ch}
+.disclaimer{margin-top:14px;padding-top:14px;border-top:1px solid rgba(219,231,255,.3);font-size:14px;line-height:1.5;color:#c3d4f5;max-width:110ch}
 .disclaimer p{margin:0 0 8px}
 
 #tip{position:fixed;z-index:20;max-width:310px;background:#fff;color:var(--ink);border:1px solid #b9c2cf;border-radius:8px;box-shadow:0 6px 20px rgba(0,30,70,.18);padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none}
 #tip b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
 #tip .row{display:flex;justify-content:space-between;gap:16px}
 #tip .row span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
-#tip .meta{color:var(--faint);font-size:13px;margin-top:5px}
-#tip .cta{color:var(--navy);font-weight:500;font-size:13px;margin-top:4px}
+#tip .meta{color:var(--faint);font-size:14px;margin-top:5px}
+#tip .cta{color:var(--navy);font-weight:500;font-size:14px;margin-top:4px}
 
 @media (max-width:860px){
   .links,.grid2{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
-  table{font-size:13.5px}
+  table{font-size:14px}
   th,td,#alerts-table th,#alerts-table td{padding:8px 6px}
   td.gcol{min-width:240px}
   .rule-key{margin-left:0}
@@ -269,6 +272,7 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="mast">
   <div class="wrap mast-inner">
@@ -285,7 +289,7 @@ footer a{color:#fff}
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section id="cases" aria-labelledby="cases-title">
     <div class="wrap">
       <h2 id="cases-title" hidden>Loading state case data…</h2>
@@ -300,24 +304,18 @@ footer a{color:#fff}
       <h3 class="map-title">States to Watch: Infant Early Dose MMR Guidance</h3>
       <div class="stats" id="cases-stats" aria-live="polite"></div>
         <div class="mapbox">
-        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="img" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
+        <svg class="map" id="map-cases" viewBox="0 0 975 610" role="group" aria-label="State-level US map with clickable info icons on states with 50 or more measles cases in the past 4 weeks or a cited public health alert"></svg>
         <p class="status" id="cases-status">Loading state boundaries and Yale Measles Report case data…</p>
       </div>
       <div class="controls map-legend">
         <div class="rule-key" aria-label="Info icon rule">
           <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/health_alerts.csv" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
         </div>
-        <div class="rule-key" aria-label="State color key">
-          <span><strong>State colors:</strong>
-            <span class="lvl-key"><i style="background:#f5a02b"></i>Orange: statewide guidance</span>
-            <span class="lvl-key"><i style="background:#ffe27a"></i>Yellow: limited guidance</span>
-          </span>
-        </div>
         <div class="rule-key" aria-label="Icon definitions" style="display:block;flex-basis:100%">
           <p style="margin:0 0 6px">A state receives an icon when a state or local public health agency issues communication recommending or advising an early MMR dose (&ldquo;dose zero&rdquo;) for infants 6&ndash;11 months due to a measles outbreak. The recommendation must cover one of the following:</p>
           <ol style="margin:0;padding-left:20px">
-            <li><strong>Statewide (<svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#f5a02b" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>):</strong> all infants 6&ndash;11 months in the state.</li>
-            <li><strong>Targeted (<svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffe27a" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>):</strong> all infants 6&ndash;11 months in a specific county, region or community identified by the health department (whether named explicitly in the communication or not).</li>
+            <li><strong>Statewide (<svg width="26" height="24" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-6px"><rect x="-9.5" y="-9.5" width="19" height="19" rx="2" fill="#f5a02b" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>):</strong> all infants 6&ndash;11 months in the state.</li>
+            <li><strong>Guidance for specific areas (<svg width="26" height="24" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-6px"><circle r="10.5" fill="#ffe27a" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg>):</strong> all infants 6&ndash;11 months in a specific county, region or community identified by the health department (whether named explicitly in the communication or not).</li>
           </ol>
           <p style="margin:6px 0 0"><strong>No icon does not mean no risk.</strong></p>
         </div>
@@ -343,11 +341,12 @@ footer a{color:#fff}
 
         <div class="tblhead">
           <h3 id="cases-tbl-title">Flagged states</h3>
-          <p class="jmeta" id="cases-tbl-meta"></p>
+          <p class="jmeta" id="cases-tbl-meta" role="status" aria-live="polite"></p>
         </div>
 
         <div class="scroll">
-          <table id="alerts-table" aria-live="polite">
+          <table id="alerts-table">
+            <caption class="sr-only">Flagged jurisdictions with measles case counts and public health guidance</caption>
             <thead>
               <tr>
                 <th>Jurisdiction</th>
@@ -412,6 +411,7 @@ footer a{color:#fff}
             <summary>States, age groups and data dates</summary>
             <div class="scroll">
               <table id="iis-table">
+                <caption class="sr-only">States contributing immunization registry data, with children measured and data date</caption>
                 <thead><tr><th>State</th><th>Children measured</th><th>Data date</th><th class="r">Counties</th></tr></thead>
                 <tbody></tbody>
               </table>
@@ -455,7 +455,7 @@ footer a{color:#fff}
   <section id="sources" aria-labelledby="src-title">
     <div class="wrap">
       <details>
-      <summary><h2 id="src-title" style="margin:0">Data sources</h2></summary>
+      <summary id="src-title" style="font-size:1.5em;font-weight:700" role="heading" aria-level="2">Data sources</summary>
       <div class="srcs">
         <div>
           <h3>Measles cases</h3>
@@ -866,6 +866,7 @@ function computeSnapshot(T) {
   return {T, states, flaggedList};
 }
 
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideStateTip(); });
 function hideStateTip() {
   tip.hidden = true;
   if (stateMapParts) stateMapParts.hoverPath.attr('d', null);
@@ -1314,7 +1315,8 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
     const place = (cls, dx) => g.append('g').attr('class', 'pos').attr('transform', `translate(${dx},0)`).append('g').attr('class', 'tri ' + cls);
     const addAlert = dx => {
       const t = place('tri-alert', dx);
-      t.append('circle').attr('cy', 0).attr('r', 11.5).attr('fill', iconFill).attr('stroke', '#00356b').attr('stroke-width', 1.9);
+      if (snap.states.get(d.st)?.level === 'statewide') t.append('rect').attr('x', -10.5).attr('y', -10.5).attr('width', 21).attr('height', 21).attr('rx', 2).attr('fill', iconFill).attr('stroke', '#00356b').attr('stroke-width', 1.9);
+      else t.append('circle').attr('cy', 0).attr('r', 11.5).attr('fill', iconFill).attr('stroke', '#00356b').attr('stroke-width', 1.9);
       t.append('circle').attr('cx', 0).attr('cy', -5).attr('r', 1.5).attr('fill', '#00356b');
       t.append('rect').attr('x', -1.25).attr('y', -1.7).attr('width', 2.5).attr('height', 8.2).attr('rx', 1.2).attr('fill', '#00356b');
     };
@@ -1340,6 +1342,14 @@ const ICON_FILL = {statewide:'#f5a02b', limited:'#ffe27a', none:'#b7dfb0'};
       positionStateTip(ev);
     })
     .on('pointerleave', hideStateTip)
+    .on('focus', function (ev, d) {
+      tip.innerHTML = stateTipHtml(d.st);
+      tip.hidden = false;
+      const b = this.getBoundingClientRect();
+      positionStateTip({clientX: b.right, clientY: b.bottom});
+      this.setAttribute('aria-describedby', 'tip');
+    })
+    .on('blur', hideStateTip)
     .on('click', (ev, d) => {
       ev.stopPropagation();
       hideStateTip();
