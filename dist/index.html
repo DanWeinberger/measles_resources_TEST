@@ -32,6 +32,22 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .scroll{overflow-x:auto}
 
 /* Masthead */
+
+.cty-tools{margin-top:14px}
+.cty-tools label{display:block;font-weight:600;font-size:14px;margin-bottom:4px;color:var(--navy)}
+.cty-tools input[type=search],.cty-tools select{font:inherit;font-size:15px;min-height:44px;padding:6px 10px;border:1px solid #8a96a8;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.cty-tools input[type=search]{width:100%;box-sizing:border-box}
+.cty-card{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:6px;background:var(--bg2);font-size:14px;min-height:1.5em}
+.cty-card b{display:block;color:var(--navy)}
+.cty-card .row{display:flex;justify-content:space-between;gap:16px}
+.cty-card .meta{color:var(--faint);margin-top:4px}
+.cty-table-wrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin:8px 0}
+.cty-table-wrap table{width:100%;border-collapse:collapse;font-size:14px}
+.cty-table-wrap th,.cty-table-wrap td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.cty-table-wrap th{position:sticky;top:0;background:#fff}
+.cty-table-wrap th button{font:inherit;font-weight:700;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--navy);min-height:32px}
+.cty-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:8px}
+.cty-bar a.dl{min-height:44px;display:inline-flex;align-items:center;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:underline}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip-link{position:absolute;left:8px;top:-60px;z-index:100;background:#fff;color:var(--navy);padding:10px 14px;border-radius:6px;font-weight:600}.skip-link:focus{top:8px}
 main:focus{outline:none}
@@ -192,7 +208,7 @@ a.tag:hover{filter:brightness(.95);box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .guidance-head a{font-weight:600}
 .guidance-date{font-size:14px;color:var(--faint)}
 .guidance-date a{color:var(--faint);font-weight:400}
-.guidance-body{font-size:14px;color:var(--ink);line-height:1.48}
+.guidance-body{font-size:18px;color:var(--ink);line-height:1.5}
 .claim-item + .claim-item{margin-top:6px}
 .cite-links{font-size:14px;color:var(--muted)}
 .cite-links a{font-weight:500}
@@ -389,11 +405,12 @@ footer a{color:#fff}
           <p class="big" id="kg-big">&nbsp;</p>
           <p class="bigk" id="kg-bigk">&nbsp;</p>
           <div class="mapbox">
-            <svg class="map" id="map-kg" viewBox="0 0 975 610" role="img" aria-label="Map of kindergarten MMR coverage by county"></svg>
+            <svg class="map" id="map-kg" viewBox="0 0 975 610" role="img" aria-label="Map of kindergarten MMR coverage by county. A county lookup and data table follow the map."></svg>
             <p class="status" id="kg-status">Loading kindergarten data…</p>
           </div>
           <details class="about-data"><summary>About the data</summary>
-          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post (except TN), in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
+          <p class="note" id="kg-note">MMR vaccination rate among kindergartners from school-entry records compiled by The Washington Post (except TN, obtained directly from the Tennessee Department of Health, and WI, from <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noopener">Wisconsin DHS</a>), in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">PopHIVE/Ingest childhood immunization bundle</a>. Each county shows its latest school year. Connecticut reports by <a href="https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut" target="_blank" rel="noopener">planning region</a> (<code>09110</code>–<code>09190</code>); values are mapped to the 8 historical county boundaries (<code>09001</code>–<code>09015</code>) using a 2020 Census town-population-weighted crosswalk (<a href="data/ct_crosswalk.csv"><code>data/ct_crosswalk.csv</code></a>, built from the <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>).</p>
+          <p class="note"><strong>Suggested citation:</strong> cite the original source, and state that it was obtained via <a href="https://pophive.org" target="_blank" rel="noopener">PopHIVE.org</a>.</p>
           </details>
         </figure>
 
@@ -407,6 +424,7 @@ footer a{color:#fff}
           </div>
           <details class="about-data"><summary>About the data</summary>
           <p class="note" id="iis-note">MMR coverage among children about 2 years old (usually 1 or more doses) from state immunization information system (IIS) dashboards, collected in <a href="https://github.com/PopHIVE/state_iis_scrapers/tree/main/data" target="_blank" rel="noopener">PopHIVE/state_iis_scrapers</a>. Age window and data date differ by state, so compare counties within a state more than across states.</p>
+          <p class="note"><strong>Suggested citation:</strong> cite the original source, and state that it was obtained via <a href="https://pophive.org" target="_blank" rel="noopener">PopHIVE.org</a>.</p>
           <details>
             <summary>States, age groups and data dates</summary>
             <div class="scroll">
@@ -467,7 +485,7 @@ footer a{color:#fff}
         </div>
         <div>
           <h3>Kindergarten MMR coverage</h3>
-          <p>The Washington Post school vaccination data (except TN), via the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet">PopHIVE/Ingest childhood immunization bundle</a>. Connecticut planning-region to county crosswalk (<a href="data/ct_crosswalk.csv">data/ct_crosswalk.csv</a>): <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>.</p>
+          <p>The Washington Post school vaccination data (except TN, obtained directly from the Tennessee Department of Health, and WI, from <a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noopener">Wisconsin DHS</a>), via the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet">PopHIVE/Ingest childhood immunization bundle</a>. Connecticut planning-region to county crosswalk (<a href="data/ct_crosswalk.csv">data/ct_crosswalk.csv</a>): <a href="https://github.com/CT-Data-Collaborative/2022-tract-crosswalk" target="_blank" rel="noopener">CTData Collaborative 2022 Crosswalk</a> and <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv" target="_blank" rel="noopener">U.S. Census Bureau town populations</a>.</p>
         </div>
         <div>
           <h3>Registry (IIS) MMR coverage</h3>
@@ -1603,10 +1621,90 @@ async function loadKG() {
   return {latest, dropped};
 }
 
+
+// ---------------------------------------------------------------------------
+// Keyboard/screen-reader alternative to the county maps: county lookup + data table + CSV.
+// rows: [{g, v, valueLabel, period, source}], cardHtml(g) -> tooltip-style HTML.
+// ---------------------------------------------------------------------------
+function addCountyTools(m, key, title, rows, cardHtml) {
+  const box = m.svg.node().parentNode;
+  box.parentNode.querySelector('.cty-tools[data-key="' + key + '"]')?.remove();
+  const stOf = g => stName(g.slice(0, 2));
+  const cname = g => GEO.countyName.get(g) || g;
+  rows = rows.map(r => ({...r, county: cname(r.g), state: stOf(r.g)}))
+    .sort((a, b) => d3.ascending(a.state, b.state) || d3.ascending(a.county, b.county));
+  const byLabel = new Map(rows.map(r => [(r.county + ', ' + r.state).toLowerCase(), r.g]));
+  const states = [...new Set(rows.map(r => r.state))];
+  const CAP = 250;
+  const wrap = document.createElement('div');
+  wrap.className = 'cty-tools';
+  wrap.dataset.key = key;
+  wrap.innerHTML =
+    '<label for="' + key + '-q">Find a county (type a name, then press Enter)</label>' +
+    '<input type="search" id="' + key + '-q" list="' + key + '-dl" autocomplete="off" placeholder="e.g. Travis County, Texas">' +
+    '<datalist id="' + key + '-dl">' + rows.map(r => '<option value="' + esc(r.county + ', ' + r.state) + '">').join('') + '</datalist>' +
+    '<div class="cty-card" id="' + key + '-card" role="status" aria-live="polite">Select a county to see its value here.</div>' +
+    '<details class="about-data"><summary>View ' + esc(title) + ' as a table</summary>' +
+    '<div class="cty-bar"><div><label for="' + key + '-st">State</label><select id="' + key + '-st"><option value="">All states</option>' +
+    states.map(s => '<option>' + esc(s) + '</option>').join('') + '</select></div>' +
+    '<a class="dl" role="button" tabindex="0" id="' + key + '-csv">Download all as CSV</a></div>' +
+    '<p class="note" id="' + key + '-count" role="status" aria-live="polite"></p>' +
+    '<div class="cty-table-wrap" tabindex="0" role="region" aria-label="' + esc(title) + ' table, scrollable"><table>' +
+    '<caption class="sr-only">' + esc(title) + ' by county</caption>' +
+    '<thead><tr><th scope="col" aria-sort="ascending"><button type="button" data-k="county">County</button></th>' +
+    '<th scope="col"><button type="button" data-k="state">State</button></th>' +
+    '<th scope="col"><button type="button" data-k="v">MMR coverage</button></th>' +
+    '<th scope="col">Period</th><th scope="col">Source</th></tr></thead><tbody></tbody></table></div></details>';
+  box.after(wrap);
+  const $q = wrap.querySelector('input'), $card = wrap.querySelector('.cty-card');
+  const $st = wrap.querySelector('select'), $tb = wrap.querySelector('tbody'), $n = wrap.querySelector('.note');
+  let sortK = 'state', dir = 1;
+  const draw = () => {
+    let list = rows.filter(r => !$st.value || r.state === $st.value);
+    list = list.slice().sort((a, b) => dir * (sortK === 'v' ? d3.ascending(a.v, b.v)
+      : d3.ascending(a[sortK], b[sortK]) || d3.ascending(a.county, b.county)));
+    const shown = list.slice(0, CAP);
+    $tb.innerHTML = shown.map(r => '<tr><th scope="row">' + esc(r.county) + '</th><td>' + esc(r.state) + '</td><td>' +
+      esc(r.valueLabel) + '</td><td>' + esc(r.period) + '</td><td>' + esc(r.source) + '</td></tr>').join('');
+    $n.textContent = list.length > CAP
+      ? 'Showing the first ' + CAP + ' of ' + fmtN(list.length) + ' counties. Choose a state to narrow the list, or download the CSV.'
+      : fmtN(list.length) + ' counties shown.';
+  };
+  $st.addEventListener('change', draw);
+  wrap.querySelectorAll('thead button').forEach(b => b.addEventListener('click', () => {
+    dir = sortK === b.dataset.k ? -dir : 1; sortK = b.dataset.k;
+    wrap.querySelectorAll('thead th[aria-sort]').forEach(t => t.removeAttribute('aria-sort'));
+    b.parentNode.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+    draw();
+  }));
+  const lookup = () => {
+    const g = byLabel.get($q.value.trim().toLowerCase());
+    if (!g) { $card.textContent = $q.value.trim() ? 'No county with data matches that name. Choose one from the suggestions.' : 'Select a county to see its value here.'; m.hi.attr('d', null); return; }
+    $card.innerHTML = cardHtml(g);
+    m.hi.attr('d', GEO.D.get(g));
+  };
+  $q.addEventListener('change', lookup);
+  $q.addEventListener('keydown', e => { if (e.key === 'Enter') lookup(); });
+  const csv = () => {
+    const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const lines = [['County', 'State', 'FIPS', 'MMR coverage (%)', 'Period', 'Source'].map(q).join(',')]
+      .concat(rows.map(r => [r.county, r.state, r.g, r.v.toFixed(1), r.period, r.source].map(q).join(',')));
+    const url = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'}));
+    const a = document.createElement('a');
+    a.href = url; a.download = key + '-mmr-coverage-by-county.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const dl = wrap.querySelector('.dl');
+  dl.addEventListener('click', csv);
+  dl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); csv(); } });
+  draw();
+}
+
 function renderKG({latest, dropped}) {
   const m = makeMap('map-kg');
   m.paths.attr('fill', d => { const r = latest.get(d.id); return r ? covColor(r.v) : NODATA; });
-  bindTip(m, g => {
+  const kgHtml = g => {
     const r = latest.get(g);
     const name = `<b>${esc(countyLabel(g))}</b>`;
     if (!r) return `${name}<div class="meta">No kindergarten data</div>`;
@@ -1618,7 +1716,9 @@ function renderKG({latest, dropped}) {
       return `${name}${tipRow('Kindergarten MMR', pct(r.v))}<div class="meta">${esc(schoolYear(r.yr))} school year · ${esc(detail)}</div>`;
     }
     return `${name}${tipRow('Kindergarten MMR', pct(r.v))}<div class="meta">${esc(schoolYear(r.yr))} school year</div>`;
-  });
+  };
+  bindTip(m, kgHtml);
+  addCountyTools(m, 'kg', 'Kindergarten MMR coverage', [...latest].map(([g, d]) => ({g, v: d.v, valueLabel: pct(d.v), period: schoolYear(d.yr) + ' school year', source: g.startsWith('47') ? 'Tennessee Department of Health (obtained directly from the state)' : g.startsWith('55') ? 'Wisconsin DHS (https://www.dhs.wisconsin.gov/publications/p01892.xlsx)' : d.ct ? 'School-entry records; Connecticut planning regions weighted to counties' : 'School-entry records (Washington Post compilation)'})), kgHtml);
   const vals = [...latest.values()];
   const below = vals.filter(d => d.v < 95).length;
   const yrs = d3.rollups(vals, v => v.length, d => d.yr).sort((a, b) => b[1] - a[1]).slice(0, 2).map(d => schoolYear(d[0]));
@@ -1626,7 +1726,7 @@ function renderKG({latest, dropped}) {
   $('kg-bigk').textContent = `median county coverage across ${fmtN(vals.length)} counties with data`;
   if (yrs.length) $('kg-note').insertAdjacentHTML('beforeend', ` Most counties: ${esc(yrs.join(' or '))} school year.`);
   if (dropped) $('kg-note').insertAdjacentHTML('beforeend', ` ${esc(plural(dropped, 'county value', 'county values'))} under ${MIN_PLAUSIBLE}% in the <a href="https://github.com/PopHIVE/Ingest/blob/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet" target="_blank" rel="noopener">source bundle</a> treated as data errors and not shown.`);
-  m.svg.attr('aria-label', `Map of kindergarten MMR coverage by county. ${below} of ${vals.length} counties with data are below 95%.`);
+  m.svg.attr('aria-label', `Map of kindergarten MMR coverage by county. ${below} of ${vals.length} counties with data are below 95%. A county lookup and data table follow the map.`);
   status('kg-status', '');
 }
 
@@ -1656,12 +1756,14 @@ function renderIIS({ok, failed}) {
   for (const s of ok) for (const r of s.vals) val.set(r.g, {v: r.v, label: r.label, s});
   const m = makeMap('map-iis');
   m.paths.attr('fill', d => { const r = val.get(d.id); return r ? covColor(r.v) : NODATA; });
-  bindTip(m, g => {
+  const iisHtml = g => {
     const r = val.get(g);
     const name = `<b>${esc(countyLabel(g))}</b>`;
     if (!r) return `${name}<div class="meta">No registry data</div>`;
     return `${name}${tipRow('MMR coverage', r.label || pct(r.v))}<div class="meta">${esc(r.s.who)} · ${esc(r.s.name)} registry, ${esc(r.s.dateLabel)}</div>`;
-  });
+  };
+  bindTip(m, iisHtml);
+  addCountyTools(m, 'iis', 'Registry MMR coverage in young children', [...val].map(([g, r]) => ({g, v: r.v, valueLabel: r.label || pct(r.v), period: r.s.dateLabel, source: r.s.name + ' immunization registry (' + r.s.who + ')'})), iisHtml);
   const n = val.size;
   const med = d3.median([...val.values()], d => d.v);
   const nStates = ok.filter(s => s.name !== 'New York City').length;
@@ -1674,7 +1776,7 @@ function renderIIS({ok, failed}) {
     'Not shown: ' + IIS_NOT_SHOWN.map(([st, why]) => `${st} (${why})`).join('; ') + '.' +
     (failed.length ? ` Could not load: ${failed.join(', ')}.` : '') +
     (dropped ? ` ${plural(dropped, 'county value', 'county values')} under ${MIN_PLAUSIBLE}% treated as data errors and not shown.` : '');
-  m.svg.attr('aria-label', `Map of MMR coverage among young children from state registries. ${n} counties with data.`);
+  m.svg.attr('aria-label', `Map of MMR coverage among young children from state registries. ${n} counties with data. A county lookup and data table follow the map.`);
   status('iis-status', '');
 }
 
