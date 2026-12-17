@@ -2,6 +2,7 @@
   "name": "measlesinfo",
   "compatibility_date": "2026-12-14",
   "assets": { "directory": "./dist" },
+  "previews": {},
   "routes": [
     { "pattern": "measlesinfo.org", "custom_domain": true },
     { "pattern": "www.measlesinfo.org", "custom_domain": true },
