@@ -313,7 +313,8 @@ footer a{color:#fff}
 
       <div class="controls">
         <div class="field">
-          <span class="label">Updated: <strong id="week">…</strong></span>
+          <span class="label">Case data through: <strong id="week">…</strong><span id="cases-upd"></span></span>
+          <span class="label">Guidance updated: <strong id="guid-upd">…</strong></span>
         </div>
       </div>
 
@@ -602,6 +603,22 @@ let RAW_ALERTS = (window.HEALTH_ALERTS && Array.isArray(window.HEALTH_ALERTS.ale
   ? window.HEALTH_ALERTS.alerts : [];
 // State-level guidance is populated from the VMOC_Measles dose-0 summary table; county alerts still come from data/health_alerts.*
 const DOSE0_URL = 'https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/main/data/json/dose0_guidance/dose0_summary_table.json';
+// Date of the last commit that touched a file (GitHub API); '' if unavailable.
+async function lastCommitDate(repo, path) {
+  try {
+    const r = await getJSON(`https://api.github.com/repos/${repo}/commits?path=${encodeURIComponent(path)}&per_page=1`);
+    const d = r && r[0] && r[0].commit && (r[0].commit.committer || r[0].commit.author).date;
+    return d ? d.slice(0, 10) : '';
+  } catch (e) { return ''; }
+}
+function showGuidanceDate() {
+  lastCommitDate('PopHIVE/VMOC_Measles', 'data/json/dose0_guidance/dose0_summary_table.json')
+    .then(d => { $('guid-upd').textContent = d ? fmtDate(d) : 'unavailable'; });
+}
+function showCaseFileDate() {
+  lastCommitDate('PopHIVE/Ingest', 'data/bundle_measles/dist/measles_county.parquet')
+    .then(d => { if (d) $('cases-upd').textContent = ` (file updated ${fmtDate(d)})`; });
+}
 async function loadStateGuidance() {
   try {
     const j = await getJSON(DOSE0_URL);
@@ -1532,6 +1549,7 @@ function initBubble() {
   draw();
   status('bub-status', '');
 }
+showGuidanceDate();
 function bubbleHighlight(st) {
   const S = BUB; if (!S) return;
   S.sel.attr('d', st ? GEO.stateD.get(st) : null);
@@ -1550,6 +1568,7 @@ function initCases(countyRows, vmocCsv) {
   stateMapParts = makeStateMap('map-cases');
   const latestW = CM.shown[CM.shown.length - 1];
   $('week').textContent = fmtDate(latestW) + (latestW >= TODAY ? ' (in progress)' : '');
+  showCaseFileDate();
   $('clear-filter-btn').addEventListener('click', () => {
     caseUI.selectedState = null;
     renderCasesView();
