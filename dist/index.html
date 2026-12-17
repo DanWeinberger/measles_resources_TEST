@@ -237,6 +237,10 @@ a.tag:hover{filter:brightness(.95);box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .no-guidance{color:var(--faint);font-size:14px}
 .th-src{display:block;font-size:14px;font-weight:400;color:var(--faint)}
 .county-alert-callout{margin-top:8px;padding:7px 10px;border-radius:6px;background:#fff9e2;border:1px solid #ecd688;font-size:14px}
+details.county-alert-callout > summary{min-height:26px;font-size:14px;font-weight:700;color:var(--ink);list-style:none}
+details.county-alert-callout > summary::-webkit-details-marker{display:none}
+details.county-alert-callout > summary::before{content:"▸";margin-right:6px;transition:transform .12s ease}
+details.county-alert-callout[open] > summary::before{transform:rotate(90deg)}
 
 .vmoc-box{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #cdd6e2;border-left:4px solid var(--navy)}
 .guidance-block + .vmoc-box{margin-top:10px}
@@ -1301,12 +1305,12 @@ function renderStateRow(s, isOverviewMode) {
   const vmocHtml = renderVmocBlock(vmocInfo, false);
 
   const countyAlertPreview = s.countyAlerts.length
-    ? `<div class="county-alert-callout"><strong>County-specific guidance in ${esc(s.name)}:</strong>` +
+    ? `<details class="county-alert-callout"><summary>County-specific guidance in ${esc(s.name)} (${s.countyAlerts.length})</summary>` +
       s.countyAlerts.map(a =>
         `<div style="margin-top:6px"><a href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.jurisdiction)}</strong></a> ` +
         `<span class="guidance-date">(<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.date_label)}</a>)</span>` +
         `<div style="margin-top:2px">${renderClaimsHtml(a)}</div></div>`
-      ).join('') + `</div>`
+      ).join('') + `</details>`
     : '';
 
   return `<tr class="state-row${isOverviewMode ? ' clickable' : ''}" data-st="${esc(s.st)}">` +
