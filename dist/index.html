@@ -654,15 +654,40 @@ async function loadStateGuidance() {
         citations: citesFor(r),
       }],
     }));
-    // County alerts: counties named in the state's guidance text (or links). Matching is on normalized names
-    // (case/punctuation-insensitive); "<X> City" in the text means the independent city, not county X.
+    // County alerts. Rows edited through the dose-0 editor carry an authoritative `counties` list
+    // (FIPS-based, from the editor's county checklist, each optionally with its own supporting URL) —
+    // use that directly. Legacy rows (not yet re-saved through the editor) have no `counties` list, so
+    // fall back to matching county names inside the guidance text, as before.
     const norm = t => ' ' + String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
     const countyAlerts = [];
     for (const r of (j.states || [])) {
       const st = fipsByName.get(r.state); if (!st) continue;
+      const all = citesFor(r);
+
+      if (Array.isArray(r.counties) && r.counties.length) {
+        for (const c of r.counties) {
+          const fips = String(c.fips || '');
+          if (!/^\d{5}$/.test(fips) || fips.slice(0, 2) !== st) continue;
+          const name = GEO.countyName.get(fips) || c.name || '';
+          const isCity = /\bcity\b/i.test(name) && !/county|parish|borough|census area/i.test(name);
+          const cites = c.url ? [{label: c.name || name, url: c.url}, ...all.filter(x => x.url !== c.url)] : all;
+          countyAlerts.push({
+            id: 'dose0-' + fips, level: 'county', status: 'confirmed',
+            state_fips: st, state_name: r.state, geography: fips,
+            jurisdiction: `${name}${isCity ? '' : ' County'}, ${r.state}`,
+            title: `${r.state} early-MMR guidance (${r.guidance_level})`,
+            url: (cites[0] && cites[0].url) || r.guidance_url, date_label: 'source',
+            claims: [{text: `Named in ${r.state}'s ${String(r.guidance_level || '').toLowerCase()} early-MMR guidance: ${r.when_to_offer_dose_zero}`, citations: cites}],
+          });
+        }
+        continue;
+      }
+
+      // Legacy fallback: counties named in the state's guidance text (or links). Matching is on
+      // normalized names (case/punctuation-insensitive); "<X> City" in the text means the independent
+      // city, not county X.
       const text = norm(r.when_to_offer_dose_zero);
       const links = [...(r.guidance_links || []), ...(r.supporting_links || [])];
-      const all = citesFor(r);
       const stCounties = GEO.counties.filter(f => String(f.id).slice(0, 2) === st).sort((x, y) => String(x.id).localeCompare(String(y.id)));
       const seenName = new Set();
       for (const f of stCounties) {
