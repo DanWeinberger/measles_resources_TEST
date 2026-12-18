@@ -47,23 +47,42 @@
     },
     {
       "state": "Michigan",
+      "state_fips": "26",
       "guidance_level": "Conditional",
       "when_to_offer_dose_zero": "Consider for infants at high risk of exposure. Branch County reported an outbreak on December 11.",
       "when_to_offer_dose_zero_md": "Consider for infants at high risk of exposure. [Branch County](https://bhsj.org/wp-content/uploads/Measles-Outbreak-Designation-for-Branch-County.pdf) reported an outbreak on December 11.",
       "guidance_url": "https://www.michigan.gov/mdhhs/adult-child-serv/childrenfamilies/immunizations/measlesupdates",
       "guidance_link_text": "Michigan",
-      "supporting_url": "https://bhsj.org/wp-content/uploads/Measles-Outbreak-Designation-for-Branch-County.pdf",
-      "supporting_link_text": "Branch County",
+      "supporting_url": null,
+      "supporting_link_text": null,
       "guidance_links": [
         {
           "text": "Michigan",
           "url": "https://www.michigan.gov/mdhhs/adult-child-serv/childrenfamilies/immunizations/measlesupdates"
         }
       ],
-      "supporting_links": [
+      "supporting_links": [],
+      "counties": [
         {
-          "text": "Branch County",
+          "fips": "26023",
+          "name": "Branch",
           "url": "https://bhsj.org/wp-content/uploads/Measles-Outbreak-Designation-for-Branch-County.pdf"
+        },
+        {
+          "fips": "26021",
+          "name": "Berrien"
+        },
+        {
+          "fips": "26025",
+          "name": "Calhoun"
+        },
+        {
+          "fips": "26107",
+          "name": "Mecosta"
+        },
+        {
+          "fips": "26149",
+          "name": "St. Joseph"
         }
       ]
     },
