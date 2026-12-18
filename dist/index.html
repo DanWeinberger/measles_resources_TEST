@@ -121,6 +121,8 @@ section + section{border-top:1px solid var(--line)}
 .howto summary{cursor:pointer;font-weight:600}
 .howto ol{margin:8px 0 0;padding-left:20px}
 .howto li{margin:4px 0}
+.howto ul{margin:8px 0 0;padding-left:20px}
+.howto p{margin:8px 0 0}
 .controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin:20px 0 10px;padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
 .controls .field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .controls label{font-size:14px;font-weight:500;color:var(--muted)}
@@ -321,7 +323,6 @@ footer a{color:#fff}
     <div class="mast-text">
     <h1>MMR Early Dose Guidance Dashboard</h1>
     <p class="lede">This dashboard provides information on early MMR vaccination for infants, based on current public health guidance and U.S. measles case data. Data are compiled by the Yale School of Public Health (PopHIVE and the Virtual Medical Operations Center), Your Local Epidemiologist, and the Common Health Coalition. Data and guidance are updated at least every Monday.</p>
-    <p class="lede"><b>Contributors:</b> American Academy of Pediatrics (AAP), Association of State and Territorial Health Officials (ASTHO), Council of State and Territorial Epidemiologists (CSTE), Brown Pandemic Center, Johns Hopkins University (JHU) Measles Tracker.</p>
     </div>
     <div class="mast-logos">
       <a class="logo-link pophive-link" href="https://pophive.org" target="_blank" rel="noopener"><img class="pophive" src="logos/pophive-white.svg" alt="PopHIVE"></a>
@@ -338,6 +339,18 @@ footer a{color:#fff}
     <div class="wrap">
       <h2 id="cases-title" hidden>Loading state case data…</h2>
       <p class="sub" id="cases-sub" hidden>Checking 4-week state totals from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> and cited state and county health advisories.</p>
+
+      <details class="howto howto-top">
+        <summary>How to use the tool</summary>
+        <p>Search for the county where you or your patient live or plan to travel, or click a state on the map, to see whether the health department there recommends an early MMR dose for infants. This is intended to guide a discussion between a clinician and a parent.</p>
+        <ul>
+          <li>Map icons show where state and local health agencies recommend an early dose</li>
+          <li>Each state links to the agency's guidance and current case counts</li>
+          <li>The map is updated at least weekly</li>
+          <li>Guidance is changing fast, and we update the map regularly. If you spot something missing or out of date, email <a href="mailto:updates@commonhealthcoalition.org">updates@commonhealthcoalition.org</a>.</li>
+        </ul>
+        <p><strong>Contributors:</strong> American Academy of Pediatrics (AAP), Association of State and Territorial Health Officials (ASTHO), Council of State and Territorial Epidemiologists (CSTE), Brown Pandemic Center, Johns Hopkins University (JHU) Measles Tracker.</p>
+      </details>
 
       <div class="controls">
         <div class="field">
@@ -376,15 +389,6 @@ footer a{color:#fff}
         </div>
       </div>
       <p><strong>If you have updates or new data to add to this map, please contact the team at <a href="mailto:updates@commonhealthcoalition.org">updates@commonhealthcoalition.org</a></strong></p>
-
-      <details class="howto">
-        <summary>How to use this map</summary>
-        <ol>
-          <li>Select a state and scroll down for information on the location of recent cases and state guidance on early dose MMR for infants under 12 months.</li>
-          <li>Click &ldquo;Expand outbreak context, severity &amp; response&rdquo; for additional details on the outbreak.</li>
-          <li>Scroll down for a map of MMR vaccination rate among kindergartners.</li>
-        </ol>
-      </details>
 
       <div class="tblwrap" id="details-panel">
         <div class="filterbar">
