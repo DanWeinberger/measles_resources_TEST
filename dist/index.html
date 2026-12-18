@@ -75,19 +75,19 @@ main:focus{outline:none}
 .mast-logos{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:center;column-gap:22px;row-gap:16px;flex:0 0 auto}
 .mast-logos a{display:block}
 .mast-logos .ysph-link{grid-column:1 / -1}
-.mast-logos .mast-sub{grid-column:1 / -1;display:flex;justify-content:center;align-items:center;gap:22px}
+.mast-logos .mast-sub{grid-column:1 / -1;display:flex;justify-content:center;align-items:center;gap:22px;width:100%}
 .mast-logos img{display:block}
 .mast-logos img.pophive{height:30px;width:auto}
 .mast-logos img.chc{height:56px;width:auto}
-.mast-logos img.yle{height:34px;width:auto}
-.mast-logos img.brown{height:56px;width:auto}
+.mast-logos img.yle{height:30px;width:auto}
+.mast-logos img.brown{height:48px;width:auto}
 .mast-logos img.ysph{width:100%;height:auto}
 @media (max-width:760px){
   .mast-inner{flex-direction:column;align-items:flex-start;width:100%}
   .mast-logos{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;column-gap:18px;row-gap:14px;width:100%;max-width:100%;min-width:0}
   .mast-logos a{max-width:100%;min-width:0}
   .mast-logos .ysph-link{flex:0 0 100%;max-width:300px}
-  .mast-logos .mast-sub{flex:0 0 100%;justify-content:flex-start;gap:18px}
+  .mast-logos .mast-sub{flex:0 0 100%;max-width:300px;justify-content:center;gap:18px}
   .mast-logos img{max-width:100%}
   .mast-logos img.pophive{height:24px}
   .mast-logos img.chc{height:44px}
@@ -121,6 +121,8 @@ section + section{border-top:1px solid var(--line)}
 .howto summary{cursor:pointer;font-weight:600}
 .howto ol{margin:8px 0 0;padding-left:20px}
 .howto li{margin:4px 0}
+.howto ul{margin:8px 0 0;padding-left:20px}
+.howto p{margin:8px 0 0}
 .controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin:20px 0 10px;padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
 .controls .field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .controls label{font-size:14px;font-weight:500;color:var(--muted)}
@@ -320,14 +322,14 @@ footer a{color:#fff}
   <div class="wrap mast-inner">
     <div class="mast-text">
     <h1>MMR Early Dose Guidance Dashboard</h1>
-    <p class="lede">This dashboard provides information on early MMR vaccination for infants, based on current public health guidance and U.S. measles case data. Data are compiled by the Yale School of Public Health (PopHIVE and the Virtual Medical Operations Center), Your Local Epidemiologist, and the Common Health Coalition. Data and guidance are updated at least every Monday.</p>
-    <p class="lede"><b>Contributors:</b> American Academy of Pediatrics (AAP), Association of State and Territorial Health Officials (ASTHO), Council of State and Territorial Epidemiologists (CSTE), Brown Pandemic Center, Johns Hopkins University (JHU) Measles Tracker.</p>
+    <p class="lede">The MMR Early Dose Guidance Dashboard is a free tool to help clinicians and families make decisions about an early MMR dose (&ldquo;dose 0&rdquo;) for infants 6&ndash;11 months old. It shows where state and local health departments recommend an early dose, either for all infants in a state or for infants in specific counties, regions or communities.<br>Data are compiled by the Yale School of Public Health (PopHIVE and the Virtual Medical Operations Center), Your Local Epidemiologist, and the Common Health Coalition. Data and guidance are updated at least every Monday.</p>
     </div>
     <div class="mast-logos">
       <a class="logo-link pophive-link" href="https://pophive.org" target="_blank" rel="noopener"><img class="pophive" src="logos/pophive-white.svg" alt="PopHIVE"></a>
       <a class="logo-link chc-link" href="https://www.commonhealthcoalition.org/" target="_blank" rel="noopener"><img class="chc" src="logos/chc-white.png" alt="Common Health Coalition"></a>
       <a class="logo-link ysph-link" href="https://ysph.yale.edu/" target="_blank" rel="noopener"><img class="ysph" src="logos/yale-ysph-white.svg" alt="Yale School of Public Health"></a>
       <div class="mast-sub">
+      <a class="logo-link brown-link" href="https://pandemics.brown.edu/" target="_blank" rel="noopener"><img class="brown" src="logos/brown-pandemic-center-white.png" alt="Brown Pandemic Center"></a>
       <a class="logo-link yle-link" href="https://yourlocalepidemiologist.substack.com/" target="_blank" rel="noopener"><img class="yle" src="logos/yle-white.png" alt="Your Local Epidemiologist"></a>      </div>
     </div>
   </div>
@@ -338,6 +340,18 @@ footer a{color:#fff}
     <div class="wrap">
       <h2 id="cases-title" hidden>Loading state case data…</h2>
       <p class="sub" id="cases-sub" hidden>Checking 4-week state totals from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> and cited state and county health advisories.</p>
+
+      <details class="howto howto-top">
+        <summary>How to use the tool</summary>
+        <p>Search for the county where you or your patient live or plan to travel, or click a state on the map, to see whether the health department there recommends an early MMR dose for infants. This is intended to guide a discussion between a clinician and a parent.</p>
+        <ul>
+          <li>Map icons show where state and local health agencies recommend an early dose</li>
+          <li>Each state links to the agency's guidance and current case counts</li>
+          <li>The map is updated at least weekly</li>
+          <li>Guidance is changing fast, and we update the map regularly. If you spot something missing or out of date, email <a href="mailto:updates@commonhealthcoalition.org">updates@commonhealthcoalition.org</a>.</li>
+        </ul>
+        <p><strong>Contributors:</strong> American Academy of Pediatrics (AAP), Association of State and Territorial Health Officials (ASTHO), Council of State and Territorial Epidemiologists (CSTE), Brown Pandemic Center, Johns Hopkins University (JHU) Measles Tracker.</p>
+      </details>
 
       <div class="controls">
         <div class="field">
@@ -376,15 +390,6 @@ footer a{color:#fff}
         </div>
       </div>
       <p><strong>If you have updates or new data to add to this map, please contact the team at <a href="mailto:updates@commonhealthcoalition.org">updates@commonhealthcoalition.org</a></strong></p>
-
-      <details class="howto">
-        <summary>How to use this map</summary>
-        <ol>
-          <li>Select a state and scroll down for information on the location of recent cases and state guidance on early dose MMR for infants under 12 months.</li>
-          <li>Click &ldquo;Expand outbreak context, severity &amp; response&rdquo; for additional details on the outbreak.</li>
-          <li>Scroll down for a map of MMR vaccination rate among kindergartners.</li>
-        </ol>
-      </details>
 
       <div class="tblwrap" id="details-panel">
         <div class="filterbar">
