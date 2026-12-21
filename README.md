@@ -2,7 +2,7 @@
 
 **Live page: https://measlesinfo.org/** (also served at www.measlesinfo.org and measlesinfo.pophive.org)
 
-Hosted on Cloudflare (Workers static assets, project `measlesinfo`, see `wrangler.jsonc`). Every push to `main` runs `.github/workflows/cloudflare.yml`, which copies `data/` into `dist/data/` and deploys the `dist/` folder. The site is no longer served by GitHub Pages.
+Hosted on Cloudflare (Workers static assets, project `measlesinfo`, see `wrangler.jsonc`). Every push to `main` runs `.github/workflows/cloudflare.yml`, which deploys the `dist/` folder (data files live in `dist/data/`, so they are served at `/data/` and work the same when testing locally). The site is no longer served by GitHub Pages.
 
 A single static page, `dist/index.html` (logos in `dist/logos/`), with:
 
@@ -12,9 +12,9 @@ A single static page, `dist/index.html` (logos in `dist/logos/`), with:
 4. A county map of kindergarten MMR coverage (Washington Post data, from the PopHIVE/Ingest childhood immunization bundle).
 5. A county map of MMR coverage among young children from state immunization registries (PopHIVE/state_iis_scrapers).
 
-The page fetches most data from GitHub each time it opens, so it updates when the source repos update. Curated state and county early-MMR health advisories are written by hand in `data/health_alerts.js`, which the page loads (`dist/index.html` references `data/health_alerts.js`). `data/health_alerts.csv` is a hand-maintained copy for review and citation links; the page does not read it, so update both files together. `data/` sits at the repo root and is only copied into `dist/` at deploy time. To preview locally, copy `data/` into `dist/data/` (don't commit that copy) and serve `dist/` with a static server.
+The page fetches most data from GitHub each time it opens, so it updates when the source repos update. Curated state and county early-MMR health advisories are written by hand in `dist/data/health_alerts.js`, which the page loads (`dist/index.html` references `dist/data/health_alerts.js`). `dist/data/health_alerts.csv` is a hand-maintained copy for review and citation links; the page does not read it, so update both files together. `data/` sits at the repo root and is only copied into `dist/` at deploy time. To preview locally, copy `data/` into `dist/data/` (don't commit that copy) and serve `dist/` with a static server.
 
-A scheduled workflow (`.github/workflows/fetch_dose0_guidance.yml`, running `scripts/fetch_dose0_guidance.py`) fetches the dose-0 guidance files into `raw/dose0_guidance/` and `data/json/dose0_guidance/`.
+A scheduled workflow (`.github/workflows/fetch_dose0_guidance.yml`, running `scripts/fetch_dose0_guidance.py`) fetches the dose-0 guidance files into `raw/dose0_guidance/` and `dist/data/json/dose0_guidance/`.
 
 ## Data loaded at page view
 
@@ -24,9 +24,9 @@ A scheduled workflow (`.github/workflows/fetch_dose0_guidance.yml`, running `scr
 | JHU state cases (weekly new cases, weeks ending Saturday) | `PopHIVE/Ingest/main/data/bundle_measles/dist/measles_state.parquet`, rows with `source == "jhu_measles_cases"` |
 | VMoC report list, for the "Latest report" link and week matching | `PopHIVE/VMOC_Measles/main/raw/manifest.csv` |
 | VMoC extracted report text, for state situation briefs | `PopHIVE/VMOC_Measles/main/data/json/reports/<report_id>.json` |
-| Curated state and county early-MMR health advisories | `data/health_alerts.js` (also saved as `data/health_alerts.csv` for review) |
+| Curated state and county early-MMR health advisories | `dist/data/health_alerts.js` (also saved as `dist/data/health_alerts.csv` for review) |
 | Kindergarten MMR coverage | `PopHIVE/Ingest/main/data/bundle_childhood_immunizations/dist/wapo_vax_counties.parquet` |
-| Connecticut planning-region ↔ county crosswalk | `data/ct_crosswalk.csv` (2020 Census town-population weights embedded in `dist/index.html`) |
+| Connecticut planning-region ↔ county crosswalk | `dist/data/ct_crosswalk.csv` (2020 Census town-population weights embedded in `dist/index.html`) |
 | Registry (IIS) MMR coverage | `PopHIVE/state_iis_scrapers/main/data/iis_<state>/standard/*.csv.gz`, one file per state (list in `IIS` in the script) |
 | State and county boundaries | `us-atlas@3.0.1/counties-albers-10m.json` (jsDelivr) |
 
@@ -43,7 +43,7 @@ Case counts come from the [Johns Hopkins University U.S. Measles Tracker](https:
 All states are shaded neutral gray on the map. A state receives a **clickable caution icon** when either:
 
 1. Its 4-week state total in `measles_state.parquet` is **50 or more** (read directly from the state table, not summed from county rows), or
-2. The state or any county within it has a cited early-MMR (6–11 months) public health advisory in `data/health_alerts.js`.
+2. The state or any county within it has a cited early-MMR (6–11 months) public health advisory in `dist/data/health_alerts.js`.
 
 Clicking a state's caution icon (or its filter pill / table row) highlights the state on the map and filters the table below to display:
 
@@ -72,4 +72,4 @@ Cleaning applied to both coverage maps:
 
 ## Connecticut planning-region to county crosswalk
 
-Connecticut kindergarten MMR coverage in `wapo_vax_counties.parquet` is reported for Connecticut's 9 modern planning regions (`09110`–`09190`, adopted as Census county equivalents in 2022), whereas `us-atlas@3.0.1/counties-albers-10m.json` uses the 8 historical county polygons (`09001`–`09015`). Because none of Connecticut's 169 municipalities is split across either boundary set, `dist/index.html` maps planning-region kindergarten rates onto the 8 county polygons using exact 2020 Census town-population weights (saved for reference in `data/ct_crosswalk.csv`, built from the [CTData Collaborative 2022 Crosswalk](https://github.com/CT-Data-Collaborative/2022-tract-crosswalk) and [U.S. Census Bureau subcounty population data](https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv)). Hovering any Connecticut county on the kindergarten map displays both the weighted county MMR rate and its constituent planning regions and population shares. (Connecticut's state case total is read directly from `measles_state.parquet`, and `CT_PLANNING_REGIONS` also labels any planning-region codes in `measles_county.parquet`.)
+Connecticut kindergarten MMR coverage in `wapo_vax_counties.parquet` is reported for Connecticut's 9 modern planning regions (`09110`–`09190`, adopted as Census county equivalents in 2022), whereas `us-atlas@3.0.1/counties-albers-10m.json` uses the 8 historical county polygons (`09001`–`09015`). Because none of Connecticut's 169 municipalities is split across either boundary set, `dist/index.html` maps planning-region kindergarten rates onto the 8 county polygons using exact 2020 Census town-population weights (saved for reference in `dist/data/ct_crosswalk.csv`, built from the [CTData Collaborative 2022 Crosswalk](https://github.com/CT-Data-Collaborative/2022-tract-crosswalk) and [U.S. Census Bureau subcounty population data](https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023_9.csv)). Hovering any Connecticut county on the kindergarten map displays both the weighted county MMR rate and its constituent planning regions and population shares. (Connecticut's state case total is read directly from `measles_state.parquet`, and `CT_PLANNING_REGIONS` also labels any planning-region codes in `measles_county.parquet`.)

@@ -44,6 +44,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .lk-hint{margin:4px 0 0;font-size:13px;color:var(--faint);min-height:1em}
 .lk-card{margin-top:10px;font-size:14px;color:var(--muted)}
 .lk-card h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.lk-card h3.lk-sub{margin-top:14px;font-size:16px}
+.lk-sub-opt{color:var(--muted);font-size:12.5px;margin-left:4px}
 .lk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .lk-box{padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:6px;background:var(--bg2);color:var(--ink)}
 .lk-box h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
@@ -74,14 +76,19 @@ main:focus{outline:none}
 .mast-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
 .mast-logos{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:center;column-gap:22px;row-gap:16px;flex:0 0 auto}
 .mast-logos a{display:block}
-.mast-logos .ysph-link{grid-column:1 / -1}
+.mast-logos .ysph-link,.mast-logos .yle-link{grid-column:1 / -1;justify-self:center}
+.box-logos{background:var(--navy);padding:16px 20px;border-radius:8px;margin:12px 0;justify-content:center}
+.box-logos{display:flex;flex-wrap:wrap;align-items:center;column-gap:26px;row-gap:14px}
+.box-logos .ysph-link{order:-1;grid-column:auto}
+.box-logos .mast-sub{display:contents}
+.box-logos img.ysph{height:44px;width:auto}
 .mast-logos .mast-sub{grid-column:1 / -1;display:flex;justify-content:center;align-items:center;gap:22px;width:100%}
 .mast-logos img{display:block}
 .mast-logos img.pophive{height:30px;width:auto}
 .mast-logos img.chc{height:56px;width:auto}
 .mast-logos img.yle{height:30px;width:auto}
 .mast-logos img.brown{height:48px;width:auto}
-.mast-logos img.ysph{width:100%;height:auto}
+.mast-logos img.ysph{height:44px;width:auto}
 @media (max-width:760px){
   .mast-inner{flex-direction:column;align-items:flex-start;width:100%}
   .mast-logos{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;column-gap:18px;row-gap:14px;width:100%;max-width:100%;min-width:0}
@@ -328,9 +335,7 @@ footer a{color:#fff}
       <a class="logo-link pophive-link" href="https://pophive.org" target="_blank" rel="noopener"><img class="pophive" src="logos/pophive-white.svg" alt="PopHIVE"></a>
       <a class="logo-link chc-link" href="https://www.commonhealthcoalition.org/" target="_blank" rel="noopener"><img class="chc" src="logos/chc-white.png" alt="Common Health Coalition"></a>
       <a class="logo-link ysph-link" href="https://ysph.yale.edu/" target="_blank" rel="noopener"><img class="ysph" src="logos/yale-ysph-white.svg" alt="Yale School of Public Health"></a>
-      <div class="mast-sub">
-      <a class="logo-link brown-link" href="https://pandemics.brown.edu/" target="_blank" rel="noopener"><img class="brown" src="logos/brown-pandemic-center-white.png" alt="Brown Pandemic Center"></a>
-      <a class="logo-link yle-link" href="https://yourlocalepidemiologist.substack.com/" target="_blank" rel="noopener"><img class="yle" src="logos/yle-white.png" alt="Your Local Epidemiologist"></a>      </div>
+      <a class="logo-link yle-link" href="https://yourlocalepidemiologist.substack.com/" target="_blank" rel="noopener"><img class="yle" src="logos/yle-white.png" alt="Your Local Epidemiologist"></a>
     </div>
   </div>
 </header>
@@ -342,7 +347,7 @@ footer a{color:#fff}
       <p class="sub" id="cases-sub" hidden>Checking 4-week state totals from the <a href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Yale Measles Reports</a> and cited state and county health advisories.</p>
 
       <details class="howto howto-top">
-        <summary>How to use the tool</summary>
+        <summary>How to use the tool, and contributors</summary>
         <p>Search for the county where you or your patient live or plan to travel, or click a state on the map, to see whether the health department there recommends an early MMR dose for infants. This is intended to guide a discussion between a clinician and a parent.</p>
         <ul>
           <li>Map icons show where state and local health agencies recommend an early dose</li>
@@ -350,6 +355,14 @@ footer a{color:#fff}
           <li>The map is updated at least weekly</li>
           <li>Guidance is changing fast, and we update the map regularly. If you spot something missing or out of date, email <a href="mailto:updates@commonhealthcoalition.org">updates@commonhealthcoalition.org</a>.</li>
         </ul>
+            <div class="mast-logos box-logos">
+      <a class="logo-link pophive-link" href="https://pophive.org" target="_blank" rel="noopener"><img class="pophive" src="logos/pophive-white.svg" alt="PopHIVE"></a>
+      <a class="logo-link chc-link" href="https://www.commonhealthcoalition.org/" target="_blank" rel="noopener"><img class="chc" src="logos/chc-white.png" alt="Common Health Coalition"></a>
+      <a class="logo-link ysph-link" href="https://ysph.yale.edu/" target="_blank" rel="noopener"><img class="ysph" src="logos/yale-ysph-white.svg" alt="Yale School of Public Health"></a>
+      <div class="mast-sub">
+      <a class="logo-link brown-link" href="https://pandemics.brown.edu/" target="_blank" rel="noopener"><img class="brown" src="logos/brown-pandemic-center-white.png" alt="Brown Pandemic Center"></a>
+      <a class="logo-link yle-link" href="https://yourlocalepidemiologist.substack.com/" target="_blank" rel="noopener"><img class="yle" src="logos/yle-white.png" alt="Your Local Epidemiologist"></a>      </div>
+    </div>
         <p><strong>Contributors:</strong> American Academy of Pediatrics (AAP), Association of State and Territorial Health Officials (ASTHO), Council of State and Territorial Epidemiologists (CSTE), Brown Pandemic Center, Johns Hopkins University (JHU) Measles Tracker.</p>
       </details>
 
@@ -361,13 +374,13 @@ footer a{color:#fff}
       </div>
 
       <div class="lookup" id="lookup">
-        <label for="lk-q">Quick county lookup</label>
+        <label for="lk-q">Quick county or town lookup</label>
         <div class="lk-wrap">
           <input type="search" id="lk-q" role="combobox" aria-expanded="false" aria-controls="lk-list" aria-autocomplete="list" autocomplete="off" disabled placeholder="Loading counties…">
-          <ul id="lk-list" class="lk-list" role="listbox" aria-label="Matching counties" hidden></ul>
+          <ul id="lk-list" class="lk-list" role="listbox" aria-label="Matching counties and towns" hidden></ul>
         </div>
         <p class="lk-hint" id="lk-hint" role="status" aria-live="polite"></p>
-        <div class="lk-card" id="lk-card" role="status" aria-live="polite">Start typing a county name (with or without the state) and pick it from the suggestions to see recent measles cases, MMR coverage and early-dose (dose 0) guidance in one place.</div>
+        <div class="lk-card" id="lk-card" role="status" aria-live="polite">Start typing a county, town or city name (with or without the state) and pick it from the suggestions to see recent measles cases, MMR coverage and early-dose (dose 0) guidance in one place.</div>
       </div>
 
       <h3 class="map-title">States to Watch: Infant Early Dose MMR Guidance</h3>
@@ -378,7 +391,7 @@ footer a{color:#fff}
       </div>
       <div class="controls map-legend">
         <div class="rule-key" aria-label="Info icon rule">
-          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
+          <span><strong>Map icons:</strong> <svg width="14" height="13" viewBox="-12 -12 24 24" aria-hidden="true" style="vertical-align:-1px"><circle r="10.5" fill="#ffc232" stroke="#00356b" stroke-width="1.8"/><circle cx="0" cy="-4.6" r="1.4" fill="#00356b"/><rect x="-1.15" y="-1.6" width="2.3" height="7.6" rx="1.1" fill="#00356b"/></svg> state flagged for a cited <a href="https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table.json" target="_blank" rel="noopener">state or county advisory</a> on early MMR (dose 0)</span>
         </div>
         <div class="rule-key" aria-label="Icon definitions" style="display:block;flex-basis:100%">
           <p style="margin:0 0 6px">A state receives an icon when a state or local public health agency issues communication recommending or advising an early MMR dose (&ldquo;dose zero&rdquo;) for infants 6&ndash;11 months due to a measles outbreak. The recommendation must cover one of the following:</p>
@@ -607,7 +620,7 @@ const NODATA = '#e2e2e2';
 // State AND county guidance both come from the VMOC_Measles dose-0 summary table (built from the Google Doc).
 // County alerts are derived from the counties named in each state's guidance text and links.
 let RAW_ALERTS = [];
-const DOSE0_URL = 'https://raw.githubusercontent.com/PopHIVE/measles_resources/main/data/json/dose0_guidance/dose0_summary_table.json';
+const DOSE0_URLS = ['data/json/dose0_guidance/dose0_summary_table.json', 'https://raw.githubusercontent.com/PopHIVE/measles_resources/main/dist/data/json/dose0_guidance/dose0_summary_table.json'];
 // Date of the last commit that touched a file (GitHub API); '' if unavailable.
 async function lastCommitDate(repo, path) {
   try {
@@ -617,12 +630,12 @@ async function lastCommitDate(repo, path) {
   } catch (e) { return ''; }
 }
 function showGuidanceDate() {
-  lastCommitDate('PopHIVE/measles_resources', 'data/json/dose0_guidance/dose0_summary_table.json')
+  lastCommitDate('PopHIVE/measles_resources', 'dist/data/json/dose0_guidance/dose0_summary_table.json')
     .then(d => { $('guid-upd').textContent = d ? fmtDate(d) : 'unavailable'; });
 }
 async function loadStateGuidance() {
   try {
-    const j = await getJSON(DOSE0_URL);
+    const j = await getJSON(DOSE0_URLS[0]).catch(() => getJSON(DOSE0_URLS[1]));   // same-site copy first, GitHub as fallback
     const fipsByName = new Map([...GEO.stateName].map(([f, n]) => [n, f]));
     // Local link corrections to the upstream table (Weston County link pointed to the Sheridan County page).
     const WESTON_URL = 'https://health.wyo.gov/measles-outbreak-confirmed-in-weston-county/';
@@ -857,7 +870,7 @@ const tipRow = (k, v) => `<div class="row"><span>${esc(k)}</span><span>${esc(v)}
 // ---------------------------------------------------------------------------
 const CITE = {
   jhuTracker: 'https://publichealth.jhu.edu/ivac/measles-tracker',
-  alertsCsv: 'https://github.com/PopHIVE/measles_resources/blob/main/data/json/dose0_guidance/dose0_summary_table.json',
+  alertsCsv: 'https://github.com/PopHIVE/measles_resources/blob/main/dist/data/json/dose0_guidance/dose0_summary_table.json',
   vmocDeck: 'https://speakerdeck.com/ysph_vmoc',
   vmocRepo: 'https://github.com/PopHIVE/VMOC_Measles/tree/main/data/json/reports',
 };
@@ -1674,7 +1687,7 @@ async function loadKG() {
   let dropped = 0;
   for (const [g, d] of latest) if (d.v < MIN_PLAUSIBLE) { latest.delete(g); dropped++; }
   // Connecticut: map 9 planning-region rates (09110–09190) to 8 historical county polygons (09001–09015)
-  // via exact 2020 Census town-population weights (data/ct_crosswalk.csv).
+  // via exact 2020 Census town-population weights (dist/data/ct_crosswalk.csv).
   const ctRegs = new Map();
   for (const [g, d] of [...latest.entries()]) {
     if (CT_PLANNING_REGIONS[g]) {
@@ -1935,6 +1948,22 @@ async function loadLookupGeo() {
   return {entries, ctLinks};
 }
 
+// Town / city / village / CDP -> county crosswalk (data/place_county_crosswalk.csv, built by
+// scripts/build_place_crosswalk.py from Census 2020 place-by-county and county-subdivision files).
+const PLACE_URLS = ['data/place_county_crosswalk.csv', 'https://raw.githubusercontent.com/PopHIVE/measles_resources/main/dist/data/place_county_crosswalk.csv'];
+async function loadPlaces() {
+  for (const u of PLACE_URLS) {
+    try {
+      const r = await fetch(u);
+      if (!r.ok) continue;
+      const rows = d3.csvParse(await r.text());
+      if (rows.length) return rows;
+    } catch (e) { /* try next source */ }
+  }
+  return [];
+}
+const LK_PLACE_SUFFIX = /\s+(city|town|village|borough|township|municipality|plantation|cdp|city and borough|urban county)$/i;
+
 function initLookup(L) {
   const $q = $('lk-q'), $card = $('lk-card'), $list = $('lk-list'), $hint = $('lk-hint');
   const seen = new Set();
@@ -1948,19 +1977,44 @@ function initLookup(L) {
   const byLabel = new Map(items.map(i => [i.label.toLowerCase(), i]));
   const byCode = new Map(items.map(i => [i.g, i]));
   const MAXN = 10;
+  let places = [];                                                            // filled once the town crosswalk loads
+  loadPlaces().then(rows => {
+    const abOf = new Map(items.map(i => [i.st, i.ab || i.stName]));
+    places = rows.map(r => {
+      const counties = r.county_fips.split(';').map(c => byCode.get(c)).filter(Boolean);
+      if (!counties.length) return null;
+      const ab = abOf.get(r.state_fips) || '', stn = stName(r.state_fips);
+      const base = lkNorm(r.name.replace(LK_PLACE_SUFFIX, ''));
+      return {place: true, st: r.state_fips, name: r.name, ab, stName: stn, counties, base,
+              label: `${r.name}, ${ab || stn}`, hay: lkNorm(`${r.name} ${stn} ${ab}`).split(' '), type: r.type};
+    }).filter(Boolean);
+    if ($q.value.trim() && document.activeElement === $q) render();
+  });
 
   function suggest(q) {
     const toks = lkNorm(q).split(' ').filter(Boolean);
     if (!toks.length) return {list: [], total: 0};
     const nameToks = toks.filter(t => !LK_GENERIC.has(t));
-    const qn = nameToks.join(' ');
     const scored = [];
+    // Words that name the state (e.g. the "CT" in "Branford CT") are not part of the place/county name.
+    const nameOf = i => nameToks.filter(t => t !== lkNorm(i.ab) && !lkNorm(i.stName).split(' ').some(w => w.startsWith(t) && t.length > 2));
     for (const i of items) {
+      const nt = nameOf(i), qn = nt.join(' ');
       if (!toks.every(t => i.hay.some(w => w.startsWith(t)))) continue;
       let s = 0;
       if (qn && i.base === qn) s += 20;
       else if (qn && i.base.startsWith(qn)) s += 10;
-      else if (nameToks[0] && i.base.startsWith(nameToks[0])) s += 6;
+      else if (nt[0] && i.base.startsWith(nt[0])) s += 6;
+      if (toks.some(t => t === lkNorm(i.ab) || i.stName && lkNorm(i.stName).startsWith(t) && t.length > 2)) s += 3;
+      scored.push([s, i]);
+    }
+    for (const i of places) {
+      const nt = nameOf(i), qn = nt.join(' ');
+      if (!toks.every(t => i.hay.some(w => w.startsWith(t)))) continue;
+      let s = -1;                                                             // counties win ties
+      if (qn && i.base === qn) s += 20;
+      else if (qn && i.base.startsWith(qn)) s += 10;
+      else if (nt[0] && i.base.startsWith(nt[0])) s += 6;
       if (toks.some(t => t === lkNorm(i.ab) || i.stName && lkNorm(i.stName).startsWith(t) && t.length > 2)) s += 3;
       scored.push([s, i]);
     }
@@ -2032,9 +2086,14 @@ function initLookup(L) {
   let cur = null;
   const show = () => {
     if (!cur) return;
-    const note = noteFor(cur);
-    $card.innerHTML = `<h3>${esc(cur.label)}</h3><div class="lk-grid">${guidBox(cur)}${casesBox(cur)}${kgBox(cur)}${iisBox(cur)}</div>` +
-      (note ? `<div class="meta" style="margin-top:6px">${note}</div>` : '') +
+    const cs = cur.place ? cur.counties : [cur];
+    const intro = cur.place
+      ? `<h3>${esc(cur.label)}</h3><div class="meta" style="margin-bottom:6px">${esc(cur.name)} is in ${cs.length === 1 ? 'this county' : 'these ' + cs.length + ' counties'}: ${cs.map(c => '<b>' + esc(c.label) + '</b>').join('; ')}. ${cs.length > 1 ? 'Each is shown below.' : ''}` +
+        `${cur.st === '09' ? ' Connecticut towns are listed under both their former county and their planning region.' : ''}</div>`
+      : '';
+    const notes = [...new Set(cs.map(noteFor).filter(Boolean))];
+    $card.innerHTML = intro + cs.map(c => `${cur.place ? '<h3 class="lk-sub">' + esc(c.label) + '</h3>' : '<h3>' + esc(c.label) + '</h3>'}<div class="lk-grid">${guidBox(c)}${casesBox(c)}${kgBox(c)}${iisBox(c)}</div>`).join('') +
+      notes.map(n => `<div class="meta" style="margin-top:6px">${n}</div>`).join('') +
       `<div class="meta" style="margin-top:6px">Details and sources: <a href="#coverage">coverage maps</a> · <a href="#sources-methodology" onclick="document.getElementById('sources-methodology').open=true">sources and methodology</a></div>`;
   };
   LK.refresh = show;
@@ -2054,10 +2113,10 @@ function initLookup(L) {
     opts = list;
     if (!$q.value.trim()) { close(); $hint.textContent = ''; return; }
     if (!list.length) {
-      $list.innerHTML = '<li class="none" role="option" aria-disabled="true">No matching county. Try fewer letters, or add the state (e.g. "Blair PA").</li>';
+      $list.innerHTML = '<li class="none" role="option" aria-disabled="true">No matching county, town or city. Try fewer letters, or add the state (e.g. "Altoona PA").</li>';
       $list.hidden = false; $q.setAttribute('aria-expanded', 'true'); active = -1; $hint.textContent = 'No matches.'; return;
     }
-    $list.innerHTML = list.map((i, k) => `<li id="lk-o${k}" role="option" aria-selected="false" data-k="${k}">${esc(i.label)}</li>`).join('');
+    $list.innerHTML = list.map((i, k) => `<li id="lk-o${k}" role="option" aria-selected="false" data-k="${k}">${esc(i.label)}${i.place ? ` <small class="lk-sub-opt">${i.type === 'CDP' ? 'unincorporated community' : 'town/city'} · ${esc(i.counties.map(c => c.name).join(', '))}</small>` : ''}</li>`).join('');
     $list.hidden = false; $q.setAttribute('aria-expanded', 'true'); setActive(0);
     $hint.textContent = total > list.length ? `Showing ${list.length} of ${fmtN(total)} matches. Add a state to narrow the list.` : `${plural(total, 'match', 'matches')}.`;
   };
@@ -2071,7 +2130,7 @@ function initLookup(L) {
   });
   $list.addEventListener('mousedown', e => { const li = e.target.closest('li[data-k]'); if (li) { e.preventDefault(); pick(opts[+li.dataset.k]); } });
   document.addEventListener('click', e => { if (!e.target.closest('.lk-wrap')) close(); });
-  $q.disabled = false; $q.placeholder = 'Start typing, e.g. Blair County, PA';
+  $q.disabled = false; $q.placeholder = 'Start typing a county or town, e.g. Blair County, PA or Altoona';
 }
 geoP.then(loadLookupGeo).then(initLookup).catch(err => { console.warn('County lookup unavailable', err); });
 const fail = (id, what) => err => { console.error(err); status(id, `Could not load ${what}. ${err.message || err}`, true); };
