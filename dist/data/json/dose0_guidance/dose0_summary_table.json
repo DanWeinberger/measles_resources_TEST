@@ -1,6 +1,6 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 10,
+  "n_states": 11,
   "states": [
     {
       "state": "Iowa",
@@ -119,6 +119,23 @@
       ]
     },
     {
+      "state": "Ohio",
+      "guidance_level": "",
+      "when_to_offer_dose_zero": "Columbus Public Health, Franklin County Public Health, and Nationwide Children’s Hospital Advise Clinicians to Consider Early MMR Dosing for Children",
+      "when_to_offer_dose_zero_md": "[Columbus Public Health](https://columbusmedicalassociation.org/blogpost/2163205/522587/Nationwide-Children-s-Hospital-Columbus-Public-Health-and-Franklin-County-Public-Health-Advise-Clinicians-to-Consider-Early-MMR-Dosing-for-Children), Franklin County Public Health, and Nationwide Children’s Hospital Advise Clinicians to Consider Early MMR Dosing for Children",
+      "guidance_url": null,
+      "guidance_link_text": null,
+      "supporting_url": "https://columbusmedicalassociation.org/blogpost/2163205/522587/Nationwide-Children-s-Hospital-Columbus-Public-Health-and-Franklin-County-Public-Health-Advise-Clinicians-to-Consider-Early-MMR-Dosing-for-Children",
+      "supporting_link_text": "Columbus Public Health",
+      "guidance_links": [],
+      "supporting_links": [
+        {
+          "text": "Columbus Public Health",
+          "url": "https://columbusmedicalassociation.org/blogpost/2163205/522587/Nationwide-Children-s-Hospital-Columbus-Public-Health-and-Franklin-County-Public-Health-Advise-Clinicians-to-Consider-Early-MMR-Dosing-for-Children"
+        }
+      ]
+    },
+    {
       "state": "Pennsylvania",
       "guidance_level": "Targeted",
       "when_to_offer_dose_zero": "Recommend for residents of or visitors to counties the state flags for sustained community transmission: Blair, Centre, Chester, Clarion, Clinton, Dauphin, Franklin, Indiana, Jefferson, Juniata, Lancaster, Lycoming, Mercer, Mifflin, Snyder, Union, Warren, York",
@@ -177,11 +194,11 @@
     {
       "state": "Wisconsin",
       "guidance_level": "Targeted",
-      "when_to_offer_dose_zero": "Recommend for infants whose families or communities are likely to be exposed during the outbreak.",
-      "when_to_offer_dose_zero_md": "Recommend for infants whose families or communities are likely to be exposed during the [outbreak](https://content.govdelivery.com/accounts/WIDHS/bulletins/4359837).",
+      "when_to_offer_dose_zero": "Recommend for infants whose families or communities are likely to be exposed during the outbreak.Recommended for infants who live in or plan to spend time in jurisdictions designated as having community-wide transmission. As of December 17, no Wisconsin counties or municipalities meet this definition.",
+      "when_to_offer_dose_zero_md": "Recommend for infants whose families or communities are likely to be exposed during the [outbreak](https://content.govdelivery.com/accounts/WIDHS/bulletins/436aeb4).\nRecommended for infants who live in or plan to spend time in jurisdictions designated as having community-wide transmission. As of December 17, no Wisconsin counties or municipalities meet this definition.",
       "guidance_url": "https://content.govdelivery.com/accounts/WIDHS/bulletins/430f534",
       "guidance_link_text": "Wisconsin",
-      "supporting_url": "https://content.govdelivery.com/accounts/WIDHS/bulletins/4359837",
+      "supporting_url": "https://content.govdelivery.com/accounts/WIDHS/bulletins/436aeb4",
       "supporting_link_text": "outbreak",
       "guidance_links": [
         {
@@ -192,7 +209,7 @@
       "supporting_links": [
         {
           "text": "outbreak",
-          "url": "https://content.govdelivery.com/accounts/WIDHS/bulletins/4359837"
+          "url": "https://content.govdelivery.com/accounts/WIDHS/bulletins/436aeb4"
         }
       ]
     },
