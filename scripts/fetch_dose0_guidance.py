@@ -6,7 +6,7 @@ summary table into JSON: one record per state with the table text and its hyperl
 
 Input : the live Google Doc, ID from env DOSE0_GDOC_ID (downloaded as .docx into raw/dose0_guidance), or --docx path.
         If the download fails, falls back to the newest .docx already in raw/dose0_guidance.
-Output: data/json/dose0_guidance/dose0_summary_table.json
+Output: dist/data/json/dose0_guidance/dose0_summary_table.json
 
 Each state has a primary link (on the state name -> guidance_url) and sometimes more links in the
 "When to offer" cell. supporting_url is the first of those; supporting_links lists all of them, and
@@ -30,7 +30,7 @@ import xml.etree.ElementTree as ET
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_DIR = os.path.join(REPO_ROOT, "raw", "dose0_guidance")
-OUT_JSON = os.path.join(REPO_ROOT, "data", "json", "dose0_guidance", "dose0_summary_table.json")
+OUT_JSON = os.path.join(REPO_ROOT, "dist", "data", "json", "dose0_guidance", "dose0_summary_table.json")
 
 # The Google Doc ID is kept out of the repo: set DOSE0_GDOC_ID (a GitHub Actions secret in CI,
 # an environment variable locally). Accepts the bare ID or the full doc URL.
