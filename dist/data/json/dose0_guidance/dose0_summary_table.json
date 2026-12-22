@@ -120,7 +120,7 @@
     },
     {
       "state": "Ohio",
-      "guidance_level": "",
+      "guidance_level": "Targeted",
       "when_to_offer_dose_zero": "Columbus Public Health, Franklin County Public Health, and Nationwide Children’s Hospital Advise Clinicians to Consider Early MMR Dosing for Children",
       "when_to_offer_dose_zero_md": "[Columbus Public Health](https://columbusmedicalassociation.org/blogpost/2163205/522587/Nationwide-Children-s-Hospital-Columbus-Public-Health-and-Franklin-County-Public-Health-Advise-Clinicians-to-Consider-Early-MMR-Dosing-for-Children), Franklin County Public Health, and Nationwide Children’s Hospital Advise Clinicians to Consider Early MMR Dosing for Children",
       "guidance_url": null,
