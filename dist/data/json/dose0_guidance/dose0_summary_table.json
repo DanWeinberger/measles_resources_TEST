@@ -1,7 +1,41 @@
 {
   "source_file": "dose0_guidance_google_doc.docx",
-  "n_states": 11,
+  "n_states": 15,
   "states": [
+    {
+      "state": "District of Colombia",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "",
+      "when_to_offer_dose_zero_md": "",
+      "guidance_url": "https://dchealth.dc.gov/release/dc-health-encourages-families-stay-date-vaccinations-ahead-holiday-season",
+      "guidance_link_text": "District of Colombia",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "District of Colombia",
+          "url": "https://dchealth.dc.gov/release/dc-health-encourages-families-stay-date-vaccinations-ahead-holiday-season"
+        }
+      ],
+      "supporting_links": []
+    },
+    {
+      "state": "Illinois",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "",
+      "when_to_offer_dose_zero_md": "",
+      "guidance_url": "https://illinoisaap.org/wp-content/uploads/2026/12/20261214_IDPH_Health_Advisory_Early_MMR_Administration.pdf",
+      "guidance_link_text": "Illinois",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Illinois",
+          "url": "https://illinoisaap.org/wp-content/uploads/2026/12/20261214_IDPH_Health_Advisory_Early_MMR_Administration.pdf"
+        }
+      ],
+      "supporting_links": []
+    },
     {
       "state": "Iowa",
       "guidance_level": "Statewide",
@@ -136,6 +170,23 @@
       ]
     },
     {
+      "state": "Oregon",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "",
+      "when_to_offer_dose_zero_md": "",
+      "guidance_url": "https://www.oregon.gov/oha/PH/DISEASESCONDITIONS/DISEASESAZ/Pages/measles.aspx",
+      "guidance_link_text": "Oregon",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Oregon",
+          "url": "https://www.oregon.gov/oha/PH/DISEASESCONDITIONS/DISEASESAZ/Pages/measles.aspx"
+        }
+      ],
+      "supporting_links": []
+    },
+    {
       "state": "Pennsylvania",
       "guidance_level": "Targeted",
       "when_to_offer_dose_zero": "Recommend for residents of or visitors to counties the state flags for sustained community transmission: Blair, Centre, Chester, Clarion, Clinton, Dauphin, Franklin, Indiana, Jefferson, Juniata, Lancaster, Lycoming, Mercer, Mifflin, Snyder, Union, Warren, York",
@@ -156,6 +207,23 @@
           "url": "https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-confirms-two-additional-measles-associat"
         }
       ]
+    },
+    {
+      "state": "Tennessee",
+      "guidance_level": "Preemptive",
+      "when_to_offer_dose_zero": "",
+      "when_to_offer_dose_zero_md": "",
+      "guidance_url": "https://www.tn.gov/content/tn/health/rpd/measles.html",
+      "guidance_link_text": "Tennessee",
+      "supporting_url": null,
+      "supporting_link_text": null,
+      "guidance_links": [
+        {
+          "text": "Tennessee",
+          "url": "https://www.tn.gov/content/tn/health/rpd/measles.html"
+        }
+      ],
+      "supporting_links": []
     },
     {
       "state": "Vermont",

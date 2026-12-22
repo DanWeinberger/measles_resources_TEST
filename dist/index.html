@@ -110,6 +110,9 @@ main:focus{outline:none}
 .card.vmoc{background:var(--lime)}
 .card.aap{background:var(--sky)}
 .card.jhu{background:#e9eef5}
+.card.res{background:#e9eef5}
+.card.res h3{font-size:20px;color:var(--navy);margin:0}
+.card.res .btn{margin-top:auto}
 .card .src{font-size:14px;font-weight:500;color:#21324f}
 .btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{background:#002650}
@@ -492,31 +495,24 @@ footer a{color:#fff}
     </div>
   </section>
 
-  <section id="resources" aria-label="Additional resources">
+  <section id="resources" aria-labelledby="more-res-title">
     <div class="wrap">
-    <div class="links">
-      <div class="card vmoc">
-        <p class="src">Yale School of Public Health · Virtual Medical Operations Center</p>
-        <h2>Yale Measles Reports</h2>
-        <p>Situation briefs on measles in the United States and the Americas: case counts by state and county, outbreak timelines, vaccination and risk assessments.</p>
-        <a class="btn" href="https://speakerdeck.com/ysph_vmoc">Open the reports on SpeakerDeck <span aria-hidden="true">→</span></a>
-        <div class="more"><a id="latest-brief" href="https://speakerdeck.com/ysph_vmoc" hidden></a></div>
+      <h2 id="more-res-title">Resources</h2>
+      <div class="links">
+        <div class="card res"><p class="src">Yale School of Public Health · Virtual Medical Operations Center</p><h3>Yale Measles Reports</h3><a class="btn" href="https://speakerdeck.com/ysph_vmoc" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a><div class="more"><a id="latest-brief" href="https://speakerdeck.com/ysph_vmoc" hidden></a></div></div>
+        <div class="card res"><p class="src">Johns Hopkins University · International Vaccine Access Center</p><h3>U.S. Measles Tracker</h3><a class="btn" href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">PopHIVE</p><h3>PopHIVE measles dashboard</h3><a class="btn" href="https://www.pophive.org/infectious-diseases/measles" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">American Academy of Pediatrics</p><h3>AAP guidance</h3><a class="btn" href="https://www.aap.org/en/patient-care/measles/" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">Brown University Pandemic Center</p><h3>Brown Weekly Tracking Report</h3><a class="btn" href="https://pandemics.sph.brown.edu/tracking-report" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">National Foundation for Infectious Diseases</p><h3>NFID Measles Collaborative</h3><a class="btn" href="https://www.nfid.org/measles" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">Council of State and Territorial Epidemiologists</p><h3>CSTE Measles Resource Guide</h3><a class="btn" href="https://cdn.ymaws.com/www.cste.org/resource/resmgr/docs/CSTE_Measles_Resource_Guide_.pdf" target="_blank" rel="noopener">Open the resource (PDF) <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">Centers for Disease Control and Prevention</p><h3>CDC Be Ready for Measles Toolkit</h3><a class="btn" href="https://www.cdc.gov/measles/php/toolkit/index.html" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">National Association of County and City Health Officials</p><h3>NACCHO Measles resources and updates</h3><a class="btn" href="https://www.naccho.org/blog/articles/2025-2026-measles-resources-updates-for-local-health-departments" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">Johns Hopkins Center for Health Security</p><h3>JHU CORI Measles Resources</h3><a class="btn" href="https://cori.centerforhealthsecurity.org/outbreak/measles-resources-publications-media/" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">American Medical Association</p><h3>AMA - Measles resource hub</h3><a class="btn" href="https://www.ama-assn.org/public-health/infectious-diseases/measles-resources" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">Immunize.org</p><h3>MMR Vaccine: Resources and Information</h3><a class="btn" href="https://www.immunize.org/clinical/vaccine-confidence/topic/mmr-vaccine/" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
+        <div class="card res"><p class="src">Association of Immunization Managers</p><h3>AIM - Measles resources</h3><a class="btn" href="https://www.immunizationmanagers.org/page/measles" target="_blank" rel="noopener">Open the resource <span aria-hidden="true">→</span></a></div>
       </div>
-      <div class="card aap">
-        <p class="src">American Academy of Pediatrics · December 2026</p>
-        <h2>Early MMR dose for some infants</h2>
-        <ul>
-          <li>Infants 6–11 months old at higher risk of exposure, such as in outbreak areas or before international or some long-distance domestic travel, may get an early dose ("Dose 0").</li>
-          <li>The early dose does not replace the routine 2-dose series, which still starts at 12 months.</li>
-          <li>An early dose is not recommended for all infants.</li>
-        </ul>
-        <div class="more">
-          <a href="https://publications.aap.org/aapnews/news/36886">AAP News article</a>
-          <a href="https://publications.aap.org/redbook/resources/36740/">Red Book: Early administration of MMR vaccine</a>
-        </div>
-      </div>
-      <div class="card jhu"><p class="src">Johns Hopkins University · International Vaccine Access Center</p><h2>U.S. Measles Tracker</h2><p>Laboratory-confirmed measles case counts by state and county, updated weekly.</p><a class="btn" href="https://publichealth.jhu.edu/ivac/measles-tracker" target="_blank" rel="noopener">Open the JHU Measles Tracker <span aria-hidden="true">→</span></a></div>
-    </div>
     </div>
   </section>
 
@@ -640,6 +636,7 @@ async function loadStateGuidance() {
     // Local link corrections to the upstream table (Weston County link pointed to the Sheridan County page).
     const WESTON_URL = 'https://health.wyo.gov/measles-outbreak-confirmed-in-weston-county/';
     for (const r of (j.states || [])) {
+      if (r.state === 'District of Colombia') r.state = 'District of Columbia';   // typo in upstream table
       if (r.state === 'Wyoming' && r.supporting_link_text === 'Weston County') r.supporting_url = WESTON_URL;
       if (r.state === 'Wyoming') (r.supporting_links || []).forEach(l => { if (l.text === 'Weston County') l.url = WESTON_URL; });
     }
@@ -660,7 +657,9 @@ async function loadStateGuidance() {
       state_fips: fipsByName.get(r.state), state_name: r.state, geography: fipsByName.get(r.state),
       title: `${r.state} early-MMR guidance (${r.guidance_level})`,
       url: r.guidance_url, date_label: '',
-      guidance_level: r.guidance_level || '', topline: r.when_to_offer_dose_zero || '',
+      guidance_level: r.guidance_level || '',
+      // Preemptive rows often have an empty "when to offer" cell; fall back to the linked source so the tooltip says something.
+      topline: r.when_to_offer_dose_zero || (/pre-?emptive/i.test(r.guidance_level || '') && r.guidance_url ? `See source: ${r.guidance_link_text || r.state} (${(r.guidance_url.match(/^https?:\/\/([^\/]+)/) || [])[1] || r.guidance_url})` : ''),
       claims: [{
         text: r.when_to_offer_dose_zero,
         citations: citesFor(r),
@@ -961,7 +960,7 @@ function computeSnapshot(T) {
     const coAlerts = countyAlertsBySt.get(st) || [];
     const highCases = n4 >= STATE_THR;
     const lvlAlert = stAlerts.find(a => a.guidance_level !== undefined);
-    const level = !lvlAlert ? null : lvlAlert.guidance_level === 'Statewide' ? 'statewide' : lvlAlert.guidance_level ? 'limited' : 'none';
+    const level = !lvlAlert ? null : lvlAlert.guidance_level === 'Statewide' ? 'statewide' : /pre-?emptive/i.test(lvlAlert.guidance_level) ? 'preemptive' : lvlAlert.guidance_level ? 'limited' : 'none';
     const topline = lvlAlert ? lvlAlert.topline : '';
     const hasAlert = stAlerts.length > 0 || coAlerts.length > 0;
     const flagged = stAlerts.length > 0; // only states listed in dose0_summary_table get an icon
@@ -1000,7 +999,7 @@ function stateTipHtml(st) {
   if (s.stateAlerts.length) reasons.push(`${plural(s.stateAlerts.length, 'state-level advisory', 'state-level advisories')}`);
   if (s.countyAlerts.length) reasons.push(`${plural(s.countyAlerts.length, 'county advisory', 'county advisories')}`);
   const meta = s.flagged
-    ? (s.topline ? `<div class="meta"><strong>${esc(s.level === 'none' ? 'No early-dose recommendation' : (s.gLevel || 'Guidance') + ' guidance for an early MMR dose')}:</strong> ${esc(s.topline)}</div>` : '') +
+    ? (s.topline ? `<div class="meta"><strong>${esc(s.level === 'none' ? 'No early-dose recommendation' : (s.gLevel || 'Guidance') + (s.level === 'preemptive' ? ' guidance' : ' guidance for an early MMR dose'))}:</strong> ${esc(s.topline)}</div>` : '') +
       `<div class="cta">${caseUI.selectedState === st ? 'Click to clear state filter' : 'Click info icon to filter table below'}</div>`
     : `<div class="meta">No early-MMR guidance in table.</div>`;
   return `<b>${esc(s.name)}</b>` +
@@ -1374,13 +1373,14 @@ function renderCasesView() {
   if (caseUI.selectedState && !snap.states.has(caseUI.selectedState)) caseUI.selectedState = null;
 
   const flagged = snap.flaggedList;
-  const nHigh = flagged.filter(s => s.highCases).length;
-  const nAlertOnly = flagged.filter(s => !s.highCases && s.hasAlert).length;
-  const nStatesWithGuidance = flagged.filter(s => s.hasAlert).length;
+  const counted = flagged.filter(s => s.level !== 'preemptive');   // preemptive-guidance states are not counted as having an advisory
+  const nHigh = counted.filter(s => s.highCases).length;
+  const nAlertOnly = counted.filter(s => !s.highCases && s.hasAlert).length;
+  const nStatesWithGuidance = counted.filter(s => s.hasAlert).length;
   const isLatest = caseUI.T === CM.shown[CM.shown.length - 1];
 
-  $('cases-title').textContent = flagged.length
-    ? `${plural(flagged.length, 'state has', 'states have')} a cited early-MMR (dose 0) health advisory`
+  $('cases-title').textContent = counted.length
+    ? `${plural(counted.length, 'state has', 'states have')} a cited early-MMR (dose 0) health advisory`
     : `No state has a cited early-MMR health advisory`;
   $('cases-sub').innerHTML =
     `${isLatest ? 'Latest available report' : 'Report'} dated ${esc(fmtDateLong(caseUI.T))}. ` +
@@ -1388,8 +1388,8 @@ function renderCasesView() {
     `public health advisories in <a href="${CITE.alertsCsv}">dose 0 summary table</a> link directly to each jurisdiction's source publication.`;
 
   $('cases-stats').innerHTML = [
-    `<div class="stat"><div class="n">${fmtN(flagged.length)}</div>` +
-      `<div class="k">${inlineCautionSvg}<span>${flagged.length === 1 ? 'state that has' : 'states that have'} an advisory for early MMR (dose 0)</span></div></div>`,
+    `<div class="stat"><div class="n">${fmtN(counted.length)}</div>` +
+      `<div class="k">${inlineCautionSvg}<span>${counted.length === 1 ? 'state that has' : 'states that have'} an advisory for early MMR (dose 0)</span></div></div>`,
   ].join('');
 
   stateMapParts.statePolys
@@ -1397,7 +1397,7 @@ function renderCasesView() {
     .classed('selected', d => d.id === caseUI.selectedState);
   stateMapParts.selectedOutline.attr('d', caseUI.selectedState ? GEO.stateD.get(caseUI.selectedState) : null);
 
-  const calloutFlagged = flagged.filter(s => s.level !== 'none' && GEO.anchors.get(s.st)?.callout);
+  const calloutFlagged = flagged.filter(s => s.level !== 'none' && s.level !== 'preemptive' && GEO.anchors.get(s.st)?.callout);
   stateMapParts.leaders.selectAll('line')
     .data(calloutFlagged, d => d.st)
     .join('line')
@@ -1407,7 +1407,7 @@ function renderCasesView() {
     .attr('y2', d => GEO.anchors.get(d.st).y);
 
   const markerSel = stateMapParts.markers.selectAll('g.caution-marker')
-    .data(flagged.filter(s => s.level !== 'none'), d => d.st)
+    .data(flagged.filter(s => s.level !== 'none' && s.level !== 'preemptive'), d => d.st)
     .join(enter => {
       const g = enter.append('g')
         .attr('class', 'caution-marker')
