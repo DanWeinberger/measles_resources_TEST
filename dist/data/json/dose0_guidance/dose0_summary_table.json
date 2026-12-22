@@ -3,17 +3,17 @@
   "n_states": 15,
   "states": [
     {
-      "state": "District of Colombia",
+      "state": "District of Columbia",
       "guidance_level": "Preemptive",
       "when_to_offer_dose_zero": "",
       "when_to_offer_dose_zero_md": "",
       "guidance_url": "https://dchealth.dc.gov/release/dc-health-encourages-families-stay-date-vaccinations-ahead-holiday-season",
-      "guidance_link_text": "District of Colombia",
+      "guidance_link_text": "District of Columbia",
       "supporting_url": null,
       "supporting_link_text": null,
       "guidance_links": [
         {
-          "text": "District of Colombia",
+          "text": "District of Columbia",
           "url": "https://dchealth.dc.gov/release/dc-health-encourages-families-stay-date-vaccinations-ahead-holiday-season"
         }
       ],
